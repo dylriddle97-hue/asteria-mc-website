@@ -191,10 +191,10 @@ async function apiRoute(request, env, url) {
     if (!bridgeAuthorized(request,env)) return json({error:'Unauthorized'},401);
     if (!env.DB) return json({error:'Database binding DB is missing.'},503);
     let body; try { body = await request.json(); } catch { return json({error:'Invalid JSON body.'},400); }
-    if (!Array.isArray(body.players) || body.players.length > 100) return json({error:'players must be an array of no more than 100 records.'},400);
+    if (!body || typeof body !== 'object' || !Array.isArray(body.players) || body.players.length > 100) return json({error:'players must be an array of no more than 100 records.'},400);
     const now = Date.now(); let synced = 0;
     for (const player of body.players) {
-      if (!validUuid(player.uuid) || !validUsername(player.username)) continue;
+      if (!player || typeof player !== 'object' || !validUuid(player.uuid) || !validUsername(player.username)) continue;
       const uuid = normalizeUuid(player.uuid);
       const overallLevel = clampInt(player.overallLevel,1,1000,1);
       const overallXp = clampInt(player.overallXp,0,Number.MAX_SAFE_INTEGER,0);
@@ -212,11 +212,12 @@ async function apiRoute(request, env, url) {
           WHERE player_skills.level != excluded.level OR player_skills.xp != excluded.xp OR (excluded.rank_key IS NOT NULL AND player_skills.rank_key IS NOT excluded.rank_key) OR (excluded.rank_name IS NOT NULL AND player_skills.rank_name IS NOT excluded.rank_name)`).bind(uuid,skill,clampInt(stat.level,0,100,0),clampInt(stat.xp,0,Number.MAX_SAFE_INTEGER,0),safeKey(stat.rankKey,64),safeLabel(stat.rankName,80),now).run();
       }
       for (const mastery of Array.isArray(player.masteries) ? player.masteries.slice(0,165) : []) {
-        if (!SKILLS.includes(mastery.skill) || !TIERS.includes(mastery.tier)) continue;
+        if (!mastery || typeof mastery !== 'object' || !SKILLS.includes(mastery.skill) || !TIERS.includes(mastery.tier)) continue;
         await env.DB.prepare(`INSERT INTO mastery_unlocks (uuid, skill_key, mastery_key, unlocked_at, reward_status) VALUES (?, ?, ?, ?, ?)
           ON CONFLICT(uuid, skill_key, mastery_key) DO UPDATE SET reward_status=excluded.reward_status WHERE mastery_unlocks.reward_status != excluded.reward_status`).bind(uuid,mastery.skill,mastery.tier,clampInt(mastery.unlockedAt,0,Number.MAX_SAFE_INTEGER,now),safeKey(mastery.rewardStatus,40) || 'status_unmapped').run();
       }
       for (const achievement of Array.isArray(player.achievements) ? player.achievements.slice(0,100) : []) {
+        if (!achievement || typeof achievement !== 'object') continue;
         const key = safeKey(achievement.key,80); if (!key) continue;
         await env.DB.prepare('INSERT OR IGNORE INTO achievements (uuid, achievement_key, unlocked_at) VALUES (?, ?, ?)').bind(uuid,key,clampInt(achievement.unlockedAt,0,Number.MAX_SAFE_INTEGER,now)).run();
       }
@@ -230,6 +231,7 @@ async function apiRoute(request, env, url) {
         const entries = player[field].slice(0,limit);
         const statements = [env.DB.prepare(`DELETE FROM ${table} WHERE uuid=?`).bind(uuid)];
         for (const item of entries) {
+          if (!item || typeof item !== 'object') continue;
           const slot = safeKey(item.slot,48), itemKey = safeKey(item.itemKey,96), displayName = safeLabel(item.displayName,80);
           if (!slot || !itemKey || !displayName) continue;
           statements.push(env.DB.prepare(`INSERT INTO ${table} (uuid, slot_key, item_key, display_name, rarity, updated_at) VALUES (?, ?, ?, ?, ?, ?)`).bind(uuid,slot,itemKey,displayName,safeLabel(item.rarity,32),now));

@@ -1,6 +1,6 @@
 {
   "name": "asteria-mc-website",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "private": true,
   "description": "Asteria MC website with responsive brand assets, custom server address, Codex, armory, interface atlas, and Cloudflare Pages Worker",
   "scripts": {

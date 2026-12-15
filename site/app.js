@@ -27,6 +27,7 @@
     }
   }
 
+  $('#copy-ip-nav')?.addEventListener('click', copyAddress);
   $('#copy-ip-hero')?.addEventListener('click', copyAddress);
   $('#copy-ip-bar')?.addEventListener('click', copyAddress);
   $('#copy-ip-bottom')?.addEventListener('click', copyAddress);

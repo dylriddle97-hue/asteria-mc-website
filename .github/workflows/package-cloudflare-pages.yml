@@ -42,8 +42,10 @@ jobs:
           COMMIT_SHA: ${{ github.sha }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::notice title=Cloudflare deployment not configured::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under GitHub repository Settings > Secrets and variables > Actions. The ZIP artifact was still created."
-            exit 0
+            echo "::error title=Cloudflare deployment not configured::Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID under GitHub repository Settings > Secrets and variables > Actions. The ZIP artifact was created, but production deployment was skipped."
+            echo "## Production deployment skipped" >> "$GITHUB_STEP_SUMMARY"
+            echo "The website ZIP was packaged successfully, but Cloudflare did not receive a deployment because one or both required GitHub Actions secrets are missing." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
           fi
           cd site
           npx --yes wrangler@4.53.0 pages deploy . \

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 15 December 2026
+
+- Wired the header “Play now” control to copy the configured primary server address (`play.asteriamc.com`).
+- Kept the direct server IP available as a separate fallback.
+- Made missing Cloudflare deployment credentials fail visibly instead of reporting a successful deployment when publishing was skipped.
+
 ## 0.4.0 — 15 December 2026
 
 - Added approved Drive-sourced responsive wordmark exports (400, 600, 800, and 1200 px).

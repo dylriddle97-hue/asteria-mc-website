@@ -218,7 +218,7 @@
         host.innerHTML = '<div class="home-empty-state"><strong>The hall awaits its first public records.</strong><span>Adventurers appear here when they opt into a public profile and their game data is synced.</span></div>';
         return;
       }
-      host.innerHTML = data.rows.slice(0,5).map((row,index) => `<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">${String(index+1).padStart(2,'0')}</span><strong>${escapeHtml(row.username)}</strong><span>Level ${escapeHtml(row.level)}</span></a>`).join('');
+      host.innerHTML = data.rows.slice(0,5).map((row,index) => `<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">${String(index+1).padStart(2,'0')}</span><strong>${escapeHtml(row.username)}</strong><span>${escapeHtml(row.rank_name || 'Unranked')} · Lv ${escapeHtml(row.level)}</span></a>`).join('');
     } catch {
       host.innerHTML = '<div class="home-empty-state"><strong>Records are temporarily unavailable.</strong><span>Try the full rankings page again in a moment.</span></div>';
     }
@@ -227,18 +227,18 @@
   async function loadLeaderboard() {
     const body = $('#leaderboard-body');
     if (!body) return;
-    body.innerHTML = '<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>Consulting the records…</strong><span>Looking for verified progression data.</span></td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>Consulting the records…</strong><span>Looking for verified progression data.</span></td></tr>';
     try {
       const response = await fetch(api(`/api/leaderboards?skill=${encodeURIComponent($('#leaderboard-skill')?.value || 'overall')}`), {headers:{'Accept':'application/json'}});
       if (!response.ok) throw new Error('Leaderboard service unavailable');
       const data = await response.json();
       if (!data.ready || !data.rows?.length) {
-        body.innerHTML = `<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>The hall awaits its first names.</strong><span>${escapeHtml(data.message || 'Player rankings will appear when the Asteria game-data bridge is connected.')}</span></td></tr>`;
+        body.innerHTML = `<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>The hall awaits its first names.</strong><span>${escapeHtml(data.message || 'Player rankings will appear when the Asteria game-data bridge is connected.')}</span></td></tr>`;
         return;
       }
-      body.innerHTML = data.rows.map((row, index) => `<tr><td class="rank-number">${String(index+1).padStart(2,'0')}</td><td>${escapeHtml(row.username)}</td><td>${escapeHtml(row.level)}</td><td>${Number(row.xp || 0).toLocaleString()}</td></tr>`).join('');
+      body.innerHTML = data.rows.map((row, index) => `<tr><td class="rank-number">${String(index+1).padStart(2,'0')}</td><td>${escapeHtml(row.username)}</td><td>${escapeHtml(row.rank_name || 'Unranked')}</td><td>${escapeHtml(row.level)}</td><td>${Number(row.xp || 0).toLocaleString()}</td></tr>`).join('');
     } catch {
-      body.innerHTML = '<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>The records are not yet connected.</strong><span>Rankings will appear after the website API and game-data bridge are deployed.</span></td></tr>';
+      body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>The records are not yet connected.</strong><span>Rankings will appear after the website API and game-data bridge are deployed.</span></td></tr>';
     }
   }
 

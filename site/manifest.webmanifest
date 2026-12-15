@@ -4,21 +4,21 @@
   "description": "A medieval celestial fantasy Minecraft realm. A world beyond the stars.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090f1c",
+  "background_color": "#f7f3eb",
   "theme_color": "#10182b",
   "icons": [
     {
-      "src": "/assets/asteria-favicon.png",
+      "src": "/assets/asteria-favicon.png?v=20261215",
       "sizes": "256x256",
       "type": "image/png"
     },
     {
-      "src": "/assets/asteria-square-512.png",
+      "src": "/assets/asteria-square-512.png?v=20261215",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/assets/asteria-square.png",
+      "src": "/assets/asteria-square.png?v=20261215",
       "sizes": "1024x1024",
       "type": "image/png"
     }

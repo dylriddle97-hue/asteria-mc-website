@@ -22,15 +22,21 @@ A World Beyond the Stars. Public-facing website source for Asteria's medieval fa
 ## Deployment
 
 - Production site: `https://asteriamc.com/`
-- Cloudflare Worker service: `dark-mouse-d344`
-- Git source shown in Cloudflare: repository `dylriddle97-hue/asteria-mc-website`, branch `main`
-- Worker source: `site/_worker.js`
-- Static assets: `site/`
-- Validation/package workflow: `.github/workflows/package-cloudflare-pages.yml`
+- Cloudflare Pages project: `asteria-mc` (Direct Upload)
+- Underlying production Worker shown in the Cloudflare dashboard: `dark-mouse-d344`
+- Production branch: `main`
+- Upload/output directory: `site/`
+- Pages Worker entry: `site/_worker.js`
+- GitHub Actions workflow: `.github/workflows/package-cloudflare-pages.yml`
 
-The Cloudflare dashboard has shown the Worker service building from GitHub `main`. The repository Actions workflow validates the site and publishes a ZIP artifact; it is not itself a Cloudflare deployment step. After a push, verify that a new **Ready** deployment appears under Workers & Pages → `dark-mouse-d344` → Deployments. If no new deployment appears, the Cloudflare Git build connection needs attention; do not treat a successful ZIP artifact as proof that production changed.
+Every push to `main` now runs source validation, packages the site, and conditionally deploys the `site/` directory to the existing Cloudflare Pages project using Wrangler. The deployment step runs when both GitHub Actions secrets below are present. If either secret is missing, the workflow still creates its ZIP artifact but skips production deployment.
 
-The production D1 database is a separate binding. After creating `asteria-web`, add a D1 binding named `DB` to the Worker in Cloudflare Settings → Bindings, then deploy. Keep `BRIDGE_TOKEN` as an encrypted Worker secret. Do not put database IDs, API tokens, bridge tokens, or Discord client secrets in `site/config.js` or any public asset.
+Required GitHub repository secrets:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare custom token with **Account → Cloudflare Pages → Edit** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID.
+
+After each push, verify that the latest GitHub Actions run contains a successful **Deploy production to Cloudflare Pages** step and that Cloudflare's production deployment is Ready. The Worker/D1 bindings and encrypted runtime secrets remain managed in Cloudflare; do not put them in the public website configuration or Git repository.
 
 ## Content-status policy
 

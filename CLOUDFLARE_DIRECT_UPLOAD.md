@@ -1,22 +1,44 @@
-# Asteria MC — Cloudflare Pages Direct Upload
+# Asteria MC — Cloudflare Pages Direct Upload & GitHub Actions
 
-The repository's `main` branch now contains the Asteria website V1.0 release candidate. It is prepared for **Cloudflare Pages Direct Upload**; GitHub remains the source archive and build-artifact source, not the hosting integration. Merging the release into `main` does not itself publish it to Cloudflare.
+The existing Cloudflare Pages project `asteria-mc` is a **Direct Upload** project. Keep this project and its existing custom domain. Cloudflare does not allow an existing Direct Upload project to be converted to native Git integration. Instead, this repository's GitHub Actions workflow publishes the `site/` directory to the existing project using Wrangler.
 
-## Upload package
+The workflow is `.github/workflows/package-cloudflare-pages.yml`. Every push to `main` creates a ZIP fallback artifact and attempts a production deployment. Automatic deployment becomes active after the two required GitHub repository secrets are added. The Cloudflare Workers and Pages GitHub App installation is not required for this Direct Upload deployment path.
 
-Use the contents of the generated `asteria-cloudflare-pages-v1.zip` as the Pages upload root. The `_worker.js` file must remain at the root of the uploaded bundle. Do not upload the parent repository folder.
+## 1. Enable automatic deployment
 
-Cloudflare Dashboard → Workers & Pages → Create → Pages → Direct Upload. Create the project as `asteria-mc`, then upload the ZIP or its extracted contents.
+In GitHub, open `dylriddle97-hue/asteria-mc-website` → **Settings → Secrets and variables → Actions** and add:
 
-## Required Cloudflare configuration
+| Secret name | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | A Cloudflare custom API token with **Account → Cloudflare Pages → Edit** permission |
+| `CLOUDFLARE_ACCOUNT_ID` | The account ID shown in Cloudflare Dashboard → Account Overview |
 
-### 1. D1 database
+Create the token in Cloudflare Dashboard → **Manage Account → Account API Tokens → Create Token → Custom Token**. Grant only the Cloudflare Pages Edit permission needed for Pages deployment. Copy the token directly into the GitHub secret; do not paste it into chat, source code, or a public file.
 
-Create a D1 database named `asteria-web`. Bind it to the Pages project with the exact binding name `DB`. Apply `database/schema.sql` to the database before enabling account linking or player records.
+After both secrets exist, every push to `main` will run:
 
-The repository's root `wrangler.toml` currently contains a deliberate placeholder database ID. Do not use that placeholder as a real database ID. After creating D1, update the ID in the local deployment configuration if you use Wrangler for later deployments.
+```bash
+cd site
+npx --yes wrangler@4.53.0 pages deploy . --project-name=asteria-mc --branch=main
+```
 
-### 2. Worker variables and secrets
+The workflow still publishes a ZIP artifact for manual recovery. A successful ZIP/package step alone is not proof of a production deployment; confirm the Wrangler deployment step succeeded.
+
+## 2. Upload package fallback
+
+If automatic deployment is not yet configured, download the `asteria-cloudflare-pages-v1` artifact from the GitHub Actions run. Use the ZIP contents as the Pages upload root. The `_worker.js` file must remain at the root of the uploaded bundle. Do not upload the parent repository folder.
+
+Cloudflare Dashboard → Workers & Pages → `asteria-mc` → Create deployment / Upload assets. Use the ZIP or its extracted contents. Do not create a second Pages project merely to deploy this update.
+
+## 3. Required Cloudflare configuration
+
+### D1 database
+
+The Pages project should have a D1 database named `asteria-web` bound using the exact binding name `DB`. Apply `database/schema.sql` before enabling account linking or player records.
+
+The repository-root `wrangler.toml` currently contains a deliberate placeholder database ID. The GitHub Actions deployment runs from inside `site/` and intentionally does not apply that placeholder. Keep the real D1 binding configured in the Cloudflare Pages dashboard. Do not use the placeholder as a real database ID.
+
+### Worker variables and secrets
 
 Set these in the Pages project's production Worker settings:
 
@@ -31,7 +53,7 @@ Set these in the Pages project's production Worker settings:
 
 Never place `BRIDGE_TOKEN`, the Discord client secret, or other credentials in `config.js`, HTML, or public GitHub files.
 
-### 3. Discord OAuth
+### Discord OAuth
 
 After the custom domain is attached, register this exact OAuth2 redirect URI in the Asteria Discord application:
 
@@ -39,15 +61,17 @@ After the custom domain is attached, register this exact OAuth2 redirect URI in 
 
 Do not enable public account linking until D1, both Discord OAuth variables, and the matching AsteriaCore bridge token are configured and tested.
 
-### 4. Custom domain
+### Custom domain
 
-Attach `asteriamc.com` to the Pages project. Add `www.asteriamc.com` as an additional hostname and redirect it to the apex domain. If the domain was purchased outside Cloudflare, first add it as a Cloudflare zone and complete the registrar nameserver change.
+Keep `asteriamc.com` attached to the existing Pages project. Add `www.asteriamc.com` as an additional hostname and redirect it to the apex domain if desired.
 
-### 5. DNS for Minecraft
+### Minecraft DNS
 
-The intended player address is `play.asteriamc.com`. It requires DNS records pointing to the EnviroMC allocation `194.153.216.153:25750`; it is not created automatically by adding the website domain. Configure the A and Minecraft SRV records separately, then test the hostname from a Java client before replacing the IP:port shown on the website.
+The intended player address is `play.asteriamc.com`. It requires DNS records pointing to the EnviroMC allocation `194.153.216.153:25750`: an A record for `play` and a Minecraft SRV record for `_minecraft._tcp.play` on port `25750`, with target `play.asteriamc.com`. Keep both records DNS-only.
 
-## Post-deployment checks
+The website now presents `play.asteriamc.com` as the preferred address and retains `194.153.216.153:25750` as a copyable fallback. Verify the hostname from a Java client before removing the fallback.
+
+## 4. Post-deployment checks
 
 Check these endpoints on the production domain:
 
@@ -56,8 +80,8 @@ Check these endpoints on the production domain:
 - `/api/config` — confirms public server/store/community settings.
 - `/api/store` — should remain disabled until the Tebex store is approved and published.
 
-Then test the website's server-address copy buttons, responsive navigation, GUI preview lightbox, and all 16 interface boards. Account linking and player leaderboards should remain unavailable until the D1/Discord/AsteriaCore bridge is verified.
+Then test the server-address copy buttons, responsive navigation, GUI preview lightbox, and all 16 interface boards. Account linking and player leaderboards should remain unavailable until the D1/Discord/AsteriaCore bridge is verified.
 
 ## Release safety
 
-This is the V1.0 release candidate on `main`; it is not live until the ZIP is uploaded to the Cloudflare Pages project. Do not advertise staging-only GUIs, rewards, quests, or progression systems as live. The website's development chronicle deliberately distinguishes the recorded production baseline from newer isolated staging work.
+The existing production site remains on its last successful deployment until the Wrangler deployment step completes. The ZIP artifact is a fallback; a successful package job alone does not update `asteriamc.com`. Do not advertise staging-only GUIs, rewards, quests, or progression systems as live. The website's development chronicle deliberately distinguishes the recorded production baseline from newer isolated staging work.

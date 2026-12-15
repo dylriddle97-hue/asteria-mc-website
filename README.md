@@ -7,6 +7,7 @@ A World Beyond the Stars. Public-facing website source for Asteria's medieval fa
 - Synced approved Drive logo exports into the public asset pipeline, with responsive 400–1200 px wordmark variants and 256/512/1024 px square icons.
 - Updated the primary Minecraft join address to `play.asteriamc.com`, retaining the direct IP as a copyable fallback.
 - Kept live server-status polling on the known server IP until the custom DNS route is independently verified.
+- Added GitHub Actions deployment to the existing Cloudflare Pages Direct Upload project using Wrangler.
 
 ## What's new in v0.3
 
@@ -20,18 +21,24 @@ A World Beyond the Stars. Public-facing website source for Asteria's medieval fa
 
 ## Deployment
 
-Cloudflare Pages:
-- Production branch: `main`
-- Build command: none
-- Output directory: `site`
-- Worker: `site/_worker.js`
+Cloudflare Pages project: `asteria-mc` (existing **Direct Upload** project).
 
-Before deployment:
-1. Create the Pages project and D1 database.
-2. Apply `database/schema.sql`.
-3. Replace the placeholder database ID in `wrangler.toml`.
-4. Configure all secrets and environment variables in Cloudflare, never in GitHub.
-5. Verify the public server address, Discord invite, and Tebex URL before publishing them.
+- Production branch: `main`
+- Upload/output directory: `site/`
+- Worker: `site/_worker.js`
+- Workflow: `.github/workflows/package-cloudflare-pages.yml`
+- Every push to `main` packages a ZIP and deploys `site/` to the existing Pages project when the required GitHub Actions secrets are configured.
+
+### Required GitHub repository secrets
+
+Add these under GitHub → repository Settings → Secrets and variables → Actions:
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare custom token with **Account → Cloudflare Pages → Edit** permission.
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID shown in the account Overview.
+
+The existing Pages project was created through Direct Upload. Cloudflare does not allow converting a Direct Upload project into native Git integration, so this repository uses Wrangler from GitHub Actions instead. A separate Git-integrated Pages project would be required for native Git integration and would require moving the custom domain.
+
+The workflow runs Wrangler from inside `site/` so it does not apply the placeholder D1 ID in the repository-root `wrangler.toml`. Keep the production D1 binding named `DB` and Worker variables/secrets configured in the Cloudflare Pages dashboard. Do not enable account linking until D1 and the AsteriaCore/Discord bridge have been configured and tested.
 
 The website's live account, leaderboard, Discord, and Tebex integrations remain disabled until their respective services are configured and tested. This repository excludes internal source indexes, server credentials, private Drive links, and player data.
 

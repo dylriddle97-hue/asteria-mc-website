@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 15 December 2026
+
+- Connected the production Worker to GitHub continuous deployment from `main`.
+
 ## 0.4.1 — 15 December 2026
 
 - Wired the header “Play now” control to copy the configured primary server address (`play.asteriamc.com`).
@@ -8,7 +12,7 @@
 
 ## 0.4.0 — 15 December 2026
 
-- Added approved Drive-sourced responsive wordmark exports (400, 600, 800, and 1200 px).
+- Added approved Drive-sourced responsive wordmark exports (400, 600, 800, and 1200 px wordmark variants).
 - Added the approved 512 px square logo to the website assets and PWA icon set.
 - Updated the primary Minecraft join address to `play.asteriamc.com`.
 - Kept `194.153.216.153:25750` as a one-click direct-IP fallback.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 15 December 2026
+
+- Added approved Drive-sourced responsive wordmark exports (400, 600, 800, and 1200 px).
+- Added the approved 512 px square logo to the website assets and PWA icon set.
+- Updated the primary Minecraft join address to `play.asteriamc.com`.
+- Kept `194.153.216.153:25750` as a one-click direct-IP fallback.
+- Added social preview image metadata for the approved square compass wordmark.
+- Preserved the 16 GUI reference boards, two icon sheets, server-status API, and account/leaderboard Worker routes.
+
 ## v0.3.0 — 2026-12-15
 
 - Reconciled public Codex counts to the inspected runtime registry: 17 disciplines, 165 mastery records, 33 implemented, 2 partial, 130 previews.
@@ -12,3 +21,4 @@
 
 - Added the approved six-tier Dungeoneering ladder, ten mastery titles, and level-100 Mythic challenges as staging/specification content.
 - Added the planned free server-list registration and Herald's Favor vote-reward status without advertising unregistered providers.
+

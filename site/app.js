@@ -3,7 +3,8 @@
   const skills = window.ASTERIA_SKILLS || [];
   const overallRanks = window.ASTERIA_OVERALL_RANKS || [];
   const furnitureCollections = window.ASTERIA_FURNITURE || [];
-  const serverAddress = config.serverAddress || '194.153.216.153:25750';
+  const serverAddress = config.serverAddress || 'play.asteriamc.com';
+  const serverAddressFallback = config.serverAddressFallback || '194.153.216.153:25750';
   const api = (path) => `${config.apiBaseUrl || ''}${path}`;
   const $ = (selector) => document.querySelector(selector);
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -29,6 +30,18 @@
   $('#copy-ip-hero')?.addEventListener('click', copyAddress);
   $('#copy-ip-bar')?.addEventListener('click', copyAddress);
   $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
+  const fallbackCopy = $('#copy-ip-fallback');
+  if (fallbackCopy) {
+    fallbackCopy.textContent = serverAddressFallback + ' ⧉';
+    fallbackCopy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(serverAddressFallback);
+        toast('Direct IP fallback copied: ' + serverAddressFallback);
+      } catch {
+        toast('Direct IP fallback: ' + serverAddressFallback);
+      }
+    });
+  }
   $('#year').textContent = new Date().getFullYear();
 
   const guiLightbox = $('#gui-lightbox');

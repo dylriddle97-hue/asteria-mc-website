@@ -1,8 +1,8 @@
 {
   "name": "asteria-mc-website",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
-  "description": "Asteria MC website, 17-track Codex, armory, interface atlas, update chronicle, and Cloudflare Pages Worker",
+  "description": "Asteria MC website with responsive brand assets, custom server address, Codex, armory, interface atlas, and Cloudflare Pages Worker",
   "scripts": {
     "deploy": "wrangler pages deploy site --project-name=asteria-mc",
     "db:create": "wrangler d1 create asteria-web",

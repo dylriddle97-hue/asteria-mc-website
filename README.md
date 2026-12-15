@@ -1,6 +1,12 @@
-# Asteria MC — Website v0.3
+# Asteria MC — Website v0.4
 
 A World Beyond the Stars. Public-facing website source for Asteria's medieval fantasy Minecraft server.
+
+## What's new in v0.4
+
+- Synced approved Drive logo exports into the public asset pipeline, with responsive 400–1200 px wordmark variants and 256/512/1024 px square icons.
+- Updated the primary Minecraft join address to `play.asteriamc.com`, retaining the direct IP as a copyable fallback.
+- Kept live server-status polling on the known server IP until the custom DNS route is independently verified.
 
 ## What's new in v0.3
 

@@ -79,6 +79,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .status-dot.unknown { background: #8995a5; }
 .address-copy { border: 0; background: transparent; padding: 0; color: var(--gold-light); font-family: var(--sans); font-size: 12px; letter-spacing: .04em; }
 .address-copy span { margin-left: 7px; color: var(--gold); }
+.address-fallback { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; color: #718199; font-size: 8px; font-weight: 700; letter-spacing: .13em; line-height: 1.5; }
+.address-fallback-copy { border: 0; background: transparent; padding: 0; color: #aab8cc; font: inherit; font-size: 9px; font-weight: 500; letter-spacing: .02em; text-decoration: underline; text-decoration-color: rgba(197,161,90,.45); text-underline-offset: 3px; cursor: pointer; }
+.address-fallback-copy:hover { color: var(--gold-light); text-decoration-color: var(--gold-light); }
 .intro-section { display: grid; grid-template-columns: 1fr .85fr; gap: 70px; padding: 130px 0 76px; align-items: end; }
 .section-heading h2, .band-copy h2 { font-size: clamp(31px, 4vw, 48px); line-height: 1.24; margin: 18px 0 0; }
 .intro-copy p { max-width: 540px; color: #aeb9c9; font-size: 13px; line-height: 2; margin-bottom: 17px; }

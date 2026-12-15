@@ -1,0 +1,27 @@
+name: Package Asteria Cloudflare Pages Direct Upload
+
+on:
+  push:
+    branches:
+      - website-v1-launch
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release candidate
+        uses: actions/checkout@v4
+      - name: Create Pages upload archive
+        run: |
+          cd site
+          zip -r ../asteria-cloudflare-pages-v1.zip .
+      - name: Publish upload archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: asteria-cloudflare-pages-v1
+          path: asteria-cloudflare-pages-v1.zip
+          retention-days: 14

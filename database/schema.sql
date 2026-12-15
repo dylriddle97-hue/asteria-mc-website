@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS mastery_unlocks (
   skill_key TEXT NOT NULL,
   mastery_key TEXT NOT NULL,
   unlocked_at INTEGER NOT NULL,
-  reward_status TEXT NOT NULL DEFAULT 'design_preview',
+  reward_status TEXT NOT NULL DEFAULT 'status_unmapped',
   PRIMARY KEY (uuid, skill_key, mastery_key),
   FOREIGN KEY (uuid) REFERENCES players(uuid) ON DELETE CASCADE
 );

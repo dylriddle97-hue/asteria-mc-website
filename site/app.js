@@ -40,7 +40,7 @@
 
   function route() {
     const requested = (location.hash || '#home').replace('#', '').split('?')[0];
-    const page = ['home','world','codex','rankings','systems','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
+    const page = ['home','world','codex','rankings','armory','interfaces','systems','updates','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
     document.querySelectorAll('.page-view').forEach(view => {
       const active = view.dataset.page === page;
       view.hidden = !active;
@@ -59,7 +59,7 @@
   function renderHomeSkillPreview() {
     const host = $('#home-skill-preview');
     if (!host) return;
-    host.innerHTML = skills.slice(0, 15).map((skill, i) => `<div class="mini-seal"><span>${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><small>${escapeHtml(skill.name)}</small></div>`).join('');
+    host.innerHTML = skills.slice(0, 17).map((skill, i) => `<div class="mini-seal"><span>${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><small>${escapeHtml(skill.name)}</small></div>`).join('');
   }
 
   function renderSkills(filter = '') {
@@ -73,7 +73,7 @@
         <div class="skill-card-head"><span class="skill-glyph">${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><h3>${escapeHtml(skill.name)}</h3></div>
         <p>${escapeHtml(skill.description)}</p>
         <div class="skill-xp-state">${escapeHtml(skill.xpStatus || 'XP source status not specified')}</div>
-        <div class="skill-card-foot"><span>10 mastery milestones</span><strong>Study path ↗</strong></div>
+        <div class="skill-card-foot"><span>${escapeHtml(skill.progressionLabel || `${(skill.rewards || []).length} mastery milestones`)}</span><strong>Study path ↗</strong></div>
       </button>`).join('') || '<p class="data-note">No disciplines match that search.</p>';
     host.querySelectorAll('[data-skill]').forEach(button => button.addEventListener('click', () => openSkill(button.dataset.skill)));
   }
@@ -82,22 +82,34 @@
     const skill = skills.find(item => item.name === name);
     if (!skill) return;
     const dialog = $('#skill-dialog');
-    const rewards = (skill.rewards || []).map(reward => `
+    const rewards = (skill.rewards || []).map(reward => {
+      const status = reward.implementationStatus || 'status_unmapped';
+      const labels = {
+        implemented: 'IMPLEMENTED · RUNTIME RECORD',
+        partial: 'PARTIAL · LIMITATIONS APPLY',
+        staging_verified: 'STAGING VERIFIED · CLIENT QA OPEN',
+        status_unmapped: 'RUNTIME STATUS NOT INDIVIDUALLY MAPPED',
+        design_preview: 'DESIGN PREVIEW · NOT LIVE'
+      };
+      return `
       <article class="mastery-item">
         <div class="mastery-top"><span>${escapeHtml(reward.tier)}</span><span>LEVEL ${escapeHtml(reward.level)}</span></div>
         <h4>${escapeHtml(reward.name)}</h4>
         <div class="mastery-type">${escapeHtml(reward.type)}</div>
         <p>${escapeHtml(reward.description)}</p>
-        <span class="preview-state">Design preview · verify in-game</span>
-      </article>`).join('');
+        <span class="preview-state status-${escapeHtml(status)}">${escapeHtml(labels[status] || 'STATUS NOT CONFIRMED')}</span>
+      </article>`;
+    }).join('');
+    const milestoneCount = skill.milestoneCount ?? (skill.rewards || []).length;
+    const detail = rewards || `<p class="data-note">${escapeHtml(skill.detailNote || 'The current server registry contains this progression table, but individual entries are not expanded in this public index.')}</p>`;
     $('#skill-dialog-content').innerHTML = `
       <div class="dialog-inner">
         <div class="eyebrow"><span class="eyebrow-line"></span> DISCIPLINE RECORD · ${escapeHtml(skill.name.toUpperCase())}</div>
         <h2>${escapeHtml(skill.name)}</h2>
         <p class="dialog-description">${escapeHtml(skill.description)}</p>
         <div class="experience-box"><strong>How experience is earned</strong><p>${escapeHtml(skill.experience)}</p><small>${escapeHtml(skill.xpStatus || 'XP source status not specified')}</small></div>
-        <div class="eyebrow"><span class="eyebrow-line"></span> THE TEN MASTERY THRESHOLDS</div>
-        <div class="mastery-list">${rewards}</div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(skill.progressionHeading || `${milestoneCount} PROGRESSION RECORDS`)}</div>
+        <div class="mastery-list">${detail}</div>
       </div>`;
     dialog.showModal();
   }

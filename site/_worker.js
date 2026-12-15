@@ -1,5 +1,5 @@
 const DEFAULT_SERVER = '194.153.216.153:25750';
-const SKILLS = ['Mining','Excavation','Woodcutting','Farming','Fishing','Combat','Archery','Defense','Agility','Smithing','Enchanting','Alchemy','Construction','Exploration','Commerce'];
+const SKILLS = ['Mining','Excavation','Woodcutting','Farming','Fishing','Combat','Archery','Defense','Agility','Smithing','Enchanting','Alchemy','Construction','Exploration','Commerce','Runecrafting','Magika'];
 const TIERS = ['Novice','Apprentice','Practitioner','Journeyman','Specialist','Expert','Master','Grandmaster','Legendary','Transcendent'];
 
 function json(data, status = 200, headers = {}) {
@@ -164,10 +164,10 @@ async function apiRoute(request, env, url) {
         await env.DB.prepare(`INSERT INTO player_skills (uuid, skill_key, level, xp, updated_at) VALUES (?, ?, ?, ?, ?)
           ON CONFLICT(uuid, skill_key) DO UPDATE SET level=excluded.level, xp=excluded.xp, updated_at=excluded.updated_at WHERE player_skills.level != excluded.level OR player_skills.xp != excluded.xp`).bind(uuid,skill,clampInt(stat.level,0,100,0),clampInt(stat.xp,0,Number.MAX_SAFE_INTEGER,0),now).run();
       }
-      for (const mastery of Array.isArray(player.masteries) ? player.masteries.slice(0,150) : []) {
+      for (const mastery of Array.isArray(player.masteries) ? player.masteries.slice(0,165) : []) {
         if (!SKILLS.includes(mastery.skill) || !TIERS.includes(mastery.tier)) continue;
         await env.DB.prepare(`INSERT INTO mastery_unlocks (uuid, skill_key, mastery_key, unlocked_at, reward_status) VALUES (?, ?, ?, ?, ?)
-          ON CONFLICT(uuid, skill_key, mastery_key) DO UPDATE SET reward_status=excluded.reward_status WHERE mastery_unlocks.reward_status != excluded.reward_status`).bind(uuid,mastery.skill,mastery.tier,Number(mastery.unlockedAt || now),String(mastery.rewardStatus || 'design_preview').slice(0,40)).run();
+          ON CONFLICT(uuid, skill_key, mastery_key) DO UPDATE SET reward_status=excluded.reward_status WHERE mastery_unlocks.reward_status != excluded.reward_status`).bind(uuid,mastery.skill,mastery.tier,Number(mastery.unlockedAt || now),String(mastery.rewardStatus || 'status_unmapped').slice(0,40)).run();
       }
       for (const achievement of Array.isArray(player.achievements) ? player.achievements.slice(0,100) : []) {
         const key = String(achievement.key || '').slice(0,80); if (!/^[a-zA-Z0-9_.:-]+$/.test(key)) continue;

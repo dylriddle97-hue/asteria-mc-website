@@ -218,7 +218,7 @@
         host.innerHTML = '<div class="home-empty-state"><strong>The hall awaits its first public records.</strong><span>Adventurers appear here when they opt into a public profile and their game data is synced.</span></div>';
         return;
       }
-      host.innerHTML = data.rows.slice(0,5).map((row,index) => \`<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">\${String(index+1).padStart(2,'0')}</span><strong>\${escapeHtml(row.username)}</strong><span>Level \${escapeHtml(row.level)}</span></a>\`).join('');
+      host.innerHTML = data.rows.slice(0,5).map((row,index) => `<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">${String(index+1).padStart(2,'0')}</span><strong>${escapeHtml(row.username)}</strong><span>Level ${escapeHtml(row.level)}</span></a>`).join('');
     } catch {
       host.innerHTML = '<div class="home-empty-state"><strong>Records are temporarily unavailable.</strong><span>Try the full rankings page again in a moment.</span></div>';
     }
@@ -337,11 +337,11 @@
     if (!name) { result.textContent = 'Enter a Minecraft username to search.'; return; }
     result.textContent = 'Searching public adventurer records…';
     try {
-      const response = await fetch(api(\`/api/player?name=\${encodeURIComponent(name)}\`), {headers:{'Accept':'application/json'}});
+      const response = await fetch(api(`/api/player?name=${encodeURIComponent(name)}`), {headers:{'Accept':'application/json'}});
       const data = await response.json();
       if (!response.ok || !data.found) { result.textContent = data.message || 'No public record was found.'; return; }
       const p = data.player;
-      result.innerHTML = \`<div class="public-player-card"><h3>\${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>Character level \${escapeHtml(p.overall_level ?? '—')}</span><span>\${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>\${(data.masteries || []).length} mastery unlocks</span></div><div class="public-player-skills">\${(data.skills || []).map(s => \`<span>\${escapeHtml(s.skill_key)} · Lv \${escapeHtml(s.level)}</span>\`).join('') || '<span>No skill records yet</span>'}</div></div>\`;
+      result.innerHTML = `<div class="public-player-card"><h3>${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>Character level ${escapeHtml(p.overall_level ?? '—')}</span><span>${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>${(data.masteries || []).length} mastery unlocks</span></div><div class="public-player-skills">${(data.skills || []).map(s => `<span>${escapeHtml(s.skill_key)} · Lv ${escapeHtml(s.level)}</span>`).join('') || '<span>No skill records yet</span>'}</div></div>`;
     } catch { result.textContent = 'The public player database is not connected yet.'; }
   }
   document.querySelectorAll('[data-player-search]').forEach(form => {
@@ -375,7 +375,7 @@
       const stateClass = 'status-dot ' + (online === true ? 'online' : online === false ? 'offline' : 'unknown');
       dots.forEach(dot => { dot.className = stateClass; });
       labels.forEach(label => { label.textContent = online === true ? 'Online and ready' : online === false ? 'Currently offline' : 'Status unavailable'; });
-      counts.forEach(count => { count.textContent = players?.online != null ? \`\${players.online} / \${players.max ?? '—'}\` : '— / —'; });
+      counts.forEach(count => { count.textContent = players?.online != null ? `${players.online} / ${players.max ?? '—'}` : '— / —'; });
       versions.forEach(version => { version.textContent = serverVersion || '—'; });
     };
     try {

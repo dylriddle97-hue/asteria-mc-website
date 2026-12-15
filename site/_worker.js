@@ -43,7 +43,7 @@ async function currentSession(request, env) {
   const token = parseCookies(request.headers.get('Cookie') || '').asteria_session;
   if (!token) return null;
   const hash = await sha256(token);
-  const row = await env.DB.prepare(`SELECT s.uuid, s.expires_at, p.username, p.overall_level, p.overall_xp, p.discord_username, p.is_public FROM sessions s JOIN players p ON p.uuid=s.uuid WHERE s.token_hash=? AND s.expires_at>?`).bind(hash, Date.now()).first();
+  const row = await env.DB.prepare(`SELECT s.uuid, s.expires_at, p.username, p.overall_level, p.overall_xp, p.overall_rank_key, p.overall_rank_name, p.discord_username, p.is_public FROM sessions s JOIN players p ON p.uuid=s.uuid WHERE s.token_hash=? AND s.expires_at>?`).bind(hash, Date.now()).first();
   return row || null;
 }
 async function getPlayerSkills(env, uuid) {
@@ -56,6 +56,21 @@ async function getPlayerMasteries(env, uuid) {
 }
 async function getPlayerAchievements(env, uuid) {
   const result = await env.DB.prepare('SELECT achievement_key, unlocked_at FROM achievements WHERE uuid=? ORDER BY unlocked_at DESC').bind(uuid).all();
+  return result.results || [];
+}
+async function getPlayerPrayer(env, uuid) {
+  const row = await env.DB.prepare('SELECT level, xp, points, unlocked_prayers_json, updated_at FROM player_prayer WHERE uuid=?').bind(uuid).first();
+  if (!row) return null;
+  let unlockedPrayers = [];
+  try { unlockedPrayers = JSON.parse(row.unlocked_prayers_json || '[]'); } catch { unlockedPrayers = []; }
+  return {level:row.level,xp:row.xp,points:row.points,unlockedPrayers:Array.isArray(unlockedPrayers)?unlockedPrayers:[],updatedAt:row.updated_at};
+}
+async function getPlayerEquipment(env, uuid) {
+  const result = await env.DB.prepare('SELECT slot_key, item_key, display_name, rarity, updated_at FROM player_equipment WHERE uuid=? ORDER BY slot_key').bind(uuid).all();
+  return result.results || [];
+}
+async function getPlayerAccessories(env, uuid) {
+  const result = await env.DB.prepare('SELECT slot_key, item_key, display_name, rarity, updated_at FROM player_accessories WHERE uuid=? ORDER BY slot_key').bind(uuid).all();
   return result.results || [];
 }
 async function getStatus(env) {
@@ -73,7 +88,35 @@ async function getStatus(env) {
 async function apiRoute(request, env, url) {
   const path = url.pathname;
   if (request.method === 'GET' && path === '/api/health') {
-    return json({ok:true,databaseConfigured:!!env.DB,bridgeConfigured:!!env.BRIDGE_TOKEN,authConfigured:!!(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET),serverConfigured:!!(env.MC_SERVER_ADDRESS || DEFAULT_SERVER),storeReady:!!env.TEBEX_STORE_URL});
+    let databaseConnected = false, schemaReady = false, bridgeState = null;
+    if (env.DB) {
+      try {
+        const ping = await env.DB.prepare('SELECT 1 AS ok').first();
+        databaseConnected = !!ping;
+        if (databaseConnected) {
+          const tables = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('players','bridge_state')").all();
+          const names = new Set((tables.results || []).map(row => row.name));
+          schemaReady = names.has('players') && names.has('bridge_state');
+          if (schemaReady) bridgeState = await env.DB.prepare('SELECT plugin_version,last_seen,last_sync,synced_players FROM bridge_state WHERE id=1').first();
+        }
+      } catch { databaseConnected = false; }
+    }
+    const lastSeen = bridgeState?.last_seen ?? null;
+    return json({
+      ok:true,
+      databaseConfigured:!!env.DB,
+      databaseConnected,
+      schemaReady,
+      bridgeConfigured:!!env.BRIDGE_TOKEN,
+      bridgeOnline:lastSeen != null && Date.now()-lastSeen <= 5*60*1000,
+      bridgeLastSeen:lastSeen,
+      bridgeLastSync:bridgeState?.last_sync ?? null,
+      bridgePluginVersion:bridgeState?.plugin_version ?? null,
+      syncedPlayers:bridgeState?.synced_players ?? 0,
+      authConfigured:!!(env.DISCORD_CLIENT_ID && env.DISCORD_CLIENT_SECRET),
+      serverConfigured:!!(env.MC_SERVER_ADDRESS || DEFAULT_SERVER),
+      storeReady:!!env.TEBEX_STORE_URL
+    });
   }
   if (request.method === 'GET' && path === '/api/status') return getStatus(env);
   if (request.method === 'GET' && path === '/api/config') {
@@ -88,7 +131,7 @@ async function apiRoute(request, env, url) {
   if (request.method === 'GET' && path === '/api/auth/me') {
     const session = await currentSession(request, env);
     if (!session) return json({authenticated:false});
-    return json({authenticated:true,player:{uuid:session.uuid,username:session.username,overallLevel:session.overall_level,overallXp:session.overall_xp,discordUsername:session.discord_username,isPublic:session.is_public === 1,skills:await getPlayerSkills(env,session.uuid),masteries:await getPlayerMasteries(env,session.uuid),achievements:await getPlayerAchievements(env,session.uuid)}});
+    return json({authenticated:true,player:{uuid:session.uuid,username:session.username,overallLevel:session.overall_level,overallXp:session.overall_xp,overallRankKey:session.overall_rank_key,overallRankName:session.overall_rank_name,discordUsername:session.discord_username,isPublic:session.is_public === 1,skills:await getPlayerSkills(env,session.uuid),masteries:await getPlayerMasteries(env,session.uuid),achievements:await getPlayerAchievements(env,session.uuid),prayer:await getPlayerPrayer(env,session.uuid),equipment:await getPlayerEquipment(env,session.uuid),accessories:await getPlayerAccessories(env,session.uuid)}});
   }
   if (request.method === 'POST' && path === '/api/auth/logout') {
     const origin = request.headers.get('Origin');
@@ -112,11 +155,11 @@ async function apiRoute(request, env, url) {
     if (!env.DB) return json({ready:false,rows:[],message:'The player database has not been connected yet.'});
     const skill = url.searchParams.get('skill') || 'overall';
     if (skill === 'overall') {
-      const result = await env.DB.prepare('SELECT uuid, username, overall_level AS level, overall_xp AS xp FROM players WHERE is_public=1 ORDER BY overall_level DESC, overall_xp DESC LIMIT 25').all();
+      const result = await env.DB.prepare('SELECT username, overall_level AS level, overall_xp AS xp, overall_rank_key AS rank_key, overall_rank_name AS rank_name FROM players WHERE is_public=1 ORDER BY overall_level DESC, overall_xp DESC LIMIT 25').all();
       return json({ready:true,skill,rows:result.results || []}, 200, {'Cache-Control':'public, max-age=30'});
     }
     if (!SKILLS.includes(skill)) return json({ready:false,rows:[],message:'Unknown discipline.'},400);
-    const result = await env.DB.prepare('SELECT p.uuid, p.username, s.level, s.xp FROM player_skills s JOIN players p ON p.uuid=s.uuid WHERE s.skill_key=? AND p.is_public=1 ORDER BY s.level DESC, s.xp DESC LIMIT 25').bind(skill).all();
+    const result = await env.DB.prepare('SELECT p.username, s.level, s.xp, s.rank_key, s.rank_name FROM player_skills s JOIN players p ON p.uuid=s.uuid WHERE s.skill_key=? AND p.is_public=1 ORDER BY s.level DESC, s.xp DESC LIMIT 25').bind(skill).all();
     return json({ready:true,skill,rows:result.results || []},200,{'Cache-Control':'public, max-age=30'});
   }
   if (request.method === 'GET' && path === '/api/player') {
@@ -124,9 +167,10 @@ async function apiRoute(request, env, url) {
     const name = url.searchParams.get('name');
     const uuid = url.searchParams.get('uuid');
     if (!name && !uuid) return json({found:false,message:'Provide a player name or UUID.'},400);
-    const player = uuid ? await env.DB.prepare('SELECT uuid, username, overall_level, overall_xp, first_joined, last_seen FROM players WHERE uuid=? AND is_public=1').bind(normalizeUuid(uuid)).first() : await env.DB.prepare('SELECT uuid, username, overall_level, overall_xp, first_joined, last_seen FROM players WHERE username=? COLLATE NOCASE AND is_public=1').bind(name).first();
-    if (!player) return json({found:false,message:'No public adventurer record was found.'},404);
-    return json({found:true,player,skills:await getPlayerSkills(env,player.uuid),masteries:await getPlayerMasteries(env,player.uuid)});
+    const record = uuid ? await env.DB.prepare('SELECT uuid, username, overall_level, overall_xp, overall_rank_key, overall_rank_name, first_joined, last_seen FROM players WHERE uuid=? AND is_public=1').bind(normalizeUuid(uuid)).first() : await env.DB.prepare('SELECT uuid, username, overall_level, overall_xp, overall_rank_key, overall_rank_name, first_joined, last_seen FROM players WHERE username=? COLLATE NOCASE AND is_public=1').bind(name).first();
+    if (!record) return json({found:false,message:'No public adventurer record was found.'},404);
+    const player = {username:record.username,overall_level:record.overall_level,overall_xp:record.overall_xp,overall_rank_key:record.overall_rank_key,overall_rank_name:record.overall_rank_name,first_joined:record.first_joined,last_seen:record.last_seen};
+    return json({found:true,player,skills:await getPlayerSkills(env,record.uuid),masteries:await getPlayerMasteries(env,record.uuid),achievements:await getPlayerAchievements(env,record.uuid),prayer:await getPlayerPrayer(env,record.uuid),equipment:await getPlayerEquipment(env,record.uuid),accessories:await getPlayerAccessories(env,record.uuid)});
   }
   if (request.method === 'POST' && path === '/api/bridge/link-code') {
     if (!bridgeAuthorized(request,env)) return json({error:'Unauthorized'},401);
@@ -155,31 +199,55 @@ async function apiRoute(request, env, url) {
       const overallLevel = clampInt(player.overallLevel,1,1000,1);
       const overallXp = clampInt(player.overallXp,0,Number.MAX_SAFE_INTEGER,0);
       const lastSeen = player.lastSeen == null ? null : clampInt(player.lastSeen,0,Number.MAX_SAFE_INTEGER,now);
-      await env.DB.prepare(`INSERT INTO players (uuid, username, overall_level, overall_xp, first_joined, last_seen, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(uuid) DO UPDATE SET username=excluded.username, overall_level=excluded.overall_level, overall_xp=excluded.overall_xp, last_seen=COALESCE(excluded.last_seen, players.last_seen), updated_at=excluded.updated_at
-        WHERE players.username != excluded.username OR players.overall_level != excluded.overall_level OR players.overall_xp != excluded.overall_xp OR (excluded.last_seen IS NOT NULL AND players.last_seen IS NOT excluded.last_seen)`).bind(uuid,player.username,overallLevel,overallXp,Number(player.firstJoined || now),lastSeen,now).run();
+      const rankKey = safeKey(player.overallRankKey,64);
+      const rankName = safeLabel(player.overallRankName,80);
+      await env.DB.prepare(`INSERT INTO players (uuid, username, overall_level, overall_xp, overall_rank_key, overall_rank_name, first_joined, last_seen, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(uuid) DO UPDATE SET username=excluded.username, overall_level=excluded.overall_level, overall_xp=excluded.overall_xp, overall_rank_key=COALESCE(excluded.overall_rank_key,players.overall_rank_key), overall_rank_name=COALESCE(excluded.overall_rank_name,players.overall_rank_name), last_seen=COALESCE(excluded.last_seen, players.last_seen), updated_at=excluded.updated_at
+        WHERE players.username != excluded.username OR players.overall_level != excluded.overall_level OR players.overall_xp != excluded.overall_xp OR (excluded.overall_rank_key IS NOT NULL AND players.overall_rank_key IS NOT excluded.overall_rank_key) OR (excluded.overall_rank_name IS NOT NULL AND players.overall_rank_name IS NOT excluded.overall_rank_name) OR (excluded.last_seen IS NOT NULL AND players.last_seen IS NOT excluded.last_seen)`).bind(uuid,player.username,overallLevel,overallXp,rankKey,rankName,Number(player.firstJoined || now),lastSeen,now).run();
       const skills = player.skills && typeof player.skills === 'object' ? player.skills : {};
       for (const skill of SKILLS) {
-        const stat = skills[skill]; if (!stat) continue;
-        await env.DB.prepare(`INSERT INTO player_skills (uuid, skill_key, level, xp, updated_at) VALUES (?, ?, ?, ?, ?)
-          ON CONFLICT(uuid, skill_key) DO UPDATE SET level=excluded.level, xp=excluded.xp, updated_at=excluded.updated_at WHERE player_skills.level != excluded.level OR player_skills.xp != excluded.xp`).bind(uuid,skill,clampInt(stat.level,0,100,0),clampInt(stat.xp,0,Number.MAX_SAFE_INTEGER,0),now).run();
+        const stat = skills[skill]; if (!stat || typeof stat !== 'object') continue;
+        await env.DB.prepare(`INSERT INTO player_skills (uuid, skill_key, level, xp, rank_key, rank_name, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(uuid, skill_key) DO UPDATE SET level=excluded.level, xp=excluded.xp, rank_key=COALESCE(excluded.rank_key,player_skills.rank_key), rank_name=COALESCE(excluded.rank_name,player_skills.rank_name), updated_at=excluded.updated_at
+          WHERE player_skills.level != excluded.level OR player_skills.xp != excluded.xp OR (excluded.rank_key IS NOT NULL AND player_skills.rank_key IS NOT excluded.rank_key) OR (excluded.rank_name IS NOT NULL AND player_skills.rank_name IS NOT excluded.rank_name)`).bind(uuid,skill,clampInt(stat.level,0,100,0),clampInt(stat.xp,0,Number.MAX_SAFE_INTEGER,0),safeKey(stat.rankKey,64),safeLabel(stat.rankName,80),now).run();
       }
       for (const mastery of Array.isArray(player.masteries) ? player.masteries.slice(0,165) : []) {
         if (!SKILLS.includes(mastery.skill) || !TIERS.includes(mastery.tier)) continue;
         await env.DB.prepare(`INSERT INTO mastery_unlocks (uuid, skill_key, mastery_key, unlocked_at, reward_status) VALUES (?, ?, ?, ?, ?)
-          ON CONFLICT(uuid, skill_key, mastery_key) DO UPDATE SET reward_status=excluded.reward_status WHERE mastery_unlocks.reward_status != excluded.reward_status`).bind(uuid,mastery.skill,mastery.tier,Number(mastery.unlockedAt || now),String(mastery.rewardStatus || 'status_unmapped').slice(0,40)).run();
+          ON CONFLICT(uuid, skill_key, mastery_key) DO UPDATE SET reward_status=excluded.reward_status WHERE mastery_unlocks.reward_status != excluded.reward_status`).bind(uuid,mastery.skill,mastery.tier,clampInt(mastery.unlockedAt,0,Number.MAX_SAFE_INTEGER,now),safeKey(mastery.rewardStatus,40) || 'status_unmapped').run();
       }
       for (const achievement of Array.isArray(player.achievements) ? player.achievements.slice(0,100) : []) {
-        const key = String(achievement.key || '').slice(0,80); if (!/^[a-zA-Z0-9_.:-]+$/.test(key)) continue;
-        await env.DB.prepare('INSERT OR IGNORE INTO achievements (uuid, achievement_key, unlocked_at) VALUES (?, ?, ?)').bind(uuid,key,Number(achievement.unlockedAt || now)).run();
+        const key = safeKey(achievement.key,80); if (!key) continue;
+        await env.DB.prepare('INSERT OR IGNORE INTO achievements (uuid, achievement_key, unlocked_at) VALUES (?, ?, ?)').bind(uuid,key,clampInt(achievement.unlockedAt,0,Number.MAX_SAFE_INTEGER,now)).run();
+      }
+      if (player.prayer && typeof player.prayer === 'object') {
+        const unlocked = Array.isArray(player.prayer.unlockedPrayers) ? player.prayer.unlockedPrayers.slice(0,100).map(item => safeKey(item,80)).filter(Boolean) : [];
+        await env.DB.prepare(`INSERT INTO player_prayer (uuid, level, xp, points, unlocked_prayers_json, updated_at) VALUES (?, ?, ?, ?, ?, ?)
+          ON CONFLICT(uuid) DO UPDATE SET level=excluded.level, xp=excluded.xp, points=excluded.points, unlocked_prayers_json=excluded.unlocked_prayers_json, updated_at=excluded.updated_at`).bind(uuid,clampInt(player.prayer.level,1,1000,1),clampInt(player.prayer.xp,0,Number.MAX_SAFE_INTEGER,0),clampInt(player.prayer.points,0,1000000,0),JSON.stringify(unlocked),now).run();
+      }
+      for (const [field,table,limit] of [['equipment','player_equipment',16],['accessories','player_accessories',32]]) {
+        if (!Array.isArray(player[field])) continue;
+        const entries = player[field].slice(0,limit);
+        const statements = [env.DB.prepare(`DELETE FROM ${table} WHERE uuid=?`).bind(uuid)];
+        for (const item of entries) {
+          const slot = safeKey(item.slot,48), itemKey = safeKey(item.itemKey,96), displayName = safeLabel(item.displayName,80);
+          if (!slot || !itemKey || !displayName) continue;
+          statements.push(env.DB.prepare(`INSERT INTO ${table} (uuid, slot_key, item_key, display_name, rarity, updated_at) VALUES (?, ?, ?, ?, ?, ?)`).bind(uuid,slot,itemKey,displayName,safeLabel(item.rarity,32),now));
+        }
+        await env.DB.batch(statements);
       }
       synced++;
     }
-    return json({ok:true,synced,received:body.players.length,updatedAt:now});
+    const pluginVersion = safeLabel(body.pluginVersion,48);
+    await env.DB.prepare(`INSERT INTO bridge_state (id, plugin_version, last_seen, last_sync, synced_players, updated_at) VALUES (1, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET plugin_version=COALESCE(excluded.plugin_version,bridge_state.plugin_version), last_seen=excluded.last_seen, last_sync=excluded.last_sync, synced_players=excluded.synced_players, updated_at=excluded.updated_at`).bind(pluginVersion,now,now,synced,now).run();
+    return json({ok:true,synced,received:body.players.length,pluginVersion,updatedAt:now});
   }
   return json({error:'Not found'},404);
 }
 function clampInt(value,min,max,fallback) { const n=Number(value); if (!Number.isFinite(n)) return fallback; return Math.min(max,Math.max(min,Math.floor(n))); }
+function safeKey(value,max=80) { const s=String(value || '').trim(); return s.length>0 && s.length<=max && /^[A-Za-z0-9_.:-]+$/.test(s) ? s : null; }
+function safeLabel(value,max=80) { const s=String(value || '').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,max); return s || null; }
 function safeHttpsUrl(value) { try { const u=new URL(String(value || '')); return u.protocol==='https:' && (u.hostname==='tebex.io' || u.hostname.endsWith('.tebex.io') || u.hostname==='tebex.store' || u.hostname.endsWith('.tebex.store')) ? u.toString() : null; } catch { return null; } }
 function safeDiscordInvite(value) { try { const u=new URL(String(value || '')); return u.protocol==='https:' && (u.hostname==='discord.gg' || u.hostname==='discord.com' || u.hostname==='www.discord.com') && (u.pathname.startsWith('/')) ? u.toString() : null; } catch { return null; } }
 

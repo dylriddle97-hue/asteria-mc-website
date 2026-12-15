@@ -1,22 +1,24 @@
 {
   "name": "Asteria MC",
   "short_name": "Asteria",
-  "description": "A medieval celestial fantasy Minecraft realm. A world beyond the stars.",
+  "description": "A medieval fantasy Minecraft Java realm. A world beyond the stars.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f0e7"theme_color": "#f4f0e7"icons": [
+  "background_color": "#f4f0e7",
+  "theme_color": "#f4f0e7",
+  "icons": [
     {
-      "src": "/assets/asteria-favicon.png?v=20261215",
+      "src": "/assets/asteria-favicon.png?v=20261215-portal",
       "sizes": "256x256",
       "type": "image/png"
     },
     {
-      "src": "/assets/asteria-square-512.png?v=20261215",
+      "src": "/assets/asteria-square-512.png?v=20261215-portal",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "/assets/asteria-square.png?v=20261215",
+      "src": "/assets/asteria-square.png?v=20261215-portal",
       "sizes": "1024x1024",
       "type": "image/png"
     }

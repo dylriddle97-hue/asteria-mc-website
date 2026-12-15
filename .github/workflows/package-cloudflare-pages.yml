@@ -19,6 +19,41 @@ jobs:
     steps:
       - name: Check out the website
         uses: actions/checkout@v4
+      - name: Validate site source
+        run: |
+          node --check site/app.js
+          python3 - <<'PY'
+          import json, re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          root = Path("site")
+          source = (root / "index.html").read_text(encoding="utf-8")
+          parser = HTMLParser(convert_charrefs=True)
+          parser.feed(source)
+          parser.close()
+          json.loads((root / "manifest.webmanifest").read_text(encoding="utf-8"))
+
+          ids = re.findall(r'\bid="([^"]+)"', source)
+          duplicates = sorted({item for item in ids if ids.count(item) > 1})
+          if duplicates:
+              raise SystemExit(f"Duplicate HTML IDs: {duplicates}")
+
+          pages = set(re.findall(r'data-page="([^"]+)"', source))
+          routes = set(re.findall(r'data-route="([^"]+)"', source))
+          missing_routes = sorted(routes - pages)
+          if missing_routes:
+              raise SystemExit(f"Navigation routes without pages: {missing_routes}")
+
+          references = re.findall(r'(?:src|href)="(/assets/[^"?]+)', source)
+          for srcset in re.findall(r'srcset="([^"]+)"', source):
+              references.extend(part.strip().split()[0].split("?")[0] for part in srcset.split(","))
+          missing_assets = sorted({item for item in references if not (root / item.lstrip("/")).is_file()})
+          if missing_assets:
+              raise SystemExit(f"Missing local assets: {missing_assets}")
+
+          print(f"Validated {len(pages)} pages, {len(ids)} IDs, and local asset references.")
+          PY
       - name: Package the static site
         run: |
           cd site

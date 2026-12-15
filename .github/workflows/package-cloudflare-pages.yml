@@ -1,4 +1,4 @@
-name: Package Asteria Cloudflare Pages V1 Direct Upload
+name: Package Asteria Cloudflare Pages Direct Upload
 
 on:
   push:

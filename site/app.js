@@ -28,13 +28,12 @@
     }
   }
 
-  $('#copy-ip-hero')?.addEventListener('click', copyAddress);
-  $('#copy-ip-bar')?.addEventListener('click', copyAddress);
-  $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
-  const fallbackCopy = $('#copy-ip-fallback');
-  if (fallbackCopy) {
-    fallbackCopy.textContent = serverAddressFallback + ' ⧉';
-    fallbackCopy.addEventListener('click', async () => {
+  document.querySelectorAll('[data-copy-server]').forEach(button => {
+    button.addEventListener('click', () => { copyAddress(); setMenuOpen(false); });
+  });
+  document.querySelectorAll('#copy-ip-fallback,#copy-ip-play-fallback').forEach(button => {
+    button.textContent = serverAddressFallback + ' ⧉';
+    button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(serverAddressFallback);
         toast('Direct IP fallback copied: ' + serverAddressFallback);
@@ -42,7 +41,7 @@
         toast('Direct IP fallback: ' + serverAddressFallback);
       }
     });
-  }
+  });
   $('#year').textContent = new Date().getFullYear();
 
   const guiLightbox = $('#gui-lightbox');
@@ -83,16 +82,16 @@
   const nav = $('#main-nav');
   function setMenuOpen(open) {
     nav?.classList.toggle('open', open);
+    if (!open) document.querySelectorAll('.nav-more[open]').forEach(item => { item.open = false; });
     menuButton?.setAttribute('aria-expanded', String(open));
     menuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
   }
   menuButton?.addEventListener('click', () => setMenuOpen(!nav?.classList.contains('open')));
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
-  $('#copy-ip-nav')?.addEventListener('click', () => { copyAddress(); setMenuOpen(false); });
 
   function route() {
     const requested = (location.hash || '#home').replace('#', '').split('?')[0];
-    const page = ['home','world','codex','rankings','armory','interfaces','systems','updates','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
+    const page = ['home','play','world','codex','rankings','armory','interfaces','systems','updates','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
     document.querySelectorAll('.page-view').forEach(view => {
       const active = view.dataset.page === page;
       view.hidden = !active;
@@ -207,6 +206,24 @@
     select.addEventListener('change', loadLeaderboard);
   }
 
+  async function loadHomeLeaderboard() {
+    const host = $('#home-leaderboard-list');
+    if (!host) return;
+    host.innerHTML = '<p class="home-empty-state">Consulting the public records…</p>';
+    try {
+      const response = await fetch(api('/api/leaderboards?skill=overall'), {headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('Leaderboard service unavailable');
+      const data = await response.json();
+      if (!data.ready || !data.rows?.length) {
+        host.innerHTML = '<div class="home-empty-state"><strong>The hall awaits its first public records.</strong><span>Adventurers appear here when they opt into a public profile and their game data is synced.</span></div>';
+        return;
+      }
+      host.innerHTML = data.rows.slice(0,5).map((row,index) => \`<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">\${String(index+1).padStart(2,'0')}</span><strong>\${escapeHtml(row.username)}</strong><span>Level \${escapeHtml(row.level)}</span></a>\`).join('');
+    } catch {
+      host.innerHTML = '<div class="home-empty-state"><strong>Records are temporarily unavailable.</strong><span>Try the full rankings page again in a moment.</span></div>';
+    }
+  }
+
   async function loadLeaderboard() {
     const body = $('#leaderboard-body');
     if (!body) return;
@@ -315,19 +332,25 @@
     window.location.href = `/auth/discord/start?code=${encodeURIComponent(code)}`;
   });
 
-  $('#player-search-form')?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const name = $('#player-search-name').value.trim();
-    const result = $('#player-search-result');
+  async function searchPublicPlayer(name, result) {
+    if (!result) return;
     if (!name) { result.textContent = 'Enter a Minecraft username to search.'; return; }
     result.textContent = 'Searching public adventurer records…';
     try {
-      const response = await fetch(api(`/api/player?name=${encodeURIComponent(name)}`), {headers:{'Accept':'application/json'}});
+      const response = await fetch(api(\`/api/player?name=\${encodeURIComponent(name)}\`), {headers:{'Accept':'application/json'}});
       const data = await response.json();
       if (!response.ok || !data.found) { result.textContent = data.message || 'No public record was found.'; return; }
       const p = data.player;
-      result.innerHTML = `<div class="public-player-card"><h3>${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>Character level ${escapeHtml(p.overall_level ?? '—')}</span><span>${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>${(data.masteries || []).length} mastery unlocks</span></div><div class="public-player-skills">${(data.skills || []).map(s => `<span>${escapeHtml(s.skill_key)} · Lv ${escapeHtml(s.level)}</span>`).join('') || '<span>No skill records yet</span>'}</div></div>`;
+      result.innerHTML = \`<div class="public-player-card"><h3>\${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>Character level \${escapeHtml(p.overall_level ?? '—')}</span><span>\${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>\${(data.masteries || []).length} mastery unlocks</span></div><div class="public-player-skills">\${(data.skills || []).map(s => \`<span>\${escapeHtml(s.skill_key)} · Lv \${escapeHtml(s.level)}</span>\`).join('') || '<span>No skill records yet</span>'}</div></div>\`;
     } catch { result.textContent = 'The public player database is not connected yet.'; }
+  }
+  document.querySelectorAll('[data-player-search]').forEach(form => {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const input = form.querySelector('input');
+      const result = document.querySelector(form.dataset.result || '');
+      searchPublicPlayer(input?.value.trim() || '', result);
+    });
   });
 
   async function loadPublicConfig() {
@@ -344,15 +367,16 @@
   }
 
   async function loadStatus() {
-    const dot = $('#status-dot');
-    const label = $('#status-text');
-    const count = $('#player-count');
-    const version = $('#server-version');
+    const dots = [...document.querySelectorAll('[data-status-role="dot"]')];
+    const labels = [...document.querySelectorAll('[data-status-role="text"]')];
+    const counts = [...document.querySelectorAll('[data-status-role="players"]')];
+    const versions = [...document.querySelectorAll('[data-status-role="version"]')];
     const apply = (online, players, serverVersion) => {
-      dot.className = 'status-dot ' + (online === true ? 'online' : online === false ? 'offline' : 'unknown');
-      label.textContent = online === true ? 'Online and ready' : online === false ? 'Currently offline' : 'Status unavailable';
-      count.textContent = players?.online != null ? `${players.online} / ${players.max ?? '—'}` : '— / —';
-      version.textContent = serverVersion || '—';
+      const stateClass = 'status-dot ' + (online === true ? 'online' : online === false ? 'offline' : 'unknown');
+      dots.forEach(dot => { dot.className = stateClass; });
+      labels.forEach(label => { label.textContent = online === true ? 'Online and ready' : online === false ? 'Currently offline' : 'Status unavailable'; });
+      counts.forEach(count => { count.textContent = players?.online != null ? \`\${players.online} / \${players.max ?? '—'}\` : '— / —'; });
+      versions.forEach(version => { version.textContent = serverVersion || '—'; });
     };
     try {
       let response = await fetch(api('/api/status'), {headers:{'Accept':'application/json'}});
@@ -378,6 +402,7 @@
   renderFurnitureCollections();
   populateLeaderboardSelect();
   loadStatus();
+  loadHomeLeaderboard();
   loadPublicConfig();
   setInterval(loadStatus, 60000);
   route();

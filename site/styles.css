@@ -272,3 +272,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
   .gui-lightbox-inner { padding:10px; }
   .gui-lightbox img { max-height:calc(100vh - 100px); }
 }
+
+
+/* V1.0 brand lockup refinements. */
+.footer-top { grid-template-columns:170px 1fr 1.2fr; gap:38px; }
+.footer-logo { width:150px; max-height:100px; object-fit:contain; }
+@media (max-width:720px) {
+  .main-nav { top:82px; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .footer-logo { width:124px; max-height:80px; }
+}

@@ -29,7 +29,6 @@
   $('#copy-ip-hero')?.addEventListener('click', copyAddress);
   $('#copy-ip-bar')?.addEventListener('click', copyAddress);
   $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
-  $('#copy-ip-nav')?.addEventListener('click', copyAddress);
   $('#year').textContent = new Date().getFullYear();
 
   const guiLightbox = $('#gui-lightbox');
@@ -68,6 +67,11 @@
   menuButton?.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', String(open));
+  });
+  $('#copy-ip-nav')?.addEventListener('click', () => {
+    copyAddress();
+    nav?.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
   });
 
   function route() {

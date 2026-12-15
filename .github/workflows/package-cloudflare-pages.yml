@@ -3,6 +3,7 @@ name: Package Asteria Cloudflare Pages Direct Upload
 on:
   push:
     branches:
+      - main
       - website-v1-launch
   workflow_dispatch:
 

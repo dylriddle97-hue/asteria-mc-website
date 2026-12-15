@@ -354,16 +354,22 @@
   });
 
   async function loadPublicConfig() {
-    const link = $('#community-link');
-    if (!link) return;
+    const links = [$('#community-link'), $('#community-nav-link'), $('#home-community-link')].filter(Boolean);
     let invite = config.discordInviteUrl;
     try {
       const response = await fetch(api('/api/config'));
       if (response.ok) { const data = await response.json(); invite = data.discordInviteUrl || invite; }
     } catch { /* keep the local public config */ }
-    if (invite && /^https:\/\//i.test(invite)) {
-      link.href = invite; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.hidden = false;
-    } else link.hidden = true;
+    links.forEach(link => {
+      if (invite && /^https:\/\//i.test(invite)) {
+        link.href = invite;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.hidden = false;
+      } else {
+        link.hidden = true;
+      }
+    });
   }
 
   async function loadStatus() {

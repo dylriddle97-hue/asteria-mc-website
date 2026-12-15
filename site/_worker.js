@@ -180,7 +180,7 @@ async function apiRoute(request, env, url) {
   return json({error:'Not found'},404);
 }
 function clampInt(value,min,max,fallback) { const n=Number(value); if (!Number.isFinite(n)) return fallback; return Math.min(max,Math.max(min,Math.floor(n))); }
-function safeHttpsUrl(value) { try { const u=new URL(String(value || '')); return u.protocol==='https:' && (u.hostname.endsWith('.tebex.io') || u.hostname==='tebex.io') ? u.toString() : null; } catch { return null; } }
+function safeHttpsUrl(value) { try { const u=new URL(String(value || '')); return u.protocol==='https:' && (u.hostname==='tebex.io' || u.hostname.endsWith('.tebex.io') || u.hostname==='tebex.store' || u.hostname.endsWith('.tebex.store')) ? u.toString() : null; } catch { return null; } }
 function safeDiscordInvite(value) { try { const u=new URL(String(value || '')); return u.protocol==='https:' && (u.hostname==='discord.gg' || u.hostname==='discord.com' || u.hostname==='www.discord.com') && (u.pathname.startsWith('/')) ? u.toString() : null; } catch { return null; } }
 
 async function authRoute(request, env, url) {

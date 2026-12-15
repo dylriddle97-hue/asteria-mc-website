@@ -220,3 +220,65 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
 .dungeon-mastery-grid span { display:block; margin-top:6px; color:var(--parchment); font:500 12px var(--serif); }
 @media (max-width:980px) { .dungeon-mastery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:720px) { .dungeon-mastery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* V1.0 — official Refined Compass identity, interface discovery, and accessible previews. */
+.site-header { min-height: 108px; }
+.brand { width: 154px; min-width: 136px; }
+.brand-logo { max-height: 100px; object-fit: contain; }
+.main-nav .nav-play {
+  min-height: 38px; padding: 0 15px; border: 1px solid #d6b975;
+  color: #17131a; background: linear-gradient(135deg,#e1c47d,#b58c48);
+  font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  white-space: nowrap; transition: transform .2s ease, background .2s ease;
+}
+.main-nav .nav-play:hover { transform: translateY(-2px); background: #efd99f; }
+.home-interface-section { margin-top: 78px; margin-bottom: 34px; }
+.home-interface-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:28px; margin-bottom:24px; }
+.home-interface-heading h2 { margin:14px 0 8px; font-size:clamp(29px,3.7vw,44px); line-height:1.2; }
+.home-interface-heading h2 em { color:var(--gold-light); font-style:normal; }
+.home-interface-heading p { max-width:620px; margin:0; color:#aab6c7; font-size:12px; line-height:1.9; }
+.home-interface-heading > .text-link { flex:0 0 auto; padding-bottom:7px; }
+.home-interface-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.home-interface-card { min-width:0; display:block; overflow:hidden; border:1px solid rgba(197,161,90,.2); background:linear-gradient(145deg,rgba(27,38,59,.82),rgba(9,15,28,.92)); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.home-interface-card:hover { transform:translateY(-4px); border-color:rgba(226,199,137,.72); box-shadow:0 16px 34px rgba(0,0,0,.22); }
+.home-interface-card img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#080e19; border-bottom:1px solid rgba(197,161,90,.18); }
+.home-interface-card-copy { display:grid; gap:5px; padding:13px 14px 15px; }
+.home-interface-card-copy span { color:var(--gold); font-size:7px; font-weight:700; letter-spacing:.15em; }
+.home-interface-card-copy strong { color:var(--parchment); font:500 14px var(--serif); }
+.home-interface-card-copy small { color:#8f9db1; font-size:9px; line-height:1.6; }
+.home-interface-note { margin:13px 0 0; color:#74839a; font-size:8px; letter-spacing:.1em; text-transform:uppercase; }
+.gui-card img { cursor:zoom-in; }
+.gui-card img:focus-visible { outline:2px solid var(--gold-light); outline-offset:-3px; }
+.gui-lightbox { width:min(1120px,calc(100vw - 32px)); max-width:none; max-height:calc(100vh - 32px); padding:0; overflow:visible; border:1px solid rgba(197,161,90,.5); color:var(--parchment); background:#070d18; box-shadow:0 28px 90px rgba(0,0,0,.55); }
+.gui-lightbox::backdrop { background:rgba(3,7,14,.88); backdrop-filter:blur(7px); }
+.gui-lightbox-inner { position:relative; padding:18px; }
+.gui-lightbox img { display:block; width:100%; max-height:calc(100vh - 112px); object-fit:contain; background:#050a12; }
+.gui-lightbox-caption { padding:12px 4px 2px; color:var(--gold-light); font:500 13px var(--serif); letter-spacing:.04em; }
+.gui-lightbox .dialog-close { z-index:2; top:7px; right:7px; }
+@media (max-width:1100px) {
+  .home-interface-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-interface-heading { align-items:flex-start; }
+}
+@media (max-width:720px) {
+  .site-header { min-height:82px; }
+  .brand { width:112px; min-width:104px; }
+  .brand-logo { max-height:76px; }
+  .main-nav .nav-play { width:100%; min-height:42px; }
+  .home-interface-section { margin-top:54px; }
+  .home-interface-heading { display:block; }
+  .home-interface-heading > .text-link { display:inline-block; margin-top:16px; }
+  .home-interface-grid { grid-template-columns:1fr; }
+  .gui-lightbox-inner { padding:10px; }
+  .gui-lightbox img { max-height:calc(100vh - 100px); }
+}
+
+
+/* V1.0 brand lockup refinements. */
+.footer-top { grid-template-columns:170px 1fr 1.2fr; gap:38px; }
+.footer-logo { width:150px; max-height:100px; object-fit:contain; }
+@media (max-width:720px) {
+  .main-nav { top:82px; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+  .footer-logo { width:124px; max-height:80px; }
+}

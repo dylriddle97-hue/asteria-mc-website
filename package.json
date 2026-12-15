@@ -1,0 +1,15 @@
+{
+  "name": "asteria-mc-website",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Asteria MC branded website, Codex, ranks, and documented custom systems for Cloudflare Pages",
+  "scripts": {
+    "deploy": "wrangler pages deploy site --project-name=asteria-mc",
+    "db:create": "wrangler d1 create asteria-web",
+    "db:migrate": "wrangler d1 execute asteria-web --remote --file=database/schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.53.0"
+  },
+  "type": "module"
+}

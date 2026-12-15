@@ -1,0 +1,315 @@
+(() => {
+  const config = window.ASTERIA_CONFIG || {};
+  const skills = window.ASTERIA_SKILLS || [];
+  const overallRanks = window.ASTERIA_OVERALL_RANKS || [];
+  const furnitureCollections = window.ASTERIA_FURNITURE || [];
+  const serverAddress = config.serverAddress || '194.153.216.153:25750';
+  const api = (path) => `${config.apiBaseUrl || ''}${path}`;
+  const $ = (selector) => document.querySelector(selector);
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  let toastTimer;
+
+  function toast(message) {
+    const node = $('#toast');
+    node.textContent = message;
+    node.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => node.classList.remove('show'), 2300);
+  }
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(serverAddress);
+      toast('Server address copied: ' + serverAddress);
+    } catch {
+      toast('Server address: ' + serverAddress);
+    }
+  }
+
+  $('#copy-ip-hero')?.addEventListener('click', copyAddress);
+  $('#copy-ip-bar')?.addEventListener('click', copyAddress);
+  $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
+  $('#year').textContent = new Date().getFullYear();
+
+  const menuButton = $('#mobile-menu');
+  const nav = $('#main-nav');
+  menuButton?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(open));
+  });
+
+  function route() {
+    const requested = (location.hash || '#home').replace('#', '').split('?')[0];
+    const page = ['home','world','codex','rankings','systems','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
+    document.querySelectorAll('.page-view').forEach(view => {
+      const active = view.dataset.page === page;
+      view.hidden = !active;
+      view.classList.toggle('active', active);
+    });
+    document.querySelectorAll('[data-route]').forEach(link => link.classList.toggle('active', link.dataset.route === page));
+    nav.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    if (page === 'rankings') loadLeaderboard();
+    if (page === 'treasury') loadStore();
+    if (page === 'account') { showAccountNotice(); loadAccount(); }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  window.addEventListener('hashchange', route);
+
+  function renderHomeSkillPreview() {
+    const host = $('#home-skill-preview');
+    if (!host) return;
+    host.innerHTML = skills.slice(0, 15).map((skill, i) => `<div class="mini-seal"><span>${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><small>${escapeHtml(skill.name)}</small></div>`).join('');
+  }
+
+  function renderSkills(filter = '') {
+    const host = $('#skill-grid');
+    if (!host) return;
+    const q = filter.trim().toLowerCase();
+    const matches = skills.filter(skill => `${skill.name} ${skill.description} ${skill.experience} ${skill.xpStatus || ''}`.toLowerCase().includes(q));
+    $('#skill-count').textContent = `${matches.length} / ${skills.length} DISCIPLINES`;
+    host.innerHTML = matches.map((skill, i) => `
+      <button class="skill-card" type="button" data-skill="${escapeHtml(skill.name)}">
+        <div class="skill-card-head"><span class="skill-glyph">${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><h3>${escapeHtml(skill.name)}</h3></div>
+        <p>${escapeHtml(skill.description)}</p>
+        <div class="skill-xp-state">${escapeHtml(skill.xpStatus || 'XP source status not specified')}</div>
+        <div class="skill-card-foot"><span>10 mastery milestones</span><strong>Study path ↗</strong></div>
+      </button>`).join('') || '<p class="data-note">No disciplines match that search.</p>';
+    host.querySelectorAll('[data-skill]').forEach(button => button.addEventListener('click', () => openSkill(button.dataset.skill)));
+  }
+
+  function openSkill(name) {
+    const skill = skills.find(item => item.name === name);
+    if (!skill) return;
+    const dialog = $('#skill-dialog');
+    const rewards = (skill.rewards || []).map(reward => `
+      <article class="mastery-item">
+        <div class="mastery-top"><span>${escapeHtml(reward.tier)}</span><span>LEVEL ${escapeHtml(reward.level)}</span></div>
+        <h4>${escapeHtml(reward.name)}</h4>
+        <div class="mastery-type">${escapeHtml(reward.type)}</div>
+        <p>${escapeHtml(reward.description)}</p>
+        <span class="preview-state">Design preview · verify in-game</span>
+      </article>`).join('');
+    $('#skill-dialog-content').innerHTML = `
+      <div class="dialog-inner">
+        <div class="eyebrow"><span class="eyebrow-line"></span> DISCIPLINE RECORD · ${escapeHtml(skill.name.toUpperCase())}</div>
+        <h2>${escapeHtml(skill.name)}</h2>
+        <p class="dialog-description">${escapeHtml(skill.description)}</p>
+        <div class="experience-box"><strong>How experience is earned</strong><p>${escapeHtml(skill.experience)}</p><small>${escapeHtml(skill.xpStatus || 'XP source status not specified')}</small></div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE TEN MASTERY THRESHOLDS</div>
+        <div class="mastery-list">${rewards}</div>
+      </div>`;
+    dialog.showModal();
+  }
+  $('#dialog-close')?.addEventListener('click', () => $('#skill-dialog').close());
+  $('#skill-dialog')?.addEventListener('click', event => { if (event.target === $('#skill-dialog')) $('#skill-dialog').close(); });
+  $('#skill-search')?.addEventListener('input', event => renderSkills(event.target.value));
+
+  function renderOverallRanks() {
+    const host = $('#overall-rank-grid');
+    if (!host) return;
+    host.innerHTML = overallRanks.map((rank, index) => `
+      <article class="overall-rank-card ${index === overallRanks.length - 1 ? 'rank-apex' : ''}">
+        <span class="rank-step">${String(index + 1).padStart(2, '0')}</span>
+        <div><strong>${escapeHtml(rank.name)}</strong><small>LEVEL ${escapeHtml(rank.level)}</small></div>
+      </article>`).join('');
+  }
+
+  function renderFurnitureCollections() {
+    const host = $('#furniture-collections');
+    if (!host) return;
+    host.innerHTML = furnitureCollections.map(collection => `
+      <article class="furniture-card">
+        <img src="${escapeHtml(collection.image)}" alt="${escapeHtml(collection.name)} model collection preview" loading="lazy">
+        <div class="furniture-card-body">
+          <div class="furniture-card-top"><span>${escapeHtml(collection.name)}</span><strong>${escapeHtml(collection.count)} MODELS</strong></div>
+          <p>${escapeHtml(collection.status)}</p>
+          <details><summary>View all ${escapeHtml(collection.count)} designs</summary><ul>${collection.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></details>
+        </div>
+      </article>`).join('');
+  }
+
+  function populateLeaderboardSelect() {
+    const select = $('#leaderboard-skill');
+    if (!select) return;
+    const current = select.value;
+    select.innerHTML = '<option value="overall">Overall level</option>' + skills.map(skill => `<option value="${escapeHtml(skill.name)}">${escapeHtml(skill.name)}</option>`).join('');
+    select.value = current || 'overall';
+    select.addEventListener('change', loadLeaderboard);
+  }
+
+  async function loadLeaderboard() {
+    const body = $('#leaderboard-body');
+    if (!body) return;
+    body.innerHTML = '<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>Consulting the records…</strong><span>Looking for verified progression data.</span></td></tr>';
+    try {
+      const response = await fetch(api(`/api/leaderboards?skill=${encodeURIComponent($('#leaderboard-skill')?.value || 'overall')}`), {headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('Leaderboard service unavailable');
+      const data = await response.json();
+      if (!data.ready || !data.rows?.length) {
+        body.innerHTML = `<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>The hall awaits its first names.</strong><span>${escapeHtml(data.message || 'Player rankings will appear when the Asteria game-data bridge is connected.')}</span></td></tr>`;
+        return;
+      }
+      body.innerHTML = data.rows.map((row, index) => `<tr><td class="rank-number">${String(index+1).padStart(2,'0')}</td><td>${escapeHtml(row.username)}</td><td>${escapeHtml(row.level)}</td><td>${Number(row.xp || 0).toLocaleString()}</td></tr>`).join('');
+    } catch {
+      body.innerHTML = '<tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>The records are not yet connected.</strong><span>Rankings will appear after the website API and game-data bridge are deployed.</span></td></tr>';
+    }
+  }
+
+  async function loadStore() {
+    const link = $('#tebex-link');
+    if (!link) return;
+    const localUrl = config.tebexStoreUrl;
+    let url = localUrl;
+    try {
+      const response = await fetch(api('/api/store'));
+      if (response.ok) {
+        const data = await response.json();
+        if (data.ready && data.url) url = data.url;
+      }
+    } catch { /* keep the private draft state */ }
+    if (url && /^https:\/\//i.test(url)) {
+      link.href = url;
+      link.hidden = false;
+      link.classList.remove('disabled-link');
+      link.setAttribute('aria-disabled', 'false');
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.hidden = true;
+      link.href = '#treasury';
+      link.classList.add('disabled-link');
+      link.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function showAccountNotice() {
+    const params = new URLSearchParams((location.hash.split('?')[1] || '').replace(/^\?/,''));
+    const message = $('#link-message');
+    if (!message) return;
+    const code = params.get('error');
+    if (params.get('linked') === '1') message.textContent = 'Your Minecraft and Discord identities are linked. Your player record will appear as soon as the server bridge syncs your progression.';
+    else if (code === 'invalid-code') message.textContent = 'That link code does not look valid. Request a new code in-game.';
+    else if (code === 'expired-code' || code === 'expired-state') message.textContent = 'That link code has expired or has already been used. Request a fresh code in-game.';
+    else if (code === 'discord-already-linked') message.textContent = 'That Discord account is already linked to another Minecraft profile.';
+    else if (code) message.textContent = 'Discord verification could not be completed. Please try again with a new in-game code.';
+  }
+
+  async function loadAccount() {
+    const panel = $('#account-panel');
+    if (!panel) return;
+    try {
+      const response = await fetch(api('/api/auth/me'), {credentials:'same-origin', headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('not ready');
+      const data = await response.json();
+      if (data.authenticated && data.player) {
+        const p = data.player;
+        const masteries = p.masteries || [];
+        const achievements = p.achievements || [];
+        panel.innerHTML = `<div class="account-emblem">✧</div><div class="eyebrow">ADVENTURER RECORD</div><h2>${escapeHtml(p.username)}</h2><div class="profile-stats"><div class="profile-stat"><strong>${escapeHtml(p.overallLevel ?? '—')}</strong><span>Character level</span></div><div class="profile-stat"><strong>${Number(p.overallXp || 0).toLocaleString()}</strong><span>Total experience</span></div><div class="profile-stat"><strong>${masteries.length}</strong><span>Masteries recorded</span></div></div><label class="privacy-toggle"><input type="checkbox" id="public-profile-toggle" ${p.isPublic ? 'checked' : ''}><span><strong>Show my profile publicly</strong><small>When enabled, your username, character level, XP, skills, mastery unlocks, and achievements can appear in rankings and public search. UUID and Discord ID remain private.</small></span></label><div class="profile-section-title">Discipline records</div><div class="profile-skill-grid">${(p.skills || []).map(s => `<div class="profile-skill"><strong>${escapeHtml(s.skill_key)}</strong><span>Level ${escapeHtml(s.level)} · ${Number(s.xp || 0).toLocaleString()} XP</span></div>`).join('') || '<p class="data-note">No skill data has synced yet.</p>'}</div><div class="profile-section-title">Mastery unlocks</div><div class="profile-unlocks">${masteries.slice(0,8).map(m => `<div class="profile-unlock"><strong>${escapeHtml(m.skill_key)} · ${escapeHtml(m.mastery_key)}</strong><small>${m.reward_status === 'implemented' ? 'Server-confirmed implementation' : 'Design preview · not confirmed active'}</small></div>`).join('') || '<p class="data-note">No mastery unlocks have synced yet.</p>'}</div><div class="profile-section-title">Achievements · ${achievements.length}</div><div class="profile-unlocks">${achievements.slice(0,8).map(a => `<div class="profile-unlock"><strong>${escapeHtml(a.achievement_key)}</strong><small>Unlocked ${a.unlocked_at ? new Date(a.unlocked_at).toLocaleDateString() : '—'}</small></div>`).join('') || '<p class="data-note">No achievements have synced yet.</p>'}</div><button class="button button-outline" id="logout-button" type="button">Sign out</button>`;
+        $('#logout-button')?.addEventListener('click', async () => { await fetch(api('/api/auth/logout'), {method:'POST', credentials:'same-origin'}); loadAccount(); });
+        $('#public-profile-toggle')?.addEventListener('change', async event => {
+          const control = event.target; control.disabled = true;
+          try {
+            const response = await fetch(api('/api/account/privacy'), {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({isPublic:control.checked})});
+            if (!response.ok) throw new Error('Could not update profile visibility');
+            toast(control.checked ? 'Public profile enabled' : 'Profile set to private');
+          } catch { control.checked = !control.checked; toast('Could not update profile visibility'); }
+          control.disabled = false;
+        });
+      } else {
+        const input = $('#link-code');
+        const submit = $('#link-submit');
+        let ready = false;
+        try {
+          const healthResponse = await fetch(api('/api/health'));
+          const health = await healthResponse.json();
+          ready = !!(health.databaseConfigured && health.authConfigured && health.bridgeConfigured);
+        } catch { ready = false; }
+        if (input) input.disabled = !ready;
+        if (submit) submit.disabled = !ready;
+        const params = new URLSearchParams((location.hash.split('?')[1] || '').replace(/^\?/,''));
+        if (!ready && !params.get('error') && !params.get('linked')) $('#link-message').textContent = 'Account linking is being prepared. The D1 database, Discord sign-in, and AsteriaCore bridge must be configured before codes can be redeemed.';
+      }
+    } catch {
+      const input = $('#link-code'); const submit = $('#link-submit');
+      if (input) input.disabled = true; if (submit) submit.disabled = true;
+    }
+  }
+
+  $('#link-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const code = $('#link-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const message = $('#link-message');
+    if (code.length < 6) { message.textContent = 'Enter the one-time code shown by the in-game website command.'; return; }
+    message.textContent = 'Opening Discord verification…';
+    window.location.href = `/auth/discord/start?code=${encodeURIComponent(code)}`;
+  });
+
+  $('#player-search-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const name = $('#player-search-name').value.trim();
+    const result = $('#player-search-result');
+    if (!name) { result.textContent = 'Enter a Minecraft username to search.'; return; }
+    result.textContent = 'Searching public adventurer records…';
+    try {
+      const response = await fetch(api(`/api/player?name=${encodeURIComponent(name)}`), {headers:{'Accept':'application/json'}});
+      const data = await response.json();
+      if (!response.ok || !data.found) { result.textContent = data.message || 'No public record was found.'; return; }
+      const p = data.player;
+      result.innerHTML = `<div class="public-player-card"><h3>${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>Character level ${escapeHtml(p.overall_level ?? '—')}</span><span>${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>${(data.masteries || []).length} mastery unlocks</span></div><div class="public-player-skills">${(data.skills || []).map(s => `<span>${escapeHtml(s.skill_key)} · Lv ${escapeHtml(s.level)}</span>`).join('') || '<span>No skill records yet</span>'}</div></div>`;
+    } catch { result.textContent = 'The public player database is not connected yet.'; }
+  });
+
+  async function loadPublicConfig() {
+    const link = $('#community-link');
+    if (!link) return;
+    let invite = config.discordInviteUrl;
+    try {
+      const response = await fetch(api('/api/config'));
+      if (response.ok) { const data = await response.json(); invite = data.discordInviteUrl || invite; }
+    } catch { /* keep the local public config */ }
+    if (invite && /^https:\/\//i.test(invite)) {
+      link.href = invite; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.hidden = false;
+    } else link.hidden = true;
+  }
+
+  async function loadStatus() {
+    const dot = $('#status-dot');
+    const label = $('#status-text');
+    const count = $('#player-count');
+    const version = $('#server-version');
+    const apply = (online, players, serverVersion) => {
+      dot.className = 'status-dot ' + (online === true ? 'online' : online === false ? 'offline' : 'unknown');
+      label.textContent = online === true ? 'Online and ready' : online === false ? 'Currently offline' : 'Status unavailable';
+      count.textContent = players?.online != null ? `${players.online} / ${players.max ?? '—'}` : '— / —';
+      version.textContent = serverVersion || '—';
+    };
+    try {
+      let response = await fetch(api('/api/status'), {headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('Worker status unavailable');
+      let data = await response.json();
+      if (data.configured === false) throw new Error('Server address not configured');
+      apply(data.online, data.players, data.version);
+      return;
+    } catch { /* direct read-only fallback keeps the status card useful before Worker deployment */ }
+    try {
+      const endpoint = `https://api.mcstatus.io/v2/status/java/${encodeURIComponent(serverAddress)}`;
+      const response = await fetch(endpoint, {headers:{'Accept':'application/json'}});
+      if (!response.ok) throw new Error('Status endpoint unavailable');
+      const data = await response.json();
+      apply(data.online, data.players, data.version?.name || data.version?.name_clean || '—');
+    } catch { apply(null, null, null); }
+  }
+
+  showAccountNotice();
+  renderHomeSkillPreview();
+  renderSkills();
+  renderOverallRanks();
+  renderFurnitureCollections();
+  populateLeaderboardSelect();
+  loadStatus();
+  loadPublicConfig();
+  setInterval(loadStatus, 60000);
+  route();
+})();

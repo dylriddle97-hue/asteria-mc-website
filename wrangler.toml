@@ -1,0 +1,13 @@
+name = "asteria-mc"
+compatibility_date = "2026-12-14"
+pages_build_output_dir = "./site"
+
+[vars]
+MC_SERVER_ADDRESS = "194.153.216.153:25750"
+TEBEX_STORE_URL = ""
+DISCORD_INVITE_URL = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "asteria-web"
+database_id = "00000000-0000-0000-0000-000000000000"

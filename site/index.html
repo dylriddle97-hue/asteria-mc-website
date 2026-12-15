@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="Asteria MC — a medieval celestial fantasy survival realm with 30 overall ranks, 15 disciplines, custom craft, Magika, Prayer, and a world beyond the stars.">
+  <meta property="og:title" content="Asteria MC — A World Beyond the Stars">
+  <meta property="og:description" content="Explore a medieval celestial fantasy realm. Study the Codex, chart the rank ladder, and discover Asteria's custom systems.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="/assets/asteria-square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Asteria MC — A World Beyond the Stars</title>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Asteria home">
+      <img src="/assets/asteria-wordmark.png" alt="Asteria compass wordmark" class="brand-logo">
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#world" data-route="world">The Realm</a>
+      <a href="#codex" data-route="codex">Codex</a>
+      <a href="#rankings" data-route="rankings">Ranks</a>
+      <a href="#systems" data-route="systems">Craft & Magic</a>
+      <a href="#treasury" data-route="treasury">Treasury</a>
+      <a href="#rules" data-route="rules">Guides</a>
+      <a class="nav-account" href="#account" data-route="account">Account <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-view active" id="page-home" data-page="home">
+      <section class="hero section-wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> MEDIEVAL CELESTIAL FANTASY · MINECRAFT JAVA</div>
+          <h1>A WORLD<br><em>BEYOND</em><br>THE STARS.</h1>
+          <p class="hero-lede">A living realm of ancient kingdoms, hidden places, arcane craft, and hard-won mastery. Your story is yours to write.</p>
+          <div class="hero-actions">
+            <button class="button button-gold" id="copy-ip-hero">Enter the Realm <span aria-hidden="true">↗</span></button>
+            <a class="button button-outline" href="#codex">Explore the Codex</a>
+          </div>
+          <div class="hero-footnote"><span class="tiny-star">✦</span> SURVIVAL · RPG PROGRESSION · PLAYER-DRIVEN DISCOVERY</div>
+        </div>
+        <div class="hero-art" aria-label="Decorative celestial compass and medieval citadel illustration">
+          <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-orbit orbit-c"></div>
+          <div class="art-star star-a">✦</div><div class="art-star star-b">✧</div><div class="art-star star-c">✦</div>
+          <svg class="citadel-art" viewBox="0 0 620 540" role="img" aria-label="A stylized medieval citadel beneath a celestial compass">
+            <defs>
+              <linearGradient id="stone" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#263653"/><stop offset="1" stop-color="#111a2c"/></linearGradient>
+              <linearGradient id="goldline" x1="0" x2="1"><stop offset="0" stop-color="#72552f"/><stop offset=".5" stop-color="#d0ad69"/><stop offset="1" stop-color="#72552f"/></linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#goldline)" stroke-width="1.2" opacity=".72">
+              <circle cx="310" cy="190" r="158"/><circle cx="310" cy="190" r="145" stroke-dasharray="2 8"/>
+              <path d="M310 12V368M132 190H488M184 64L436 316M436 64L184 316" opacity=".55"/>
+              <path d="M310 28l12 42-12-10-12 10zM310 352l12-42-12 10-12-10zM148 190l42-12-10 12 10 12zM472 190l-42-12 10 12-10 12z"/>
+            </g>
+            <g fill="url(#stone)" stroke="#b68d50" stroke-width="1.5">
+              <path d="M94 424V305h47v-44h56v163z"/>
+              <path d="M423 424V284h54v-42h48v182z"/>
+              <path d="M176 424V258h53v-52h45v-49h72v49h45v52h53v166z"/>
+              <path d="M265 424V302h90v122z" fill="#0b1323"/>
+              <path d="M286 424v-83q24-37 48 0v83" fill="#080e19"/>
+              <path d="M179 258l24-36 26 36M423 284l27-42 27 42M176 206l75-30 50-57 48 57 76 30" fill="none"/>
+              <path d="M276 157l34-45 34 45" fill="none"/>
+              <path d="M286 157v-36h48v36"/>
+              <path d="M196 424v-68h25v68M449 424v-68h25v68" fill="#0c1424"/>
+            </g>
+            <g fill="#c5a15a" opacity=".9">
+              <path d="M302 111l8-18 8 18z"/><circle cx="310" cy="84" r="3"/>
+              <path d="M116 261l5-13 5 13zM443 241l7-16 7 16z"/>
+            </g>
+            <g stroke="#aab8cc" stroke-width="1" opacity=".32" fill="none">
+              <path d="M65 424h490M120 444h380M156 462h310"/>
+              <path d="M92 424l-28 42M528 424l28 42M250 424l-18 40M370 424l18 40"/>
+            </g>
+          </svg>
+          <div class="art-caption"><span>THE ASTERIAN CHRONICLES</span><span>VOL. I · THE FIRST LIGHT</span></div>
+        </div>
+      </section>
+
+      <section class="realm-bar section-wrap">
+        <div class="realm-status">
+          <span class="status-dot unknown" id="status-dot"></span>
+          <div><span class="micro-label">REALM STATUS</span><strong id="status-text">Checking the realm…</strong></div>
+        </div>
+        <div class="realm-stat"><span class="micro-label">ADVENTURERS</span><strong id="player-count">— / —</strong></div>
+        <div class="realm-stat"><span class="micro-label">GAME VERSION</span><strong id="server-version">Checking…</strong></div>
+        <div class="realm-address"><span class="micro-label">YOUR WAY INTO ASTERIA</span><button id="copy-ip-bar" class="address-copy">194.153.216.153:25750 <span>⧉</span></button></div>
+      </section>
+
+      <section class="intro-section section-wrap">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A REALM WITH A STORY</div>
+          <h2>More than a world.<br><em>A legacy in the making.</em></h2>
+        </div>
+        <div class="intro-copy">
+          <p>Asteria is built around the feeling of discovering somewhere old, vast, and alive. Cross fortified towns, chart unfamiliar lands, descend into forgotten places, and shape a character through disciplines that reward curiosity and commitment.</p>
+          <a href="#world" class="text-link">Discover the realm <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="feature-grid section-wrap">
+        <article class="feature-card feature-card-large">
+          <div class="feature-index">01 / THE WORLD</div><div class="feature-symbol">⌖</div>
+          <h3>Explore a living realm</h3>
+          <p>From village streets and ancient keeps to deep places beneath the earth, every journey should feel like a discovery.</p>
+          <a href="#world" class="text-link">Read the field guide <span>→</span></a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">02 / PROGRESSION</div><div class="feature-symbol">✧</div>
+          <h3>Master your craft</h3>
+          <p>Fifteen disciplines. One hundred and fifty mastery milestones. A path shaped by the way you play.</p>
+          <a href="#codex" class="text-link">Open the Codex <span>→</span></a>
+        </article>
+        <article class="feature-card">
+          <div class="feature-index">03 / CRAFT & MAGIC</div><div class="feature-symbol">⚗</div>
+          <h3>Make the extraordinary</h3>
+          <p>Discover arcane workbenches, alchemical studies, custom equipment, and rare objects of the realm.</p>
+          <a href="#systems" class="text-link">Explore craft & magic <span>→</span></a>
+        </article>
+      </section>
+
+      <section class="world-showcase section-wrap">
+        <div class="world-showcase-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A MARK OF THE REALM</div>
+          <h2>A compass built into the world.</h2>
+          <p>The Asteria compass is more than a logo. Its approved cartographic mark has been carried into a large in-world monument, tying the visual identity to the world itself.</p>
+          <a href="#world" class="text-link">Discover the realm <span>→</span></a>
+        </div>
+        <figure class="world-showcase-image"><img src="/assets/compass-monument.png" alt="Asteria compass monument model, framed in navy and antique gold" loading="lazy"><figcaption>ASTERIA COMPASS MONUMENT · MODEL PREVIEW</figcaption></figure>
+      </section>
+
+      <section class="discipline-band section-wrap">
+        <div class="band-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE PATH OF MASTERY</div><h2>Every skill tells<br><em>a different story.</em></h2><p>Become a master miner, a renowned apothecary, a fearless explorer, or something entirely your own. Your progress is earned in the world—not bought around it.</p><a class="button button-outline" href="#codex">View all 15 disciplines</a></div>
+        <div class="discipline-seals" id="home-skill-preview"></div>
+      </section>
+
+      <section class="closing-cta section-wrap">
+        <div class="closing-ornament">✦</div><div class="eyebrow">YOUR CHAPTER BEGINS HERE</div><h2>Chart your course.</h2><p>Step beyond the familiar. Find your place in Asteria.</p><button class="button button-gold" id="copy-ip-bottom">Copy server address <span aria-hidden="true">↗</span></button>
+      </section>
+    </section>
+
+    <section class="page-view section-wrap" id="page-world" data-page="world" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> FIELD GUIDE · 01</div><h1>The Realm</h1><p>A world shaped by old kingdoms, distant horizons, and the promise of discovery.</p></div>
+      <div class="world-layout">
+        <div class="world-map-card"><div class="map-ring map-ring-one"></div><div class="map-ring map-ring-two"></div><div class="map-cross">✦</div><div class="map-label map-label-north">THE NORTHERN REACHES</div><div class="map-label map-label-east">THE OLD ROAD</div><div class="map-label map-label-south">THE DEEP KINGDOMS</div><div class="map-label map-label-west">THE WESTERN WILDS</div><div class="map-pin pin-one">✦</div><div class="map-pin pin-two">◇</div><div class="map-pin pin-three">✧</div><div class="map-coordinates">ASTERIAN CARTOGRAPHIC OFFICE · CHART 001</div></div>
+        <div class="world-copy"><div class="eyebrow">A WORLD TO MAKE YOUR OWN</div><h2>Discovery is the beginning.</h2><p>Asteria's world is designed to reward wandering as much as achievement. Find new biomes, uncover landmarks, take on expeditions, and build a home worthy of your name.</p><p>Its visual language draws from medieval architecture and vintage celestial cartography: stone, timber, banners, navigational instruments, old maps, and the night sky.</p><div class="world-facts"><div><strong>01</strong><span>Explore unfamiliar lands</span></div><div><strong>02</strong><span>Build and claim your place</span></div><div><strong>03</strong><span>Uncover hidden collections</span></div></div></div>
+      </div>
+      <section class="world-art-panel"><div><div class="eyebrow"><span class="eyebrow-line"></span> BUILT AS PART OF THE WORLD</div><h2>Symbols with a place in the realm.</h2><p>The compass monument is a large Nexo model built from the approved wordmark. It is a physical expression of the same cartographic language used across Asteria's menus, progression screens, and public identity.</p></div><img src="/assets/compass-monument.png" alt="Asteria compass monument model preview" loading="lazy"></section>
+      <div class="world-pillars"><article><span>Ⅰ</span><h3>Kingdoms & keeps</h3><p>Fortified towns, castles, villages, and places with a sense of history.</p></article><article><span>Ⅱ</span><h3>Forgotten depths</h3><p>Dungeons, ruins, hidden caches, and dangerous places worth preparing for.</p></article><article><span>Ⅲ</span><h3>Celestial arts</h3><p>Arcane study, alchemy, enchanting, and a world that rewards curiosity.</p></article></div>
+    </section>
+
+    <section class="page-view section-wrap" id="page-codex" data-page="codex" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE CODEX · 15 DISCIPLINES</div><h1>Codex of Mastery</h1><p>Every discipline has ten milestones, each with a defined reward. Select a skill to study its purpose, experience sources, and full mastery path.</p><div class="codex-note"><span>✦</span> The 150 mastery rewards are approved design specifications, not proof that all effects are live. The V1.3 source package still lists Smithing, Construction, Exploration, and Commerce without XP bindings.</div><div class="codex-stats"><div><strong>15</strong><span>Disciplines</span></div><div><strong>150</strong><span>Mastery rewards</span></div><div><strong>10</strong><span>Milestones per skill</span></div></div></div>
+      <div class="codex-preview-strip"><img src="/assets/codex-preview.png" alt="Asteria medieval Codex menu preview" loading="lazy"><img src="/assets/mastery-insignias.png" alt="Ten Asteria mastery insignias with centered Roman numerals" loading="lazy"></div>
+      <div class="codex-toolbar"><div class="search-wrap"><span>⌕</span><input type="search" id="skill-search" placeholder="Search the disciplines…" aria-label="Search skills"></div><span class="micro-label" id="skill-count">15 DISCIPLINES</span></div>
+      <div class="skill-grid" id="skill-grid"></div>
+    </section>
+
+    <section class="page-view section-wrap" id="page-rankings" data-page="rankings" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE HALL OF HONOUR</div><h1>Ranks & Recognition</h1><p>Thirty overall ranks chart the long road from Newcomer to Asterian. Skill mastery is a separate path: each of the fifteen disciplines has ten milestones of its own.</p><div class="codex-note"><span>✦</span> This ladder is the V1.3 progression manifest. Rank-group staging and inheritance are documented, but the manifest is not proof of live player assignment. Live leaderboards remain empty until verified server data is connected.</div></div>
+      <div class="rank-summary"><div><strong>30</strong><span>Overall ranks</span></div><div><strong>1–500</strong><span>Level range</span></div><div><strong>15</strong><span>Core skill tracks</span></div><div><strong>150</strong><span>Mastery markers</span></div></div>
+      <section class="rank-ladder-section"><div class="section-heading compact-heading"><div class="eyebrow"><span class="eyebrow-line"></span> THE OVERALL LADDER</div><h2>Thirty steps. One destination.</h2></div><div id="overall-rank-grid" class="overall-rank-grid"></div><p class="data-note">Rank names and level thresholds are taken from the Asteria V1.3 rank manifest. Staff and supporter hierarchies are separate from this public progression ladder.</p></section>
+      <section class="leaderboard-section"><div class="section-heading compact-heading"><div class="eyebrow"><span class="eyebrow-line"></span> VERIFIED PLAYER RECORDS</div><h2>The Hall of Honour</h2></div>
+        <div class="ranking-toolbar"><label class="select-wrap"><span class="micro-label">LEADERBOARD</span><select id="leaderboard-skill"><option value="overall">Overall level</option></select></label><span class="live-label"><span class="status-dot unknown"></span> LIVE DATA WHEN CONNECTED</span></div>
+        <div class="ranking-table-wrap"><table class="ranking-table"><thead><tr><th>RANK</th><th>ADVENTURER</th><th>LEVEL</th><th>EXPERIENCE</th></tr></thead><tbody id="leaderboard-body"><tr><td colspan="4" class="empty-table"><span class="empty-seal">✧</span><strong>The hall awaits its first names.</strong><span>Player rankings will appear when the Asteria game-data bridge is connected.</span></td></tr></tbody></table></div>
+        <section class="player-lookup-panel"><div class="eyebrow"><span class="eyebrow-line"></span> THE PUBLIC RECORDS</div><h2>Find an adventurer</h2><form id="player-search-form" class="player-search-form"><input id="player-search-name" type="text" maxlength="16" placeholder="Minecraft username" aria-label="Minecraft username"><button class="button button-outline" type="submit">Search record <span>⌕</span></button></form><div id="player-search-result" class="player-search-result"><span class="empty-seal">✧</span><span>Public player profiles will appear here once verified server data is connected.</span></div></section>
+        <p class="data-note">Only verified server-side progression data will appear here. No sample players or fabricated rankings are displayed.</p>
+      </section>
+    </section>
+
+    <section class="page-view section-wrap" id="page-systems" data-page="systems" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ARTISAN & ARCANE ARTS</div><h1>Craft, Magic & Ritual</h1><p>Asteria's custom systems extend survival with workstations, equipment, alchemy, prayer, and crafted objects. The designs below are grounded in the current Drive guides and test packages.</p><div class="codex-note"><span>✦</span> The 15-discipline Codex is the core V1.3 progression set. Magika and Prayer are additional custom skill tracks alongside it. Release status matters: the 0.4.17 combined ritual package is a test build, the furniture pack is staging-only, and the V1.3 HUD still needs in-client verification. These previews are not claims that every feature is live.</div></div>
+
+      <section class="artisan-station-strip">
+        <div class="artisan-station-strip-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLACEABLE WORKSTATIONS</div><h2>Crafting belongs in the world.</h2><p>Three physical Nexo stations anchor the artisan systems: the Magika Workbench, Advanced Brewing Stand, and Master Alembic. These are world objects with dedicated interfaces, not ordinary menu shortcuts.</p></div>
+        <img src="/assets/artisan-stations.png" alt="Asteria Magika Workbench, Advanced Brewing Stand, and Master Alembic model previews" loading="lazy">
+      </section>
+
+      <section class="system-feature arcana-feature">
+        <div class="system-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> MAGIKA · WORKSTATION SERIES</div><h2>The Magika Workbench</h2><p>Craft arcane components, then use them to make wands, staves, regalia, Runeguard armor, and accessories. The documented field guide contains 29 workstation recipes. Components are real crafted items—not renamed vanilla substitutes.</p><div class="system-stat-row"><div><strong>29</strong><span>Illustrated recipes</span></div><div><strong>8</strong><span>Wands & staves</span></div><div><strong>7</strong><span>Accessories</span></div></div><ul class="system-bullets"><li>Six arcane components unlock as Magika levels rise: Attuned Crystal, Runic Binding, Moonweave, Tempered Arcane Plate, Astral Core, and Spirit Thread.</li><li>Two equipment sets: Arcanist Regalia and Runeguard Armor.</li><li>Eight implements: Lumen, Tide, Ember, Gale, Mender Wands; Tideglass, Stormwood, and Astral Staves.</li><li>Prepared spells are cast from the wand or staff; item utility is contextual.</li></ul><details class="system-details"><summary>View the seven accessory perks</summary><ul><li>Focus Ring (Lv 5): +1 Luck</li><li>Swift Sash (Lv 10): +6% base movement speed</li><li>Ward Ring (Lv 15): +1 Armor</li><li>Arcanist Satchel (Lv 15): nine storage slots</li><li>Moon Pendant (Lv 20): +2 Oxygen Bonus</li><li>Delver Cloak (Lv 25): +2 blocks safe falling distance</li><li>Arcane Focus (Lv 35): +0.5 block entity interaction reach</li></ul></details></div>
+        <figure class="system-feature-image"><img src="/assets/magika-workbench.png" alt="Magika Workbench crafting grid and Arcane Equipment interface preview" loading="lazy"><figcaption>MAGIKA WORKBENCH & ARCANE EQUIPMENT · UI PREVIEW</figcaption></figure>
+      </section>
+
+      <section class="system-feature reverse-feature">
+        <div class="system-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> BREWING · ALCHEMY</div><h2>From brewing to elixirs.</h2><p>The advanced brewing stand and Master Brewer's Alembic add a guided recipe interface to the existing Alchemy skill. Recipes progress from beginner formulas to high-level elixirs, with ingredients, fuel, cooldowns, and station requirements clearly defined.</p><div class="system-stat-row"><div><strong>2</strong><span>Alchemy stations</span></div><div><strong>1–100</strong><span>Level range</span></div><div><strong>15</strong><span>Formulas & reagents</span></div></div><p class="system-note">The test notes identify some milestone effects as partial implementations or previews. The website will only mark a recipe or ability live after it is confirmed in-game.</p><details class="system-details"><summary>View the 15 documented formulas & reagents</summary><ul><li>Lv 1 · Trail Tea — Speed I</li><li>Lv 1 · Kelp Breath — Water Breathing</li><li>Lv 5 · Caveglow Infusion — Night Vision</li><li>Lv 10 · Cinder Veil — Fire Resistance</li><li>Lv 20 · Fortitude Tonic — Resistance I</li><li>Lv 20 · Swiftness Draught — Speed II</li><li>Lv 20 · Miner's Focus Tincture — Haste I + Night Vision</li><li>Lv 30 · Featherwake Cordial — Slow Falling + Jump Boost I</li><li>Lv 40 · Distilled Flux Salt — limited daily reagent</li><li>Lv 40 · Verdant Renewal — Regeneration I + Fire Resistance</li><li>Lv 50 · Volatile Frost Vial — hostile-only Slowness II splash</li><li>Lv 65 · Abyssglass Elixir — Water Breathing + Night Vision</li><li>Lv 65 · Skyveil Elixir — Slow Falling + Speed + Jump Boost I</li><li>Lv 80 · Deepforge Elixir — Haste II + Night Vision + Fire Resistance</li><li>Lv 100 · Grand Elixir of Asteria — Resistance II + Speed II + Fire Resistance</li></ul></details></div>
+        <figure class="system-feature-image"><img src="/assets/alchemy-stations.png" alt="Advanced Brewing Stand and Master Brewer's Alembic interface previews" loading="lazy"><figcaption>ADVANCED BREWING STAND & MASTER ALEMBIC · UI PREVIEW</figcaption></figure>
+      </section>
+
+      <section class="system-feature prayer-feature">
+        <div class="system-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PRAYER · OFFERINGS & BLESSINGS</div><h2>Three altars. A deeper devotion.</h2><p>Prayer training uses bones as offerings. Burying a plain bone grants 5 Prayer XP; offering one at an altar grants a higher base reward. Empty-hand interaction opens the altar menu, where players can pray to restore points or activate a blessing.</p><div class="altar-list"><article><strong>Wayfarer</strong><span>Prayer Lv 1 · +6 XP per bone · 1×1 footprint</span></article><article><strong>Moonwell</strong><span>Prayer Lv 25 · +8 XP per bone · 3×3 footprint</span></article><article><strong>Celestial</strong><span>Prayer Lv 60 · +10 XP per bone · 5×3 footprint</span></article></div><div class="blessing-grid"><article class="blessing-card"><strong>Guardian</strong><span>+2 armor</span><small>Level 1 · 1 point / 6s</small></article><article class="blessing-card"><strong>Fervor</strong><span>+1 melee damage</span><small>Level 8 · 1 point / 5s</small></article><article class="blessing-card"><strong>Pilgrim</strong><span>+8% base speed</span><small>Level 18 · 1 point / 5s</small></article><article class="blessing-card"><strong>Vigil</strong><span>+3 blocks safe fall</span><small>Level 35 · 1 point / 4s</small></article><article class="blessing-card"><strong>Aegis</strong><span>+2 armor toughness</span><small>Level 55 · 1 point / 3s</small></article></div><p class="system-note">Prayer points cap at 10 + your level. Activating a blessing costs 1 point, then drains points at its listed rate. Blessings stop on logout, death, world change, or when points run out. The optional stats panel is off by default and shows only Health, Mana, Prayer, and overall Level.</p></div>
+        <figure class="system-feature-image"><div class="system-image-stack"><img src="/assets/prayer-altars.png" alt="Wayfarer, Moonwell, and Celestial altar model previews" loading="lazy"><img src="/assets/prayer-ui-stats.png" alt="Prayer interface and optional stats panel showing health, mana, prayer, and overall level" loading="lazy"></div><figcaption>ALTAR MODELS · PRAYER MENU · HEALTH / MANA / PRAYER / LEVEL PANEL</figcaption></figure>
+      </section>
+
+      <section class="system-feature reverse-feature">
+        <div class="system-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> EQUIPMENT · PERSONAL KIT</div><h2>More than armor.</h2><p>The separate Equipment interface adds two ring slots, a pendant, Magika focus, sash, cloak, and backpack. The Arcanist Satchel carries nine storage slots; its contents are attached to the satchel item and cannot be nested inside other portable containers.</p><div class="system-stat-row"><div><strong>7</strong><span>Equipment slots</span></div><div><strong>2</strong><span>Ring positions</span></div><div><strong>9</strong><span>Satchel slots</span></div></div><p class="system-note">Equipment perks are level-gated and use tracked attribute modifiers. The vanilla inventory screen remains unchanged; no client mod is required.</p></div>
+        <figure class="system-feature-image"><img src="/assets/magika-equipment.png" alt="Asteria Arcane Equipment menu preview" loading="lazy"><figcaption>ARCANE EQUIPMENT · SLOT PREVIEW</figcaption></figure>
+      </section>
+
+      <section class="system-feature starsteel-feature">
+        <div class="system-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> RESOURCE LOOP · CANDIDATE PACK</div><h2>Starsteel & the Royal Guard Forge.</h2><p>The documented Starsteel loop is deliberately limited: mine a configured Starsteel Ore deposit with an iron-or-better pickaxe, smelt Raw Starsteel into ingots, then craft a four-piece Royal Guard set. The full set is designed to grant Haste I while retaining iron-tier protection and durability.</p><div class="system-stat-row"><div><strong>24</strong><span>Ingots per set</span></div><div><strong>4</strong><span>Armor pieces</span></div><div><strong>Haste I</strong><span>Full-set effect</span></div></div><p class="system-note">This is a Nexo candidate pack, not a verified live feature. The current package uses limited deposits with no natural spawning or regeneration; an optional 11 × 7 × 20 starter-mine schematic and 32 placement markers are included for controlled testing.</p></div>
+        <figure class="system-feature-image"><div class="starsteel-gallery"><img src="/assets/starsteel-preview.png" alt="Starsteel ore, raw material, ingot, and Royal Guard armor item preview" loading="lazy"><img src="/assets/starsteel-armor.png" alt="Asteria Starsteel armor preview" loading="lazy"></div><figcaption>STARSTEEL ORE · INGOT · ROYAL GUARD ARMOR</figcaption></figure>
+      </section>
+
+      <section class="hud-feature">
+        <div class="hud-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLAYER INTERFACE · V1.3</div><h2>Keep the essentials close.</h2><p>The V1.3 HUD concept places health and mana bars directly above the hotbar, with overall level centered between them. The separate optional Prayer stats panel is toggled with <code>/asteriastats</code>; the bottom health/mana HUD uses <code>/asteriahud</code>.</p><p class="system-note">The HUD uses Minecraft's action-bar channel. Final spacing and coexistence with other plugins still require a real-client check.</p></div>
+        <figure class="hud-feature-image"><img src="/assets/hud-preview.png" alt="Asteria health and mana HUD with overall level centered above the hotbar" loading="lazy"><figcaption>HEALTH · OVERALL LEVEL · MANA</figcaption></figure>
+      </section>
+
+      <section class="collections-section"><div class="section-heading compact-heading"><div class="eyebrow"><span class="eyebrow-line"></span> CUSTOM NEXO COLLECTIONS</div><h2>Furnish the realm.</h2><p>Fifty-eight staged models are organized into four collections. The combined archive includes complete models, textures, and Nexo item definitions; the final visual and mechanics checks still belong in a Minecraft client.</p></div><div id="furniture-collections" class="furniture-collection-grid"></div><p class="furniture-status-detail">The counts include the staged Royal Throne, Royal Canopy Bed, Northstar Sleigh, and Starlight Evergreen prototypes. A separate collision-test patch adjusts hitboxes for 51 ground pieces; rugs and selected wall / overhead pieces remain intentionally passable. Rotation, placement, and collision still need final client checks.</p><p class="data-note">The collection counts and names are reconciled against FURNITURE_MANIFEST.csv. Staging IDs do not replace existing live items or change Tebex commands.</p></section>
+    </section>
+
+    <section class="page-view section-wrap" id="page-treasury" data-page="treasury" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ASTERIAN TREASURY</div><h1>Support the Realm</h1><p>Help Asteria grow and take home a little piece of the world. The treasury will open when the private store is ready for public release.</p></div>
+      <div class="treasury-panel"><div class="treasury-seal">✧</div><div class="eyebrow">PRIVATE STOREFRONT · PREPARATION</div><h2>The gates are not yet open.</h2><p>The Asteria Tebex storefront is still being prepared. Checkout and purchases remain disabled. When the store is published, this page will lead directly to the official Asteria checkout.</p><div class="treasury-status"><span class="status-dot warning"></span> SALES DISABLED · NO CHECKOUT AVAILABLE</div><a class="button button-gold disabled-link" id="tebex-link" href="#treasury" aria-disabled="true" hidden>Visit the Treasury <span>↗</span></a></div>
+      <div class="fair-play-note"><span>✦</span><div><strong>Progression is earned in the realm.</strong><p>Supporter items will not bypass skill requirements or grant progression powers. This follows Asteria's no-pay-to-win design principle.</p></div></div>
+    </section>
+
+    <section class="page-view section-wrap" id="page-account" data-page="account" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR ASTERIAN RECORD</div><h1>Adventurer Account</h1><p>Link your Minecraft identity to view your profile, disciplines, mastery unlocks, and achievements beyond the game.</p></div>
+      <div class="account-panel" id="account-panel"><div class="account-emblem">✧</div><div class="eyebrow">ACCOUNT LINKING</div><h2>Bring your journey together.</h2><ol class="account-steps"><li><span>01</span><div><strong>Enter the realm</strong><p>Join Asteria and use <code>/website link</code> once the website bridge is enabled.</p></div></li><li><span>02</span><div><strong>Enter your one-time code</strong><p>Your code links the Minecraft character you control—not a username you simply type into a form.</p></div></li><li><span>03</span><div><strong>Verify with Discord</strong><p>Sign in with Discord to secure the linked account and open your player dashboard.</p></div></li></ol><form id="link-form" class="link-form"><label for="link-code">IN-GAME LINK CODE</label><div class="link-input-row"><input id="link-code" name="code" type="text" maxlength="8" autocomplete="one-time-code" placeholder="AB12CD" required><button class="button button-gold" type="submit" id="link-submit">Continue with Discord <span>↗</span></button></div><p class="form-message" id="link-message">Account linking will activate after the Asteria server bridge and Discord sign-in are configured.</p><p class="consent-note">By linking, you authorize Asteria to store your Minecraft UUID, username, Discord account ID/display name, and progression records to provide these account features. Your public profile stays private until you opt in. <a href="#privacy">Read the privacy overview.</a></p></form></div>
+    </section>
+
+    <section class="page-view section-wrap" id="page-rules" data-page="rules" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> FIELD NOTES · 02</div><h1>Guides & Conduct</h1><p>A clear set of expectations helps keep the realm welcoming, fair, and worth returning to.</p></div>
+      <div class="guide-grid"><article><span>Ⅰ</span><h3>Respect the realm</h3><p>Respect other players, their builds, their time, and the shared spaces that make Asteria a community.</p></article><article><span>Ⅱ</span><h3>Play fairly</h3><p>Do not exploit bugs, automate progression, duplicate items, or use alternate accounts to manipulate rewards.</p></article><article><span>Ⅲ</span><h3>Build thoughtfully</h3><p>Follow claim and region rules. Keep public areas navigable and leave other players' creations undisturbed.</p></article><article><span>Ⅳ</span><h3>Keep the community safe</h3><p>Harassment, hate, threats, doxxing, and disruptive behaviour have no place in Asteria.</p></article></div>
+      <p class="data-note">This is the website's introductory conduct guide, not a replacement for the final in-game rules and moderation policy.</p>
+    </section>
+
+    <section class="page-view section-wrap" id="page-privacy" data-page="privacy" hidden>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> PLAYER DATA & ACCOUNT CONTROLS</div><h1>Privacy Overview</h1><p>A clear explanation of the account information the Asteria website is designed to use.</p><div class="codex-note"><span>✦</span> This is a launch-preparation privacy overview, not a substitute for the server operator's final reviewed privacy policy. Add the operator contact details and review it before public account linking is enabled.</div></div>
+      <div class="privacy-grid"><article><h3>What is stored</h3><p>Minecraft UUID and username; Discord account ID and display name after you choose to link; character level, skill levels and XP, mastery unlocks, achievements, and account session records.</p></article><article><h3>Why it is used</h3><p>To link your Minecraft character to your website account, display your progression dashboard, operate opt-in public profiles and leaderboards, and protect account sessions.</p></article><article><h3>What can be public</h3><p>Only if you opt in: Minecraft username, character level, experience, skill levels, mastery unlocks, and achievements. Your UUID, Discord ID, session tokens, and private server data are not displayed publicly.</p></article><article><h3>Service providers</h3><p>Cloudflare hosts the website, Worker API, and player database. Discord provides identity verification. Tebex will handle purchases only after the Asteria store is approved and published.</p></article><article><h3>Your controls</h3><p>Public profile visibility is off by default. You can change it from your account dashboard. Signing out ends the current website session. Ask the Asteria server administrators for help with account unlinking or data deletion.</p></article><article><h3>What is not collected by this website</h3><p>The website bridge is not designed to collect inventory contents, private messages, passwords, payment-card details, or players' IP addresses.</p></article></div>
+      <p class="data-note">Before enabling account linking for the public, the server operator should add a support contact, define a retention/deletion process, and review the final policy for the applicable jurisdiction.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top"><img src="/assets/asteria-wordmark.png" alt="Asteria" class="footer-logo"><div class="footer-tagline">A WORLD<br><em>BEYOND THE STARS</em></div><div class="footer-links"><a href="#world">The Realm</a><a href="#codex">Codex</a><a href="#rankings">Ranks</a><a href="#systems">Craft & Magic</a><a href="#treasury">Treasury</a><a href="#account">Account</a><a href="#privacy">Privacy</a><a id="community-link" href="#" hidden>Community</a></div></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ASTERIA MC</span><span>BUILT FOR DISCOVERY. GROUNDED IN COMMUNITY.</span><span class="footer-version">WEBSITE FOUNDATION · V0.2</span></div>
+  </footer>
+
+  <dialog id="skill-dialog" class="skill-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close skill details">×</button><div id="skill-dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/config.js"></script>
+  <script src="/codex-data.js"></script>
+  <script src="/rank-data.js"></script>
+  <script src="/systems-data.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

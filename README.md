@@ -45,3 +45,17 @@ The website's live account, leaderboard, Discord, and Tebex integrations remain 
 ## Content-status policy
 
 A registry record, offline Paper test, generated resource pack, or browser prototype does not by itself prove a feature is live. Public pages separate production-audit facts, staging verification, and planned work. Connected-client testing and release approval are required before a feature is described as available to players.
+
+## Player database and live game-data bridge
+
+The Worker contains authenticated endpoints for account linking and player synchronization. The production D1 database and Paper exporter are separate release gates; a schema file in Git is not proof that a live database is connected.
+
+- D1 database name: `asteria-web`
+- Worker D1 binding: `DB`
+- Worker encrypted secret: `BRIDGE_TOKEN`
+- Sync endpoint: `POST /api/bridge/sync`
+- Health endpoint: `GET /api/health`
+
+The database now supports overall standing, discipline ranks, mastery unlocks, Prayer, equipment, accessories, achievements, public-profile privacy, and bridge heartbeat/version metadata. See [database setup](database/README.md) and [server bridge contract](server/bridge/README.md).
+
+The last retrieved server release evidence reports AsteriaCore 0.4.42 running, but no AsteriaCore source repository or deployed website exporter was available in the connected project. Do not claim game-data synchronization is live until the bridge plugin is built, installed, and passes the acceptance checks.

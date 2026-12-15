@@ -8,7 +8,15 @@
   <meta property="og:title" content="Asteria MC — A World Beyond the Stars">
   <meta property="og:description" content="Explore a medieval celestial fantasy realm. Study the Codex, chart the rank ladder, and discover Asteria's custom systems.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="/assets/asteria-square.png">
+  <meta property="og:url" content="https://asteriamc.com/">
+  <meta property="og:image" content="https://asteriamc.com/assets/asteria-square.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Asteria MC — A World Beyond the Stars">
+  <meta name="twitter:description" content="A medieval celestial fantasy realm of exploration, mastery, craft, and discovery.">
+  <link rel="canonical" href="https://asteriamc.com/">
+  <link rel="icon" type="image/png" href="/assets/asteria-favicon.png">
+  <link rel="apple-touch-icon" href="/assets/asteria-square.png">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -22,7 +30,7 @@
 
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Asteria home">
-      <img src="/assets/asteria-wordmark.png" alt="Asteria compass wordmark" class="brand-logo">
+      <img src="/assets/asteria-wordmark.png" alt="Asteria Refined Compass Wordmark" class="brand-logo" fetchpriority="high" decoding="async">
     </a>
     <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -37,6 +45,7 @@
       <a href="#updates" data-route="updates">Updates</a>
       <a href="#treasury" data-route="treasury">Treasury</a>
       <a class="nav-account" href="#account" data-route="account">Account <span aria-hidden="true">↗</span></a>
+      <button class="nav-play" id="copy-ip-nav" type="button">Play now <span aria-hidden="true">↗</span></button>
     </nav>
   </header>
 
@@ -121,7 +130,7 @@
         <article class="feature-card">
           <div class="feature-index">02 / PROGRESSION</div><div class="feature-symbol">✧</div>
           <h3>Master your craft</h3>
-          <p>Fifteen disciplines. One hundred and fifty mastery milestones. A path shaped by the way you play.</p>
+          <p>Seventeen runtime disciplines. One hundred and sixty-five mastery records. A path shaped by the way you play.</p>
           <a href="#codex" class="text-link">Open the Codex <span>→</span></a>
         </article>
         <article class="feature-card">
@@ -130,6 +139,36 @@
           <p>Discover arcane workbenches, alchemical studies, custom equipment, and rare objects of the realm.</p>
           <a href="#systems" class="text-link">Explore craft & magic <span>→</span></a>
         </article>
+      </section>
+
+      <section class="home-interface-section section-wrap">
+        <div class="home-interface-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> THE ASTERIA EXPERIENCE</div>
+            <h2>Built to feel like <em>its own world.</em></h2>
+            <p>Purpose-built interfaces bring the realm's disciplines, arcane craft, expeditions, and discoveries into one consistent visual language.</p>
+          </div>
+          <a href="#interfaces" class="text-link">Explore the interface atlas <span>→</span></a>
+        </div>
+        <div class="home-interface-grid">
+          <a class="home-interface-card" href="#interfaces">
+            <img src="/assets/gui/07-wayfarer-hub.jpg" alt="Wayfarer Hub custom Minecraft interface preview" loading="lazy" decoding="async">
+            <div class="home-interface-card-copy"><span>01 · NAVIGATION</span><strong>The Wayfarer Hub</strong><small>One place for the journey.</small></div>
+          </a>
+          <a class="home-interface-card" href="#interfaces">
+            <img src="/assets/gui/01-codex-of-disciplines.jpg" alt="Codex of Disciplines custom Minecraft interface preview" loading="lazy" decoding="async">
+            <div class="home-interface-card-copy"><span>02 · PROGRESSION</span><strong>Codex of Disciplines</strong><small>Study every path to mastery.</small></div>
+          </a>
+          <a class="home-interface-card" href="#interfaces">
+            <img src="/assets/gui/08-magika-workbench.jpg" alt="Magika Workbench custom Minecraft interface preview" loading="lazy" decoding="async">
+            <div class="home-interface-card-copy"><span>03 · ARCANE CRAFT</span><strong>Magika Workbench</strong><small>Shape the tools of your art.</small></div>
+          </a>
+          <a class="home-interface-card" href="#interfaces">
+            <img src="/assets/gui/05-instanced-dungeons.jpg" alt="Instanced Dungeons custom Minecraft interface preview" loading="lazy" decoding="async">
+            <div class="home-interface-card-copy"><span>04 · EXPEDITIONS</span><strong>Instanced Dungeons</strong><small>Prepare before descending.</small></div>
+          </a>
+        </div>
+        <p class="home-interface-note">16 visual reference boards · 17 proposed screen layouts · 205 populated slot bindings. These are design and staging references, not a claim that every interface is live.</p>
       </section>
 
       <section class="world-showcase section-wrap">
@@ -182,7 +221,7 @@
     </section>
 
     <section class="page-view section-wrap" id="page-systems" data-page="systems" hidden>
-      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ARTISAN & ARCANE ARTS</div><h1>Craft, Magic & Ritual</h1><p>Asteria's custom systems extend survival with workstations, equipment, alchemy, Prayer, Runecrafting, and crafted objects.</p><div class="codex-note"><span>✦</span> The last inspected production baseline was AsteriaCore 0.4.42 with Paper 26.4 build 67, AuraSkills 2.4.1, LuckPerms 5.5.96, and Nexo 1.31. Core 0.4.42.3 with GUI 2.2.12 is a later isolated staging candidate. New art, furniture, equipment, dungeon rewards, and quest interfaces remain subject to client and release checks; staging tests do not mean they are live.</div></div>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ARTISAN & ARCANE ARTS</div><h1>Craft, Magic & Ritual</h1><p>Asteria's custom systems extend survival with workstations, equipment, alchemy, Prayer, Runecrafting, and crafted objects.</p><div class="codex-note"><span>✦</span> The last recorded production baseline is AsteriaCore 0.4.42 with Paper 26.4 build 67, AuraSkills 2.4.1, LuckPerms 5.5.96, and Nexo 1.31. The latest consolidated isolated staging line includes Core 0.4.42.4, GUI 2.2.15, and Atlas 0.4.5. That package is not a production deployment: connected-client appearance, external pack delivery, and several gameplay/reward integrations remain open.</div></div>
 
       <section class="artisan-station-strip">
         <div class="artisan-station-strip-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLACEABLE WORKSTATIONS</div><h2>Crafting belongs in the world.</h2><p>Three physical Nexo stations anchor the artisan systems: the Magika Workbench, Advanced Brewing Stand, and Master Alembic. These are world objects with dedicated interfaces, not ordinary menu shortcuts.</p></div>
@@ -215,8 +254,8 @@
       </section>
 
       <section class="hud-feature">
-        <div class="hud-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLAYER INTERFACE · GUI 2.2.11 / 2.2.12 STAGING</div><h2>Keep the essentials close.</h2><p>The current HUD direction keeps health and mana directly above the hotbar, with overall level centered between them. The staging refresh restores side stats and the Prayer quickbar, preserves the native hotbar, and adds saved layout preferences with click-to-place Save / Cancel controls.</p><p class="system-note">Paper checks passed for hide/restore, saved preference, and click-to-place. True drag-to-place, decorated XP presentation, supported GUI-scale checks, and external pack delivery remain open. No production HUD replacement is claimed.</p></div>
-        <figure class="hud-feature-image"><img src="/assets/hud-preview.png" alt="Asteria health and mana HUD with overall level centered above the hotbar" loading="lazy"><figcaption>HEALTH · OVERALL LEVEL · MANA</figcaption></figure>
+        <div class="hud-feature-copy"><div class="eyebrow"><span class="eyebrow-line"></span> PLAYER INTERFACE · GUI 2.2.15 STAGING</div><h2>Keep the essentials close.</h2><p>The current HUD direction keeps health and mana directly above the hotbar, with overall level centered between them. The staging refresh restores side stats and the Prayer quickbar, preserves the native hotbar, and adds saved layout preferences with click-to-place Save / Cancel controls.</p><p class="system-note">Paper checks passed for hide/restore, saved preference, and click-to-place. True drag-to-place, decorated XP presentation, supported GUI-scale checks, and external pack delivery remain open. No production HUD replacement is claimed.</p></div>
+        <figure class="hud-feature-image"><img src="/assets/gui/16-gameplay-hud-quickbar.jpg" alt="Asteria gameplay HUD and Prayer quickbar interface reference" loading="lazy" decoding="async"><figcaption>HEALTH · OVERALL LEVEL · MANA</figcaption></figure>
       </section>
 
       <section class="collections-section"><div class="section-heading compact-heading"><div class="eyebrow"><span class="eyebrow-line"></span> CUSTOM NEXO COLLECTIONS</div><h2>Furnish the realm.</h2><p>The original furniture manifest contains 58 staged models across four collections. A separate Refined Compass set adds eight design entries, and the consolidated staging release also contains 15 civic furniture definitions. These packages are tracked separately until their canonical IDs are reconciled.</p></div><div id="furniture-collections" class="furniture-collection-grid"></div><p class="furniture-status-detail">The original 58-piece collection retains its staged Royal Throne, Royal Canopy Bed, Northstar Sleigh, and Starlight Evergreen prototypes. The separate compass package includes four banners, a 13 × 10 × 4 layered sculpture, and three rugs; nine Nexo IDs passed isolated API place/remove checks. The 15 civic definitions passed 30 two-direction place/remove checks. Rotation, wall positioning, placement, collision, and client rendering still need final in-game QA.</p><p class="data-note">The collection counts and names are reconciled against FURNITURE_MANIFEST.csv. Staging IDs do not replace existing live items or change Tebex commands.</p></section>
@@ -271,7 +310,7 @@
     </section>
 
     <section class="page-view section-wrap" id="page-interfaces" data-page="interfaces" hidden>
-      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ASTERIA INTERFACE ATLAS · GUI 2.2</div><h1>Interfaces of the Realm</h1><p>Sixteen visual reference boards show the current medieval interface direction: dark iron, deep navy, parchment, antique brass, and restrained crimson. The handoff contains 17 screen layouts and 205 populated slot bindings.</p><div class="codex-note"><span>✦</span> These are design/staging references, not screenshots from a connected Minecraft client. Browser navigation and isolated Paper tests verify data and server-side handlers only. Vanilla-client alignment, resource-pack delivery, accessibility at supported GUI scales, and full player interaction still require in-game QA.</div></div>
+      <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> THE ASTERIA INTERFACE ATLAS · GUI 2.2.15</div><h1>Interfaces of the Realm</h1><p>Sixteen visual reference boards show the current medieval interface direction: dark iron, deep navy, parchment, antique brass, and restrained crimson. The latest handoff documents 17 screen layouts and 205 populated slot bindings; selected screens have passed isolated server-side checks, while connected-client visual QA remains open.</p><div class="codex-note"><span>✦</span> These are design/staging references, not screenshots from a connected Minecraft client. Browser navigation and isolated Paper tests verify data and server-side handlers only. Vanilla-client alignment, resource-pack delivery, accessibility at supported GUI scales, and full player interaction still require in-game QA.</div></div>
       <div class="gui-gallery" aria-label="Asteria interface reference gallery"><figure class="gui-card"><img src="/assets/gui/01-codex-of-disciplines.jpg" alt="01 · Codex of Disciplines interface reference" loading="lazy"><figcaption><strong>01 · Codex of Disciplines</strong><span>Skills index, discipline navigation, and the current medieval frame.</span></figcaption></figure>
 <figure class="gui-card"><img src="/assets/gui/02-mastery-overview.jpg" alt="02 · Mastery Overview interface reference" loading="lazy"><figcaption><strong>02 · Mastery Overview</strong><span>Mastery tiers, reward states, and centered Roman numerals.</span></figcaption></figure>
 <figure class="gui-card"><img src="/assets/gui/03-magika-spellbook.jpg" alt="03 · Magika Spellbook interface reference" loading="lazy"><figcaption><strong>03 · Magika Spellbook</strong><span>The existing connected spell tree remains authoritative; the preview does not replace its costs or unlocks.</span></figcaption></figure>
@@ -295,7 +334,7 @@
       <div class="page-hero"><div class="eyebrow"><span class="eyebrow-line"></span> DEVELOPMENT CHRONICLE · 15 DECEMBER 2026</div><h1>Latest from Asteria</h1><p>A public-facing record of what has been inspected, what has passed isolated staging checks, and what still needs a real Minecraft client or production release.</p><div class="codex-note"><span>✦</span> A successful Paper test, generated resource pack, or browser prototype is not the same as a live player feature. Status labels below deliberately separate the inspected production baseline from newer staging work.</div></div>
       <div class="release-grid">
         <article class="release-card"><span class="status-chip status-verified">LAST VERIFIED PRODUCTION AUDIT</span><h2>Core 0.4.42 baseline</h2><p>Read-only inspection recorded Paper 26.4 build 67, AsteriaCore 0.4.42, AuraSkills 2.4.1, LuckPerms 5.5.96, and Nexo 1.31. The registry reported 17 runtime disciplines and 165 mastery records: 33 implemented, 2 partial, and 130 previews. This is a dated audit snapshot, not a claim that every related interface or reward is complete.</p></article>
-        <article class="release-card"><span class="status-chip status-staging">ISOLATED STAGING</span><h2>Core 0.4.42.3 · GUI 2.2.12</h2><p>The combined staging candidate booted with the existing Magika spell tree restored, a pack-aware crystal crest hit-XP indicator, and compact text fallback when the pack is absent. Twenty-three GUI checks and five registry checks passed. No new XP, unlocks, or production changes were made. Vanilla-client scaling and external pack delivery remain open.</p></article>
+        <article class="release-card"><span class="status-chip status-staging">LATEST CONSOLIDATED STAGING</span><h2>Core 0.4.42.4 · GUI 2.2.15 · Atlas 0.4.5</h2><p>The combined isolated package carries the current Atlas layouts, GUI refresh, Nexo furniture corrections, Magika and Rune Foundry work, and the supporting Core build. Paper staging checks covered menu routing, permissions, item-move denial, dungeon markers, encounter state, and selected reward safeguards. This is not a live release: connected-client visuals, remote pack delivery, durable production rewards, and remaining gameplay bindings still require validation.</p></article>
         <article class="release-card"><span class="status-chip status-staging">GUI & HUD STAGING</span><h2>Seventeen layouts, 205 slot bindings</h2><p>The v2.2 handoff covers the Wayfarer Hub, Codex, Mastery, Magika, Prayer, Rune Foundry, Equipment, Bestiary, Dungeons, Vault, Journal, and supporting screens. Server-side checks passed for selected routes, permissions, item-move denial, read-only catalog behavior, and HUD Save/Cancel. The 17 layouts are not 17 finished live gameplay interfaces.</p></article>
         <article class="release-card"><span class="status-chip status-staging">DUNGEON REWARD TESTS</span><h2>25 caches · five vaults</h2><p>Atlas v4 staging verified 30 versioned reward payloads in a disposable testworld, including five independent party vaults, contribution gates, locked/distance/permission denials, full-inventory handling, receipt serialization, and the marker-to-Claim route. Public payouts, live Dungeoneering XP, approved boss relic drops, and forced-crash recovery are not yet verified.</p></article>
         <article class="release-card"><span class="status-chip status-staging">NPC & QUEST STAGING</span><h2>NPC / Quest package v1.6</h2><p>The staging line includes eight NPC models, 64 validated item definitions, and eight quest flows. Version 1.6 adds five offline-tested mechanics: symbol puzzles, unordered evidence investigations, ordered treasure hunts, persistent dialogue choices, and authored-route NPC escorts. The First Spark remains caption-only. Live quest bindings, public rewards, and real-client interaction remain pending.</p></article>
@@ -332,9 +371,10 @@
 
   <footer class="site-footer">
     <div class="footer-top"><img src="/assets/asteria-wordmark.png" alt="Asteria" class="footer-logo"><div class="footer-tagline">A WORLD<br><em>BEYOND THE STARS</em></div><div class="footer-links"><a href="#world">The Realm</a><a href="#codex">Codex</a><a href="#rankings">Ranks</a><a href="#armory">Armory</a><a href="#interfaces">Interfaces</a><a href="#systems">Craft & Magic</a><a href="#updates">Updates</a><a href="#treasury">Treasury</a><a href="#rules">Guides</a><a href="#account">Account</a><a href="#privacy">Privacy</a><a id="community-link" href="#" hidden>Community</a></div></div>
-    <div class="footer-bottom"><span>© <span id="year"></span> ASTERIA MC</span><span>BUILT FOR DISCOVERY. GROUNDED IN COMMUNITY.</span><span class="footer-version">WEBSITE FOUNDATION · V0.3</span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ASTERIA MC</span><span>ASTERIAMC.COM · BUILT FOR DISCOVERY.</span><span class="footer-version">WEBSITE EXPERIENCE · V1.0</span></div>
   </footer>
 
+  <dialog id="gui-lightbox" class="gui-lightbox" aria-label="Expanded Asteria interface preview"><div class="gui-lightbox-inner"><button class="dialog-close" id="gui-lightbox-close" aria-label="Close interface preview">×</button><img id="gui-lightbox-image" alt=""><div id="gui-lightbox-caption" class="gui-lightbox-caption"></div></div></dialog>
   <dialog id="skill-dialog" class="skill-dialog"><button class="dialog-close" id="dialog-close" aria-label="Close skill details">×</button><div id="skill-dialog-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/config.js"></script>

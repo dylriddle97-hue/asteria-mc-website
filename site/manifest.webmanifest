@@ -1,0 +1,16 @@
+{
+  "name": "Asteria MC",
+  "short_name": "Asteria",
+  "description": "A medieval celestial fantasy Minecraft realm. A world beyond the stars.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090f1c",
+  "theme_color": "#10182b",
+  "icons": [
+    {
+      "src": "/assets/asteria-favicon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

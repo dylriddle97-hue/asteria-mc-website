@@ -29,7 +29,39 @@
   $('#copy-ip-hero')?.addEventListener('click', copyAddress);
   $('#copy-ip-bar')?.addEventListener('click', copyAddress);
   $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
+  $('#copy-ip-nav')?.addEventListener('click', copyAddress);
   $('#year').textContent = new Date().getFullYear();
+
+  const guiLightbox = $('#gui-lightbox');
+  const guiLightboxImage = $('#gui-lightbox-image');
+  const guiLightboxCaption = $('#gui-lightbox-caption');
+  function openGuiLightbox(image) {
+    if (!guiLightbox || !guiLightboxImage || !image) return;
+    guiLightboxImage.src = image.currentSrc || image.src;
+    guiLightboxImage.alt = image.alt || 'Asteria interface preview';
+    guiLightboxCaption.textContent = image.closest('.gui-card')?.querySelector('figcaption strong')?.textContent || image.alt || 'Asteria interface preview';
+    if (!guiLightbox.open) guiLightbox.showModal();
+  }
+  document.querySelectorAll('.gui-card img').forEach(image => {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Open full-size preview: ' + (image.alt || 'Asteria interface'));
+  });
+  document.addEventListener('click', event => {
+    const image = event.target.closest?.('.gui-card img');
+    if (image) openGuiLightbox(image);
+  });
+  document.addEventListener('keydown', event => {
+    const image = event.target.closest?.('.gui-card img');
+    if (image && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      openGuiLightbox(image);
+    }
+  });
+  $('#gui-lightbox-close')?.addEventListener('click', () => guiLightbox?.close());
+  guiLightbox?.addEventListener('click', event => {
+    if (event.target === guiLightbox) guiLightbox.close();
+  });
 
   const menuButton = $('#mobile-menu');
   const nav = $('#main-nav');

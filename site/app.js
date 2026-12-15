@@ -12,6 +12,7 @@
 
   function toast(message) {
     const node = $('#toast');
+    if (!node) return;
     node.textContent = message;
     node.classList.add('show');
     clearTimeout(toastTimer);
@@ -27,7 +28,6 @@
     }
   }
 
-  $('#copy-ip-nav')?.addEventListener('click', copyAddress);
   $('#copy-ip-hero')?.addEventListener('click', copyAddress);
   $('#copy-ip-bar')?.addEventListener('click', copyAddress);
   $('#copy-ip-bottom')?.addEventListener('click', copyAddress);
@@ -48,8 +48,10 @@
   const guiLightbox = $('#gui-lightbox');
   const guiLightboxImage = $('#gui-lightbox-image');
   const guiLightboxCaption = $('#gui-lightbox-caption');
+  let lastFocusedImage = null;
   function openGuiLightbox(image) {
     if (!guiLightbox || !guiLightboxImage || !image) return;
+    lastFocusedImage = image;
     guiLightboxImage.src = image.currentSrc || image.src;
     guiLightboxImage.alt = image.alt || 'Asteria interface preview';
     guiLightboxCaption.textContent = image.closest('.gui-card')?.querySelector('figcaption strong')?.textContent || image.alt || 'Asteria interface preview';
@@ -72,21 +74,21 @@
     }
   });
   $('#gui-lightbox-close')?.addEventListener('click', () => guiLightbox?.close());
+  guiLightbox?.addEventListener('close', () => { lastFocusedImage?.focus(); lastFocusedImage = null; });
   guiLightbox?.addEventListener('click', event => {
     if (event.target === guiLightbox) guiLightbox.close();
   });
 
   const menuButton = $('#mobile-menu');
   const nav = $('#main-nav');
-  menuButton?.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', String(open));
-  });
-  $('#copy-ip-nav')?.addEventListener('click', () => {
-    copyAddress();
-    nav?.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-  });
+  function setMenuOpen(open) {
+    nav?.classList.toggle('open', open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    menuButton?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+  menuButton?.addEventListener('click', () => setMenuOpen(!nav?.classList.contains('open')));
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+  $('#copy-ip-nav')?.addEventListener('click', () => { copyAddress(); setMenuOpen(false); });
 
   function route() {
     const requested = (location.hash || '#home').replace('#', '').split('?')[0];
@@ -96,13 +98,18 @@
       view.hidden = !active;
       view.classList.toggle('active', active);
     });
-    document.querySelectorAll('[data-route]').forEach(link => link.classList.toggle('active', link.dataset.route === page));
-    nav.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('[data-route]').forEach(link => {
+      const active = link.dataset.route === page;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    setMenuOpen(false);
     if (page === 'rankings') loadLeaderboard();
     if (page === 'treasury') loadStore();
     if (page === 'account') { showAccountNotice(); loadAccount(); }
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: 0, behavior: reducedMotion ? 'auto' : 'smooth'});
   }
   window.addEventListener('hashchange', route);
 
@@ -155,7 +162,7 @@
     $('#skill-dialog-content').innerHTML = `
       <div class="dialog-inner">
         <div class="eyebrow"><span class="eyebrow-line"></span> DISCIPLINE RECORD · ${escapeHtml(skill.name.toUpperCase())}</div>
-        <h2>${escapeHtml(skill.name)}</h2>
+        <h2 id="skill-dialog-title">${escapeHtml(skill.name)}</h2>
         <p class="dialog-description">${escapeHtml(skill.description)}</p>
         <div class="experience-box"><strong>How experience is earned</strong><p>${escapeHtml(skill.experience)}</p><small>${escapeHtml(skill.xpStatus || 'XP source status not specified')}</small></div>
         <div class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(skill.progressionHeading || `${milestoneCount} PROGRESSION RECORDS`)}</div>

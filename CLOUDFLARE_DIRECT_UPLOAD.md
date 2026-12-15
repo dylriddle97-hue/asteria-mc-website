@@ -1,6 +1,6 @@
 # Asteria MC — Cloudflare Pages Direct Upload
 
-This branch contains the Asteria website V1.0 release candidate. It is prepared for **Cloudflare Pages Direct Upload**; GitHub remains the source archive and build-artifact source, not the hosting integration.
+The repository's `main` branch now contains the Asteria website V1.0 release candidate. It is prepared for **Cloudflare Pages Direct Upload**; GitHub remains the source archive and build-artifact source, not the hosting integration. Merging the release into `main` does not itself publish it to Cloudflare.
 
 ## Upload package
 
@@ -60,4 +60,4 @@ Then test the website's server-address copy buttons, responsive navigation, GUI 
 
 ## Release safety
 
-This is a release candidate. The existing production branch was not changed. Do not advertise staging-only GUIs, rewards, quests, or progression systems as live. The website's development chronicle deliberately distinguishes the recorded production baseline from newer isolated staging work.
+This is the V1.0 release candidate on `main`; it is not live until the ZIP is uploaded to the Cloudflare Pages project. Do not advertise staging-only GUIs, rewards, quests, or progression systems as live. The website's development chronicle deliberately distinguishes the recorded production baseline from newer isolated staging work.

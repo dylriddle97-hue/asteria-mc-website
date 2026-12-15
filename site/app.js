@@ -314,7 +314,7 @@
         try {
           const healthResponse = await fetch(api('/api/health'));
           const health = await healthResponse.json();
-          ready = !!(health.databaseConfigured && health.authConfigured && health.bridgeConfigured);
+          ready = !!(health.databaseConnected && health.schemaReady && health.authConfigured && health.bridgeConfigured);
         } catch { ready = false; }
         if (input) input.disabled = !ready;
         if (submit) submit.disabled = !ready;

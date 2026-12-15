@@ -22,6 +22,7 @@ jobs:
       - name: Validate site source
         run: |
           node --check site/app.js
+          node --check site/_worker.js
           python3 - <<'PY'
           import json, re
           from html.parser import HTMLParser

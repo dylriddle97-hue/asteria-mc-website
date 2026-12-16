@@ -12,7 +12,7 @@ execFileSync('python',['modern/assets.py'],{stdio:'inherit'});
 const spritePath='/assets/sprites/';
 const sprites=new Set();
 fs.mkdirSync(out+spritePath,{recursive:true});
-for (const kind of ['skills','mastery','magika']) {
+for (const kind of ['skills','mastery','magika','ui']) {
  for (const [f,b] of Object.entries(JSON.parse(fs.readFileSync('modern/sprites-'+kind+'.json')))) {
   if (!/^[a-z0-9_-]+\.png$/.test(f)) throw new Error('Invalid sprite filename');
   fs.writeFileSync(out+spritePath+f,Buffer.from(b,'base64'));
@@ -76,19 +76,25 @@ function emit(url,heading,desc,html,{banner=heading,listing=true,trail=[],layout
 }
 const section=(head,body,{headingIcon=''}={})=>'<section class="section"><h2'+(headingIcon?' class="mastery-heading"':'')+'>'+headingIcon+a(head)+'</h2>'+body+'</section>';
 const heroStatus=`<div class="realm-connect" data-copy-scope><div class="server-address"><code>play.asteriamc.com</code><button type="button" data-copy="play.asteriamc.com">Copy address</button></div><div class="status-line"><span class="status-mark" aria-hidden="true"></span><strong data-realm-state>Server status unavailable</strong><span data-player-count></span><span data-game-version>Java Edition</span></div><span class="copy-feedback" role="status" aria-live="polite"></span></div>`;
-// Original Asteria linework. Marketing cards do not reuse inventory renders.
-const marks={
- dungeons:'M13 53V29a19 19 0 0 1 38 0v24M19 53V29a13 13 0 0 1 26 0v24M8 54h48M22 35h20M22 45h20M27 26v27m10-27v27M30 7h4M8 31h5m38 0h5',
- magika:'M32 6 36 25 55 32 36 39 32 58 28 39 9 32 28 25ZM32 21v22M21 32h22M13 12v8m-4-4h8m30 32v8m-4-4h8',
- construction:'M10 51h44v5H10zM15 44h34v7H15zM18 39h28v5H18zM22 21h20v18H22zM16 20l16-12 16 12M27 26v8m5-10v10m5-8v8M12 27h5m30 0h5',
- exploration:'M32 5a27 27 0 1 1 0 54 27 27 0 0 1 0-54ZM32 11v5m0 32v5M11 32h5m32 0h5M40 22 35 35 22 42 29 29Z',
- progression:'M13 49h12V35h12V23h14M13 55h38M13 43v6m12-20v6m12-18v6M45 16l6-6 6 6',
- codex:'M7 15q13-6 25 3 12-9 25-3v34q-13-6-25 3-12-9-25-3ZM32 18v34M13 22q8-3 14 2m-14 6q8-3 14 2m-14 6q8-3 14 2m10-16q6-5 14-2m-14 10q6-5 14-2m-14 10q6-5 14-2',
- community:'M12 13h40v29H33l-12 9v-9h-9ZM24 28h16m-8-8v16M12 9h40m-40 47h40',
- commerce:'M32 10v42m-12 0h24M14 21h36M14 21 6 39h16Zm36 0-8 18h16ZM28 14l4-4 4 4',
- store:'M13 22h38v28H13ZM13 30h38M19 22v-7h26v7M28 30h8v9h-8ZM18 44h28M11 53h42'
+// Decorative icons come from the approved Asteria Drive asset pack and Codex sheet.
+const realmSymbols={
+ "dungeons": "skills-dungeoneering.png",
+ "magika": "skills-magika.png",
+ "construction": "skills-construction.png",
+ "exploration": "skills-exploration.png",
+ "progression": "mastery-mastery_tier_1.png",
+ "codex": "skills-enchanting.png",
+ "commerce": "skills-commerce.png",
+ "store": "ui-vault_chest.png",
+ "community": "ui-community_crest.png",
+ "next": "ui-next_page.png"
 };
-const emblem=(id)=>'<svg class="realm-emblem" aria-hidden="true" viewBox="0 0 64 64" fill="none" focusable="false"><path d="'+marks[id]+'" vector-effect="non-scaling-stroke"/></svg>';
+const emblem=(id,cls='realm-emblem')=>{
+ const file=realmSymbols[id];
+ if(!sprites.has(file))throw new Error('Missing Asteria symbol: '+id);
+ const [w,h]=id==='community'?[101,106]:[32,32];
+ return '<img class="'+cls+'" src="'+spritePath+file+'" width="'+w+'" height="'+h+'" alt="">';
+};
 const gateway=[
  ['/codex/dungeons/','Explore Asteria','Browse the Atlas and find your next adventure.','dungeons','The world'],
  ['/codex/disciplines/','Character Progression','See what each discipline teaches and when new options unlock.','progression','Your character'],
@@ -98,7 +104,7 @@ const gateway=[
  ['/store/','Store','Preview the planned cosmetic categories. The store is not open.','store','Support Asteria'],
 ];
 function card([url,name,copy,id,label]){
- return '<article class="gateway-card"><a href="'+url+'"><span class="gateway-icon">'+emblem(id)+'</span><div><p class="eyebrow">'+a(label)+'</p><h3>'+a(name)+'</h3><p>'+a(copy)+'</p></div><svg class="gateway-arrow" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>';
+ return '<article class="gateway-card"><a href="'+url+'"><span class="gateway-icon">'+emblem(id)+'</span><div><p class="eyebrow">'+a(label)+'</p><h3>'+a(name)+'</h3><p>'+a(copy)+'</p></div>'+emblem('next','gateway-arrow')+'</a></article>';
 }
 const winterBackdrop='<div class="winter-air" aria-hidden="true"><span></span><span></span><span></span></div>';
 const weatherControl='<label class="winter-control"><input type="checkbox" data-snow checked> Falling snow</label>';
@@ -142,7 +148,7 @@ const artGallery=[
  {id:'market-plaza',title:'Market Plaza',description:'A striped market stall, lantern, fountain, and bench on a paved square.',href:'/codex/economy-and-commerce/',action:'Read about Commerce'},
 ];
 const realmArt='<section class="realm-art section" aria-labelledby="realm-art-title"><div class="realm-art-heading"><div><p class="eyebrow">CONCEPT ART</p><h2 id="realm-art-title">Scenes from Asteria</h2></div><p>Design previews for the places and furnishings taking shape.</p></div><div class="realm-art-layout">'+artGallery.map(o=>'<figure class="realm-art-piece"><img src="/assets/realm-art/'+o.id+'-768.webp" srcset="/assets/realm-art/'+o.id+'-360.webp 360w, /assets/realm-art/'+o.id+'-768.webp 768w" sizes="(max-width: 580px) calc(100vw - 1.55rem), (max-width: 1260px) 30vw, 400px" alt="'+a(o.description)+'" width="768" height="432" loading="lazy" decoding="async"><figcaption><h3>'+a(o.title)+'</h3><a href="'+o.href+'">'+a(o.action)+'</a></figcaption></figure>').join('')+'</div></section>';
-emit('/','The World Beyond the Stars','Asteria is a medieval fantasy Minecraft Java server with custom skills, dungeons, and furniture. Explore the Codex and read the closed-beta join guide.',`<div class="winter-page"><div class="wrap"><section class="hero winter-hero">${weatherControl}<p class="eyebrow">MINECRAFT JAVA · MEDIEVAL FANTASY RPG</p><picture class="hero-mark"><source media="(max-width: 650px)" srcset="/assets/web/asteria-wordmark-400.webp 400w, /assets/web/asteria-wordmark-600.webp 600w" sizes="90vw"><img class="hero-logo" src="/assets/web/asteria-wordmark-800.webp" srcset="/assets/web/asteria-wordmark-400.webp 400w, /assets/web/asteria-wordmark-600.webp 600w, /assets/web/asteria-wordmark-800.webp 800w, /assets/web/asteria-wordmark-1200.webp 1200w" sizes="(max-width: 650px) 90vw, 610px" alt="Asteria" fetchpriority="high" width="800" height="522"></picture><h1>The World Beyond the Stars</h1><p class="lede">Build a home, learn a craft, or bring friends into the next dungeon. Asteria is in closed beta for Minecraft Java.</p><div class="actions">${button('/play/','Play Now','primary')}${button('/community/','Discord & community')}</div>${heroStatus}</section>${realmArt}${realmExplorer}${section('Find your way','<div class="gateways">'+gateway.map(card).join('')+'</div>')}${section('What we’re building','<div class="feature-list">'+features.map(([h,p,u])=>'<article><div><h3><a href="'+u+'">'+a(h)+'</a></h3><p>'+a(p)+'</p></div><span aria-hidden="true">→</span></article>').join('')+'</div>')}${fieldDispatch}${quickJoin}</div>${winterBackdrop}</div>`);
+emit('/','The World Beyond the Stars','Asteria is a medieval fantasy Minecraft Java server with custom skills, dungeons, and furniture. Explore the Codex and read the closed-beta join guide.',`<div class="winter-page"><div class="wrap"><section class="hero winter-hero">${weatherControl}<p class="eyebrow">MINECRAFT JAVA · MEDIEVAL FANTASY RPG</p><picture class="hero-mark"><source media="(max-width: 650px)" srcset="/assets/web/asteria-wordmark-400.webp 400w, /assets/web/asteria-wordmark-600.webp 600w" sizes="90vw"><img class="hero-logo" src="/assets/web/asteria-wordmark-800.webp" srcset="/assets/web/asteria-wordmark-400.webp 400w, /assets/web/asteria-wordmark-600.webp 600w, /assets/web/asteria-wordmark-800.webp 800w, /assets/web/asteria-wordmark-1200.webp 1200w" sizes="(max-width: 650px) 90vw, 610px" alt="Asteria" fetchpriority="high" width="800" height="522"></picture><h1>The World Beyond the Stars</h1><p class="lede">Build a home, learn a craft, or bring friends into the next dungeon. Asteria is in closed beta for Minecraft Java.</p><div class="actions">${button('/play/','Play Now','primary')}${button('/community/','Discord & community')}</div>${heroStatus}</section>${realmArt}${realmExplorer}${section('Find your way','<div class="gateways">'+gateway.map(card).join('')+'</div>')}${section('What we’re building','<div class="feature-list">'+features.map(([h,p,u])=>'<article><div><h3><a href="'+u+'">'+a(h)+'</a></h3><p>'+a(p)+'</p></div>'+emblem('next','feature-arrow')+'</article>').join('')+'</div>')}${fieldDispatch}${quickJoin}</div>${winterBackdrop}</div>`);
 emit('/discover/','Discover Asteria','Explore the Asteria realm, skills, furniture, dungeons and community.',`<div class="winter-page winter-discover"><div class="wrap">${weatherControl}${title('THE REALM','Discover Asteria','Start with whatever sounds like a good evening: a dungeon with friends, building a room, or the next recipe in your trade.')}${realmExplorer}${section('Places to start','<div class="gateways">'+gateway.map(card).join('')+'</div>')}${section('Explore by system','<div class="feature-list">'+features.map(([h,p,u])=>'<article><div><h3><a href="'+u+'">'+a(h)+'</a></h3><p>'+a(p)+'</p></div></article>').join('')+'</div>')}</div>${winterBackdrop}</div>`);
 emit('/play/','How to join Asteria','Closed-beta connection instructions for the Asteria Minecraft Java server.',`<div class="wrap narrow">${title('CLOSED BETA','How to join Asteria','Joining is restricted to whitelisted accounts during testing. A server ping can be online even when public access is closed.')}${heroStatus}<ol class="steps"><li><strong>Open Minecraft Java Edition.</strong> The current public ping version appears above when available. Confirm your client version with the beta team.</li><li><strong>Open Multiplayer, then Add Server.</strong> Use Asteria as the name and paste <code>play.asteriamc.com</code> as the address.</li><li><strong>Select Join Server.</strong> Accept the server resource pack to see custom models and menus.</li><li><strong>If a whitelist notice appears, stop there.</strong> It means your account is not on the beta list.</li></ol><div class="actions">${button('/community/','Community & help')}${button('/codex/getting-started/','Getting started')}</div></div>`);
 emit('/community/','Asteria Community','Find Asteria development news and the status of its official community invite.',`<div class="wrap narrow">${title('COMMUNITY','Asteria Community','Follow the project as the beta takes shape.')}${section('Discord','<p>The official public invite isn’t listed yet. We’ll link it here when it’s ready.</p>'+button('/updates/','Read development updates'))}</div>`);
@@ -163,7 +169,7 @@ const table=(headers,rows)=>'<div class="tablewrap" tabindex="0" role="region" a
 const list=(values,fn)=>'<ul class="rows">'+values.map(v=>'<li>'+fn(v)+'</li>').join('')+'</ul>';
 const searchBox=`<form class="filter" id="codex-search" role="search" action="/codex/" method="get"><label>Search the Codex<input type="search" name="q" placeholder="Try Rune Foundry or Standing" maxlength="100"></label><label>Category<select name="category"><option value="">All categories</option>${[...catalog.values()].map(c=>'<option value="'+c.slug+'">'+a(c.name)+'</option>').join('')}<option value="proposals">Planned unlocks</option></select></label><button class="button primary">Search</button></form><div id="search-message" aria-live="polite"></div><div id="codex-results"></div><noscript><p>Search needs JavaScript. All categories and entries are also linked below.</p></noscript>`;
 const codexShelf='<nav class="codex-shelf" aria-label="Jump to a Codex subject">'+codexGroups.map(g=>'<a href="#'+g.id+'">'+emblem(g.mark)+a(g.title)+'</a>').join('')+'</nav>';
-const folderGrid='<div class="codex-shelves">'+codexGroups.map(g=>'<section class="codex-group" id="'+g.id+'"><div class="codex-group-head"><span class="codex-group-mark">'+emblem(g.mark)+'</span><div><h2>'+a(g.title)+'</h2><p>'+a(g.summary)+'</p></div></div><ul>'+g.categories.map(c=>'<li><a href="'+c.href+'"><span><strong>'+a(c.name)+'</strong><span class="codex-topic-desc">'+a(c.description)+'</span></span><span aria-hidden="true" class="codex-topic-arrow">›</span></a></li>').join('')+'</ul></section>').join('')+'</div>';
+const folderGrid='<div class="codex-shelves">'+codexGroups.map(g=>'<section class="codex-group" id="'+g.id+'"><div class="codex-group-head"><span class="codex-group-mark">'+emblem(g.mark)+'</span><div><h2>'+a(g.title)+'</h2><p>'+a(g.summary)+'</p></div></div><ul>'+g.categories.map(c=>'<li><a href="'+c.href+'"><span><strong>'+a(c.name)+'</strong><span class="codex-topic-desc">'+a(c.description)+'</span></span>'+emblem('next','codex-topic-arrow')+'</a></li>').join('')+'</ul></section>').join('')+'</div>';
 emit('/codex/','Asteria Codex','Search Asteria’s Minecraft RPG encyclopedia, including skills, mastery, ranks, dungeons, furniture and recipes.',pageCodex(title('ASTERIA CODEX','The Codex','Find a recipe, look up a rank, or see what unlocks next. Entries show whether a feature has been tested or is still planned.')+searchBox+codexShelf+folderGrid));
 const actualSkill=(s)=>'/codex/disciplines/'+key(s.name)+'/';
 const milestoneHref=(track,lv)=>'/codex/mastery/'+key(track)+'-'+lv+'/';

@@ -2,7 +2,7 @@
 window.ASTERIA_CONFIG = {
   serverAddress: "play.asteriamc.com",
   serverAddressFallback: "194.153.216.153:25750",
-  apiBaseUrl: "", // Same-origin Pages Worker API.
-  tebexStoreUrl: "", // Set only after the Asteria Tebex storefront is approved and published.
+  apiBaseUrl: "", // Optional same-origin API; the live site is currently static.
+  tebexStoreUrl: "", // Verified hosted storefront homepage; leave empty until approved and public.
   discordInviteUrl: "" // Add the public Asteria MC invite when ready.
 };

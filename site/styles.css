@@ -549,3 +549,34 @@ html{scroll-padding-top:6.5rem}.header-inner{min-height:5.8rem}.brand{width:13.2
 .home-hero-brand h1{margin:.35rem 0 0;max-width:100%;font-size:clamp(1.65rem,3.3vw,2.85rem);line-height:1.15;letter-spacing:-.015em;}
 .home-hero-brand h1 em{color:var(--oxblood);font-style:normal;}
 @media(max-width:760px){.home-hero{row-gap:1.5rem;padding-top:1.25rem;}.home-hero-brand .hero-brand-link{width:min(100%,31rem);max-width:100%;}.home-hero-brand h1{font-size:clamp(1.55rem,6vw,2.4rem);}}
+
+/* Portal review: keep the full-size wordmark in the homepage, not the header. */
+.mobile-home{display:none}
+.site-header-centered .main-nav .nav-play{display:inline-flex;gap:.4rem;border-bottom:1px solid var(--gold-dark)}
+.site-header-centered .main-nav .nav-play:hover,.site-header-centered .main-nav .nav-play[aria-current=page]{color:var(--navy);border-color:var(--navy)}
+#main-content > .page-view h1:focus{outline:none}
+:where(.main-nav a,.nav-more summary,.mobile-home,.text-link,.gui-card img,.skill-card):focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
+.codex-hero-art img,.gui-card img,.armory-item-card img,.home-news-card img,.home-discover-card img{object-fit:contain;background:#171e2a}
+.gui-card [role=button]{cursor:zoom-in}
+.gui-lightbox-image,#gui-lightbox-image{max-inline-size:100%;max-block-size:80dvh;object-fit:contain}
+.page-hero > p,.system-feature p,.armory-item-body p,.release-card p,.guide-grid p,.privacy-grid p{max-inline-size:70ch;line-height:1.65}
+[hidden]{display:none!important}
+@media(max-width:1120px){
+  .site-header-centered .header-inner{display:flex;justify-content:space-between;gap:.75rem}
+  .mobile-home{display:flex;align-items:center;min-height:44px;padding-inline:.75rem;color:var(--navy);font:700 1rem var(--serif);text-decoration:none}
+  .site-header-centered .main-nav{max-block-size:calc(100dvh - 5.5rem);overflow-y:auto;overscroll-behavior:contain}
+  .site-header-centered .nav-more-menu{position:static;box-shadow:none}
+}
+@media(max-width:480px){
+  .codex-hero h1,.page-hero h1{font-size:clamp(2rem,11vw,2.7rem);overflow-wrap:break-word}
+  .ranking-table-wrap{max-inline-size:100%;overflow:auto}
+}
+.starsteel-gallery:has(>img:only-child){display:block}
+@media(max-width:380px){
+  .button,.home-join-band-actions a,.home-hero-actions a{max-inline-size:100%;min-inline-size:0;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  .home-join-band-actions,.home-hero-actions{min-inline-size:0;display:grid;grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .player-search-form,.link-input-row{grid-template-columns:minmax(0,1fr)}
+  .player-search-form input,.link-input-row input{min-inline-size:0;max-inline-size:100%;width:100%}
+}

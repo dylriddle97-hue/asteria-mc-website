@@ -91,9 +91,29 @@
   menuButton?.addEventListener('click', () => setMenuOpen(!nav?.classList.contains('open')));
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
 
+  $('.skip-link')?.addEventListener('click', event => {
+    event.preventDefault();
+    $('#main-content')?.focus();
+    $('#main-content')?.scrollIntoView({block:'start'});
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav?.classList.contains('open')) {
+      setMenuOpen(false);
+      menuButton?.focus();
+    }
+  });
+  const routeTitles = {
+    home:'Minecraft Java Server', play:'How to join', world:'The Realm', codex:'The Codex',
+    rankings:'Rankings', systems:'Craft, Magic & Ritual', armory:'Armory', interfaces:'Interface Atlas',
+    updates:'Development news', treasury:'Store', account:'Account', rules:'Guides & Conduct', privacy:'Privacy'
+  };
+  let activePage;
   function route() {
     const requested = (location.hash || '#home').replace('#', '').split('?')[0];
     const page = ['home','play','world','codex','rankings','armory','interfaces','systems','updates','treasury','account','rules','privacy'].includes(requested) ? requested : 'home';
+    const moved = activePage && activePage !== page;
+    activePage = page;
+    document.title = page === 'home' ? 'Asteria MC | Minecraft Java Server' : routeTitles[page] + ' | Asteria MC';
     document.querySelectorAll('.page-view').forEach(view => {
       const active = view.dataset.page === page;
       view.hidden = !active;
@@ -109,8 +129,11 @@
     if (page === 'rankings') loadLeaderboard();
     if (page === 'treasury') loadStore();
     if (page === 'account') { showAccountNotice(); loadAccount(); }
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top: 0, behavior: reducedMotion ? 'auto' : 'smooth'});
+    if (moved) {
+      const heading = document.querySelector('[data-page="' + page + '"] h1');
+      if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+    }
+    window.scrollTo({top:0,behavior:'instant'});
   }
   window.addEventListener('hashchange', route);
 
@@ -135,7 +158,7 @@
     host.innerHTML = matches.map(skill => {
       const icon = skillIconIndex[skill.name] ?? 0;
       const label = skill.name === 'Magika' ? '10 Wandcasting records' : skill.name === 'Runecrafting' ? '5 Foundry recipes' : '10 legacy milestones';
-      const state = skill.name === 'Runecrafting' ? 'STAGING VERIFIED' : skill.name === 'Magika' ? 'SPELLBOOK AUTHORITATIVE' : 'LEGACY STATUS MAPPING OPEN';
+      const state = skill.name === 'Runecrafting' ? 'TESTED PRIVATELY' : skill.name === 'Magika' ? 'SEE IN-GAME SPELLBOOK' : 'STATUS NOT VERIFIED';
       const stateClass = skill.name === 'Runecrafting' ? 'is-staging' : skill.name === 'Magika' ? 'is-system' : 'is-legacy';
       return `
         <button class="skill-card codex-discipline-card" type="button" data-skill="${escapeHtml(skill.name)}" aria-label="Open ${escapeHtml(skill.name)} discipline record">
@@ -156,7 +179,7 @@
       const labels = {
         implemented: 'AVAILABLE · VERIFIED RUNTIME',
         partial: 'PARTIAL · LIMITATIONS APPLY',
-        staging_verified: 'STAGING VERIFIED · CLIENT QA OPEN',
+        staging_verified: 'TESTED PRIVATELY · CLIENT QA OPEN',
         status_unmapped: 'UNMAPPED · RUNTIME STATUS NOT INDIVIDUALLY RECONCILED',
         design_preview: 'PLANNED · NOT LIVE'
       };
@@ -173,7 +196,7 @@
         <div class="codex-magika-detail">
           <div class="codex-school-grid"><span><i class="school-aether"></i>Aether</span><span><i class="school-ember"></i>Ember</span><span><i class="school-frost"></i>Frost</span><span><i class="school-tempest"></i>Tempest</span></div>
           <h3>Wandcasting progression</h3><p>${escapeHtml(skill.detailNote)}</p>
-          <p>There are 10 Magika/Wandcasting progression records in the aggregate runtime count. Their individual names are not expanded in this public index, so this page does not invent replacement mastery rewards.</p>
+          <p>This index counts ten Wandcasting milestones. Check the spellbook in game for their names and requirements.</p>
           <a class="button button-outline" href="#systems" data-route="systems">Open Magika systems ↗</a>
         </div>`;
     } else if (!detail) {
@@ -222,7 +245,7 @@
     if (!host || !runecrafting) return;
     host.innerHTML = (runecrafting.rewards || []).map(reward => `
       <article><div><strong>${escapeHtml(reward.name.replace(' Recipe', ''))}</strong><span>LEVEL ${escapeHtml(reward.level)}</span></div>
-        <p>${escapeHtml(reward.description)}</p><small>STAGING VERIFIED · CLIENT QA OPEN</small></article>`).join('');
+        <p>${escapeHtml(reward.description)}</p><small>TESTED PRIVATELY · CLIENT QA OPEN</small></article>`).join('');
   }
 
   function renderOverallRanks() {
@@ -263,64 +286,70 @@
   async function loadHomeLeaderboard() {
     const host = $('#home-leaderboard-list');
     if (!host) return;
-    host.innerHTML = '<p class="home-empty-state">Consulting the public records…</p>';
+    host.innerHTML = '<p class="home-empty-state">Checking rankings…</p>';
     try {
       const response = await fetch(api('/api/leaderboards?skill=overall'), {headers:{'Accept':'application/json'}});
       if (!response.ok) throw new Error('Leaderboard service unavailable');
       const data = await response.json();
       if (!data.ready || !data.rows?.length) {
-        host.innerHTML = '<div class="home-empty-state"><strong>The hall awaits its first public records.</strong><span>Adventurers appear here when they opt into a public profile and their game data is synced.</span></div>';
+        host.innerHTML = '<div class="home-empty-state"><strong>No public rankings yet</strong><span>Players appear here after they choose to share their profile.</span></div>';
         return;
       }
       host.innerHTML = data.rows.slice(0,5).map((row,index) => `<a class="home-leaderboard-row" href="#rankings" data-route="rankings"><span class="home-leaderboard-rank">${String(index+1).padStart(2,'0')}</span><strong>${escapeHtml(row.username)}</strong><span>${escapeHtml(row.rank_name || 'Unranked')} · Lv ${escapeHtml(row.level)}</span></a>`).join('');
     } catch {
-      host.innerHTML = '<div class="home-empty-state"><strong>Records are temporarily unavailable.</strong><span>Try the full rankings page again in a moment.</span></div>';
+      host.innerHTML = '<div class="home-empty-state"><strong>Rankings are not available yet.</strong><span>You can still browse the rank ladder.</span></div>';
     }
   }
 
   async function loadLeaderboard() {
     const body = $('#leaderboard-body');
     if (!body) return;
-    body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>Consulting the records…</strong><span>Looking for verified progression data.</span></td></tr>';
+    body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>Checking rankings…</strong><span>Loading public profiles.</span></td></tr>';
     try {
       const response = await fetch(api(`/api/leaderboards?skill=${encodeURIComponent($('#leaderboard-skill')?.value || 'overall')}`), {headers:{'Accept':'application/json'}});
       if (!response.ok) throw new Error('Leaderboard service unavailable');
       const data = await response.json();
       if (!data.ready || !data.rows?.length) {
-        body.innerHTML = `<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>The hall awaits its first names.</strong><span>${escapeHtml(data.message || 'Player rankings will appear when the Asteria game-data bridge is connected.')}</span></td></tr>`;
+        body.innerHTML = `<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>No public rankings yet</strong><span>${escapeHtml(data.message || 'Players appear here after they choose to share their profile.')}</span></td></tr>`;
         return;
       }
       body.innerHTML = data.rows.map((row, index) => `<tr><td class="rank-number">${String(index+1).padStart(2,'0')}</td><td>${escapeHtml(row.username)}</td><td>${escapeHtml(row.rank_name || 'Unranked')}</td><td>${escapeHtml(row.level)}</td><td>${Number(row.xp || 0).toLocaleString()}</td></tr>`).join('');
     } catch {
-      body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>The records are not yet connected.</strong><span>Rankings will appear after the website API and game-data bridge are deployed.</span></td></tr>';
+      body.innerHTML = '<tr><td colspan="5" class="empty-table"><span class="empty-seal">✧</span><strong>Rankings are not available yet.</strong><span>You can browse the full rank ladder above.</span></td></tr>';
     }
+  }
+
+  function approvedStoreUrl(value) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+      // Keep account URLs and checkout URLs off the public site.
+      // An approved custom store domain requires an explicit code/config review.
+      if (!/^[a-z0-9-]+\.tebex\.io$/i.test(url.hostname) ||
+          url.pathname !== '/' || url.search || url.hash) return null;
+      return url.href;
+    } catch { return null; }
   }
 
   async function loadStore() {
     const link = $('#tebex-link');
-    if (!link) return;
-    const localUrl = config.tebexStoreUrl;
-    let url = localUrl;
+    const closed = $('#store-closed');
+    const open = $('#store-open');
+    if (!link || !closed || !open) return;
+    // This empty-by-default local config supports the current static Cloudflare deployment.
+    let url = approvedStoreUrl(config.tebexStoreUrl);
     try {
-      const response = await fetch(api('/api/store'));
-      if (response.ok) {
+      const response = await fetch(api('/api/store'), {headers:{'Accept':'application/json'}});
+      if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
         const data = await response.json();
-        if (data.ready && data.url) url = data.url;
+        if (data.ready) url = approvedStoreUrl(data.url) || url;
       }
-    } catch { /* keep the private draft state */ }
-    if (url && /^https:\/\//i.test(url)) {
-      link.href = url;
-      link.hidden = false;
-      link.classList.remove('disabled-link');
-      link.setAttribute('aria-disabled', 'false');
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    } else {
-      link.hidden = true;
-      link.href = '#treasury';
-      link.classList.add('disabled-link');
-      link.setAttribute('aria-disabled', 'true');
-    }
+    } catch { /* keep the reviewed local fallback */ }
+    if (url) link.href = url;
+    else link.removeAttribute('href');
+    open.hidden = !url;
+    closed.hidden = !!url;
   }
 
   function showAccountNotice() {
@@ -350,7 +379,7 @@
         const accessories = p.accessories || [];
         const prayer = p.prayer;
         const loadout = items => items.length ? items.map(item => `<div class="profile-loadout-item"><strong>${escapeHtml(item.display_name)}</strong><span>${escapeHtml(item.slot_key)}${item.rarity ? ` · ${escapeHtml(item.rarity)}` : ''}</span></div>`).join('') : '<p class="data-note">No records synced yet.</p>';
-        panel.innerHTML = `<div class="account-emblem">✧</div><div class="eyebrow">ADVENTURER RECORD</div><h2>${escapeHtml(p.username)}</h2><div class="profile-rank-banner"><span>OVERALL STANDING</span><strong>${escapeHtml(p.overallRankName || 'Awaiting rank sync')}</strong></div><div class="profile-stats"><div class="profile-stat"><strong>${escapeHtml(p.overallLevel ?? '—')}</strong><span>Character level</span></div><div class="profile-stat"><strong>${Number(p.overallXp || 0).toLocaleString()}</strong><span>Total experience</span></div><div class="profile-stat"><strong>${masteries.length}</strong><span>Masteries recorded</span></div></div>${prayer ? `<div class="profile-rank-banner"><span>PRAYER</span><strong>Level ${escapeHtml(prayer.level)} · ${Number(prayer.points || 0).toLocaleString()} points</strong></div>` : ''}<label class="privacy-toggle"><input type="checkbox" id="public-profile-toggle" ${p.isPublic ? 'checked' : ''}><span><strong>Show my profile publicly</strong><small>When enabled, your username, standing, level, XP, skills, mastery unlocks, Prayer, equipment, accessories, and achievements can appear in public search and rankings. UUID and Discord ID remain private.</small></span></label><div class="profile-section-title">Discipline records</div><div class="profile-skill-grid">${(p.skills || []).map(s => `<div class="profile-skill"><strong>${escapeHtml(s.skill_key)}${s.rank_name ? ` · ${escapeHtml(s.rank_name)}` : ''}</strong><span>Level ${escapeHtml(s.level)} · ${Number(s.xp || 0).toLocaleString()} XP</span></div>`).join('') || '<p class="data-note">No skill data has synced yet.</p>'}</div><div class="profile-section-title">Equipment</div><div class="profile-loadout-grid">${loadout(equipment)}</div><div class="profile-section-title">Accessories</div><div class="profile-loadout-grid">${loadout(accessories)}</div><div class="profile-section-title">Mastery unlocks</div><div class="profile-unlocks">${masteries.slice(0,8).map(m => `<div class="profile-unlock"><strong>${escapeHtml(m.skill_key)} · ${escapeHtml(m.mastery_key)}</strong><small>${m.reward_status === 'implemented' ? 'Server-confirmed implementation' : 'Design preview · not confirmed active'}</small></div>`).join('') || '<p class="data-note">No mastery unlocks have synced yet.</p>'}</div><div class="profile-section-title">Achievements · ${achievements.length}</div><div class="profile-unlocks">${achievements.slice(0,8).map(a => `<div class="profile-unlock"><strong>${escapeHtml(a.achievement_key)}</strong><small>Unlocked ${a.unlocked_at ? new Date(a.unlocked_at).toLocaleDateString() : '—'}</small></div>`).join('') || '<p class="data-note">No achievements have synced yet.</p>'}</div><button class="button button-outline" id="logout-button" type="button">Sign out</button>`;
+        panel.innerHTML = `<div class="account-emblem">✧</div><div class="eyebrow">ADVENTURER RECORD</div><h2>${escapeHtml(p.username)}</h2><div class="profile-rank-banner"><span>OVERALL STANDING</span><strong>${escapeHtml(p.overallRankName || 'Awaiting rank sync')}</strong></div><div class="profile-stats"><div class="profile-stat"><strong>${escapeHtml(p.overallLevel ?? 'Not available')}</strong><span>Character level</span></div><div class="profile-stat"><strong>${Number(p.overallXp || 0).toLocaleString()}</strong><span>Total experience</span></div><div class="profile-stat"><strong>${masteries.length}</strong><span>Masteries recorded</span></div></div>${prayer ? `<div class="profile-rank-banner"><span>PRAYER</span><strong>Level ${escapeHtml(prayer.level)} · ${Number(prayer.points || 0).toLocaleString()} points</strong></div>` : ''}<label class="privacy-toggle"><input type="checkbox" id="public-profile-toggle" ${p.isPublic ? 'checked' : ''}><span><strong>Show my profile publicly</strong><small>When enabled, your username, standing, level, XP, skills, mastery unlocks, Prayer, equipment, accessories, and achievements can appear in public search and rankings. UUID and Discord ID remain private.</small></span></label><div class="profile-section-title">Discipline records</div><div class="profile-skill-grid">${(p.skills || []).map(s => `<div class="profile-skill"><strong>${escapeHtml(s.skill_key)}${s.rank_name ? ` · ${escapeHtml(s.rank_name)}` : ''}</strong><span>Level ${escapeHtml(s.level)} · ${Number(s.xp || 0).toLocaleString()} XP</span></div>`).join('') || '<p class="data-note">No skill data has synced yet.</p>'}</div><div class="profile-section-title">Equipment</div><div class="profile-loadout-grid">${loadout(equipment)}</div><div class="profile-section-title">Accessories</div><div class="profile-loadout-grid">${loadout(accessories)}</div><div class="profile-section-title">Mastery unlocks</div><div class="profile-unlocks">${masteries.slice(0,8).map(m => `<div class="profile-unlock"><strong>${escapeHtml(m.skill_key)} · ${escapeHtml(m.mastery_key)}</strong><small>${m.reward_status === 'implemented' ? 'Server-confirmed implementation' : 'Design preview · not confirmed active'}</small></div>`).join('') || '<p class="data-note">No mastery unlocks have synced yet.</p>'}</div><div class="profile-section-title">Achievements · ${achievements.length}</div><div class="profile-unlocks">${achievements.slice(0,8).map(a => `<div class="profile-unlock"><strong>${escapeHtml(a.achievement_key)}</strong><small>Unlocked ${a.unlocked_at ? new Date(a.unlocked_at).toLocaleDateString() : 'Not available'}</small></div>`).join('') || '<p class="data-note">No achievements have synced yet.</p>'}</div><button class="button button-outline" id="logout-button" type="button">Sign out</button>`;
         $('#logout-button')?.addEventListener('click', async () => { await fetch(api('/api/auth/logout'), {method:'POST', credentials:'same-origin'}); loadAccount(); });
         $('#public-profile-toggle')?.addEventListener('change', async event => {
           const control = event.target; control.disabled = true;
@@ -370,19 +399,24 @@
           const health = await healthResponse.json();
           ready = !!(health.databaseConnected && health.schemaReady && health.authConfigured && health.bridgeConfigured);
         } catch { ready = false; }
+        if ($('#link-form')) $('#link-form').hidden = !ready;
+        if ($('#account-steps')) $('#account-steps').hidden = !ready;
         if (input) input.disabled = !ready;
         if (submit) submit.disabled = !ready;
         const params = new URLSearchParams((location.hash.split('?')[1] || '').replace(/^\?/,''));
-        if (!ready && !params.get('error') && !params.get('linked')) $('#link-message').textContent = 'Account linking is being prepared. The D1 database, Discord sign-in, and AsteriaCore bridge must be configured before codes can be redeemed.';
+        if (!params.get('error') && !params.get('linked')) $('#link-message').textContent = ready ? 'In Minecraft, run /website link for a one-time code.' : 'Account linking is not available yet.';
       }
     } catch {
       const input = $('#link-code'); const submit = $('#link-submit');
       if (input) input.disabled = true; if (submit) submit.disabled = true;
+      if ($('#link-form')) $('#link-form').hidden = true;
+      if ($('#account-steps')) $('#account-steps').hidden = true;
     }
   }
 
   $('#link-form')?.addEventListener('submit', event => {
     event.preventDefault();
+    if ($('#link-submit')?.disabled || $('#link-form')?.hidden) return;
     const code = $('#link-code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
     const message = $('#link-message');
     if (code.length < 6) { message.textContent = 'Enter the one-time code shown by the in-game website command.'; return; }
@@ -404,8 +438,8 @@
       const prayer = data.prayer;
       const rank = p.overall_rank_name || 'Unranked';
       const loadout = items => items.length ? items.map(item => `<span>${escapeHtml(item.slot_key)}: ${escapeHtml(item.display_name)}${item.rarity ? ` · ${escapeHtml(item.rarity)}` : ''}</span>`).join('') : '<span>No records synced</span>';
-      result.innerHTML = `<div class="public-player-card"><h3>${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>${escapeHtml(rank)}</span><span>Character level ${escapeHtml(p.overall_level ?? '—')}</span><span>${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>${(data.masteries || []).length} mastery unlocks</span>${prayer ? `<span>Prayer · Lv ${escapeHtml(prayer.level)}</span>` : ''}</div><div class="public-player-skills">${(data.skills || []).map(s => `<span>${escapeHtml(s.skill_key)} · Lv ${escapeHtml(s.level)}${s.rank_name ? ` · ${escapeHtml(s.rank_name)}` : ''}</span>`).join('') || '<span>No skill records yet</span>'}</div><div class="public-player-extra"><strong>Equipment</strong><div>${loadout(equipment)}</div><strong>Accessories</strong><div>${loadout(accessories)}</div></div></div>`;
-    } catch { result.textContent = 'The public player database is not connected yet.'; }
+      result.innerHTML = `<div class="public-player-card"><h3>${escapeHtml(p.username)}</h3><div class="public-player-meta"><span>${escapeHtml(rank)}</span><span>Character level ${escapeHtml(p.overall_level ?? 'Not available')}</span><span>${Number(p.overall_xp || 0).toLocaleString()} XP</span><span>${(data.masteries || []).length} mastery unlocks</span>${prayer ? `<span>Prayer · Lv ${escapeHtml(prayer.level)}</span>` : ''}</div><div class="public-player-skills">${(data.skills || []).map(s => `<span>${escapeHtml(s.skill_key)} · Lv ${escapeHtml(s.level)}${s.rank_name ? ` · ${escapeHtml(s.rank_name)}` : ''}</span>`).join('') || '<span>No skill records yet</span>'}</div><div class="public-player-extra"><strong>Equipment</strong><div>${loadout(equipment)}</div><strong>Accessories</strong><div>${loadout(accessories)}</div></div></div>`;
+    } catch { result.textContent = 'Public player profiles aren’t available yet.'; }
   }
   document.querySelectorAll('[data-player-search]').forEach(form => {
     form.addEventListener('submit', event => {
@@ -443,9 +477,9 @@
     const apply = (online, players, serverVersion) => {
       const stateClass = 'status-dot ' + (online === true ? 'online' : online === false ? 'offline' : 'unknown');
       dots.forEach(dot => { dot.className = stateClass; });
-      labels.forEach(label => { label.textContent = online === true ? 'Online and ready' : online === false ? 'Currently offline' : 'Status unavailable'; });
-      counts.forEach(count => { count.textContent = players?.online != null ? `${players.online} / ${players.max ?? '—'}` : '— / —'; });
-      versions.forEach(version => { version.textContent = serverVersion || '—'; });
+      labels.forEach(label => { label.textContent = online === true ? 'Online' : online === false ? 'Offline' : 'Status unavailable'; });
+      counts.forEach(count => { count.textContent = players?.online != null ? `${players.online} / ${players.max ?? 'Not available'}` : 'Not available'; });
+      versions.forEach(version => { version.textContent = serverVersion || 'Not available'; });
     };
     try {
       let response = await fetch(api('/api/status'), {headers:{'Accept':'application/json'}});
@@ -460,7 +494,7 @@
       const response = await fetch(endpoint, {headers:{'Accept':'application/json'}});
       if (!response.ok) throw new Error('Status endpoint unavailable');
       const data = await response.json();
-      apply(data.online, data.players, data.version?.name || data.version?.name_clean || '—');
+      apply(data.online, data.players, data.version?.name || data.version?.name_clean || 'Not available');
     } catch { apply(null, null, null); }
   }
 

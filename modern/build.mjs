@@ -98,7 +98,7 @@ const gateway=[
  ['/store/','Store','Preview the planned cosmetic categories. The store is not open.','store','Support Asteria'],
 ];
 function card([url,name,copy,id,label]){
- return '<article class="gateway-card"><a href="'+url+'"><span class="gateway-icon">'+emblem(id)+'</span><div><p class="eyebrow">'+a(label)+'</p><h3>'+a(name)+'</h3><p>'+a(copy)+'</p></div><span class="gateway-arrow" aria-hidden="true">↗</span></a></article>';
+ return '<article class="gateway-card"><a href="'+url+'"><span class="gateway-icon">'+emblem(id)+'</span><div><p class="eyebrow">'+a(label)+'</p><h3>'+a(name)+'</h3><p>'+a(copy)+'</p></div><svg class="gateway-arrow" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>';
 }
 const winterBackdrop='<div class="winter-air" aria-hidden="true"><span></span><span></span><span></span></div>';
 const weatherControl='<label class="winter-control"><input type="checkbox" data-snow checked> Falling snow</label>';

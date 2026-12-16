@@ -1,6 +1,7 @@
 (() => {
   const config = window.ASTERIA_CONFIG || {};
   const skills = window.ASTERIA_SKILLS || [];
+  const runeRecipes = window.ASTERIA_RUNE_RECIPES || [];
   const overallRanks = window.ASTERIA_OVERALL_RANKS || [];
   const furnitureCollections = window.ASTERIA_FURNITURE || [];
   const serverAddress = config.serverAddress || 'play.asteriamc.com';
@@ -147,19 +148,28 @@
     const host = $('#skill-grid');
     if (!host) return;
     const q = filter.trim().toLowerCase();
-    const isArcane = skill => skill.name === 'Magika' || skill.name === 'Runecrafting';
+    const isSystem = skill => skill.name === 'Magika' || skill.name === 'Prayer';
     const matches = skills.filter(skill => {
       const text = `${skill.name} ${skill.description} ${skill.experience} ${skill.xpStatus || ''}`.toLowerCase();
-      const categoryMatch = activeSkillCategory === 'all' || (activeSkillCategory === 'core' ? !isArcane(skill) : isArcane(skill));
+      const categoryMatch = activeSkillCategory === 'all' || (activeSkillCategory === 'core' ? !isSystem(skill) : isSystem(skill));
       return categoryMatch && text.includes(q);
     });
     const count = $('#skill-count');
-    if (count) count.textContent = `${matches.length} / ${skills.length} DISCIPLINES`;
+    if (count) count.textContent = `${matches.length} / ${skills.length} INDEXED PATHS`;
     host.innerHTML = matches.map(skill => {
       const icon = skillIconIndex[skill.name] ?? 0;
-      const label = skill.name === 'Magika' ? '10 Wandcasting records' : skill.name === 'Runecrafting' ? '5 Foundry recipes' : '10 legacy milestones';
-      const state = skill.name === 'Runecrafting' ? 'TESTED PRIVATELY' : skill.name === 'Magika' ? 'SEE IN-GAME SPELLBOOK' : 'STATUS NOT VERIFIED';
-      const stateClass = skill.name === 'Runecrafting' ? 'is-staging' : skill.name === 'Magika' ? 'is-system' : 'is-legacy';
+      const milestoneCount = skill.milestoneCount ?? (skill.rewards || []).length;
+      const label = skill.name === 'Magika'
+        ? `${milestoneCount} Wandcasting records`
+        : skill.name === 'Prayer'
+          ? `${milestoneCount} registered blessings`
+          : `${milestoneCount} legacy milestones`;
+      const state = skill.name === 'Prayer'
+        ? 'PRAYER SERVICE · STAGING-TESTED'
+        : skill.name === 'Magika'
+          ? 'SEE IN-GAME SPELLBOOK'
+          : 'LEGACY STATUS MAPPING PENDING';
+      const stateClass = skill.name === 'Prayer' ? 'is-prayer' : skill.name === 'Magika' ? 'is-system' : 'is-legacy';
       return `
         <button class="skill-card codex-discipline-card" type="button" data-skill="${escapeHtml(skill.name)}" aria-label="Open ${escapeHtml(skill.name)} discipline record">
           <div class="codex-discipline-card-top"><span class="discipline-icon-sprite" data-icon-index="${icon}" aria-hidden="true"></span><span class="codex-card-state ${stateClass}">${state}</span></div>
@@ -174,13 +184,13 @@
     const skill = skills.find(item => item.name === name);
     if (!skill) return;
     const dialog = $('#skill-dialog');
-    const rewards = (skill.rewards || []).map((reward, index) => {
+    const rewardMarkup = (skill.rewards || []).map((reward, index) => {
       const status = reward.implementationStatus || 'status_unmapped';
       const labels = {
         implemented: 'AVAILABLE · VERIFIED RUNTIME',
         partial: 'PARTIAL · LIMITATIONS APPLY',
         staging_verified: 'TESTED PRIVATELY · CLIENT QA OPEN',
-        status_unmapped: 'UNMAPPED · RUNTIME STATUS NOT INDIVIDUALLY RECONCILED',
+        status_unmapped: 'LEGACY · STATUS MAPPING PENDING',
         design_preview: 'PLANNED · NOT LIVE'
       };
       return `
@@ -190,7 +200,7 @@
           <p>${escapeHtml(reward.description)}</p><span class="preview-state status-${escapeHtml(status)}">${escapeHtml(labels[status] || 'STATUS NOT CONFIRMED')}</span>
         </article>`;
     }).join('');
-    let detail = rewards;
+    let detail = rewardMarkup;
     if (skill.name === 'Magika') {
       detail = `
         <div class="codex-magika-detail">
@@ -199,26 +209,41 @@
           <p>This index counts ten Wandcasting milestones. Check the spellbook in game for their names and requirements.</p>
           <a class="button button-outline" href="#systems" data-route="systems">Open Magika systems ↗</a>
         </div>`;
-    } else if (!detail) {
+    } else if (skill.name === 'Prayer') {
+      const blessings = (skill.rewards || []).map(reward => `
+        <article>
+          <span class="codex-blessing-icon" aria-hidden="true">${escapeHtml(reward.icon || '✦')}</span>
+          <div class="codex-overline">LEVEL ${escapeHtml(reward.level)}</div>
+          <h3>${escapeHtml(reward.name)}</h3>
+          <p>${escapeHtml(reward.description)}</p>
+          <span class="codex-record-tag">STAGING-TESTED · CLIENT QA OPEN</span>
+        </article>`).join('');
+      detail = `
+        <div class="codex-prayer-detail">
+          <div class="codex-prayer-rule"><strong>One active blessing</strong><p>Prayer point costs, drain, cap and termination remain governed by the existing Prayer service. This reference does not change those rules.</p></div>
+          <div class="codex-blessing-grid">${blessings}</div>
+        </div>`;
+    } else if (!rewardMarkup) {
       detail = `<p class="data-note">${escapeHtml(skill.detailNote || 'No individual progression entries are published for this record yet.')}</p>`;
     }
     const milestoneCount = skill.milestoneCount ?? (skill.rewards || []).length;
-    const introState = skill.name === 'Runecrafting'
-      ? 'Five recipe milestones have passed isolated Paper transaction checks; connected-client and resource-pack checks remain open.'
-      : skill.name === 'Magika'
-        ? 'The existing spellbook and Core registry remain authoritative for exact spell rules.'
+    const introState = skill.name === 'Magika'
+      ? 'The existing spellbook and Core registry remain authoritative for exact spell rules.'
+      : skill.name === 'Prayer'
+        ? 'Five existing blessings are documented here. Their server-side point and activation rules remain authoritative.'
         : 'The legacy mastery rewards are preserved. Individual reward-to-runtime status mappings are still being reconciled.';
     $('#skill-dialog-content').innerHTML = `
       <div class="dialog-inner codex-dialog-inner">
         <div class="eyebrow"><span class="eyebrow-line"></span> DISCIPLINE RECORD · ${escapeHtml(skill.name.toUpperCase())}</div>
-        <h2 id="skill-dialog-title">${escapeHtml(skill.name)}</h2>
-        <p class="dialog-description">${escapeHtml(skill.description)}</p>
+        <h2 id="skill-dialog-title" tabindex="-1">${escapeHtml(skill.name)}</h2>
+        <p id="skill-dialog-description" class="dialog-description">${escapeHtml(skill.description)}</p>
         <div class="experience-box"><strong>How experience is earned</strong><p>${escapeHtml(skill.experience)}</p><small>${escapeHtml(skill.xpStatus || 'XP source status not specified')}</small></div>
         <div class="codex-dialog-audit"><strong>${escapeHtml(introState)}</strong><span>${escapeHtml(milestoneCount)} progression records in this discipline.</span></div>
         <div class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(skill.progressionHeading || `${milestoneCount} PROGRESSION RECORDS`)}</div>
         <div class="mastery-list">${detail}</div>
       </div>`;
     if (!dialog.open) dialog.showModal();
+    $('#skill-dialog-title')?.focus({preventScroll:true});
   }
   $('#dialog-close')?.addEventListener('click', () => $('#skill-dialog').close());
   $('#skill-dialog')?.addEventListener('click', event => { if (event.target === $('#skill-dialog')) $('#skill-dialog').close(); });
@@ -232,18 +257,47 @@
     });
     renderSkills($('#skill-search')?.value || '');
   }));
+  function setCodexNavActive(sectionId) {
+    const key = String(sectionId || '').replace(/^codex-/, '');
+    document.querySelectorAll('.codex-local-nav [data-codex-jump]').forEach(button => {
+      if (button.dataset.codexJump === key) button.setAttribute('aria-current', 'location');
+      else button.removeAttribute('aria-current');
+    });
+  }
   document.querySelectorAll('[data-codex-jump]').forEach(button => button.addEventListener('click', () => {
     const target = document.getElementById('codex-' + button.dataset.codexJump);
     if (!target) return;
+    setCodexNavActive(target.id);
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
     target.focus({preventScroll: true});
   }));
+  if ('IntersectionObserver' in window) {
+    const codexObserver = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (visible) setCodexNavActive(visible.target.id);
+    }, {rootMargin:'-18% 0px -68% 0px', threshold:0});
+    document.querySelectorAll('.codex-section[id]').forEach(section => codexObserver.observe(section));
+  }
+
+  function renderCodexPrayerBlessings() {
+    const host = $('#codex-prayer-blessings');
+    const prayer = skills.find(skill => skill.name === 'Prayer');
+    if (!host || !prayer) return;
+    host.innerHTML = (prayer.rewards || []).map(reward => `
+      <article>
+        <span class="codex-blessing-icon" aria-hidden="true">${escapeHtml(reward.icon || '✦')}</span>
+        <div class="codex-overline">LEVEL ${escapeHtml(reward.level)}</div>
+        <h3>${escapeHtml(reward.name)}</h3>
+        <p>${escapeHtml(reward.description)}</p>
+        <span class="codex-record-tag">STAGING-TESTED · CLIENT QA OPEN</span>
+      </article>`).join('');
+  }
+
   function renderCodexRuneRecipes() {
     const host = $('#codex-rune-recipes');
-    const runecrafting = skills.find(skill => skill.name === 'Runecrafting');
-    if (!host || !runecrafting) return;
-    host.innerHTML = (runecrafting.rewards || []).map(reward => `
+    if (!host) return;
+    host.innerHTML = runeRecipes.map(reward => `
       <article><div><strong>${escapeHtml(reward.name.replace(' Recipe', ''))}</strong><span>LEVEL ${escapeHtml(reward.level)}</span></div>
         <p>${escapeHtml(reward.description)}</p><small>TESTED PRIVATELY · CLIENT QA OPEN</small></article>`).join('');
   }
@@ -502,6 +556,7 @@
   renderHomeSkillPreview();
   renderSkills();
   renderOverallRanks();
+  renderCodexPrayerBlessings();
   renderCodexRuneRecipes();
   renderFurnitureCollections();
   populateLeaderboardSelect();

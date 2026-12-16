@@ -9,6 +9,8 @@
   const $ = (selector) => document.querySelector(selector);
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let toastTimer;
+  let activeSkillCategory = 'all';
+  const skillIconIndex = {Mining:0,Excavation:1,Woodcutting:2,Farming:3,Fishing:4,Combat:5,Archery:6,Defense:7,Agility:8,Magika:9,Smithing:10,Enchanting:11,Alchemy:12,Construction:13,Exploration:14,Commerce:15,Prayer:16,Runecrafting:17,Dungeoneering:18};
 
   function toast(message) {
     const node = $('#toast');
@@ -122,15 +124,28 @@
     const host = $('#skill-grid');
     if (!host) return;
     const q = filter.trim().toLowerCase();
-    const matches = skills.filter(skill => `${skill.name} ${skill.description} ${skill.experience} ${skill.xpStatus || ''}`.toLowerCase().includes(q));
-    $('#skill-count').textContent = `${matches.length} / ${skills.length} DISCIPLINES`;
-    host.innerHTML = matches.map((skill, i) => `
-      <button class="skill-card" type="button" data-skill="${escapeHtml(skill.name)}">
-        <div class="skill-card-head"><span class="skill-glyph">${escapeHtml(skill.glyph || String(i+1).padStart(2,'0'))}</span><h3>${escapeHtml(skill.name)}</h3></div>
-        <p>${escapeHtml(skill.description)}</p>
-        <div class="skill-xp-state">${escapeHtml(skill.xpStatus || 'XP source status not specified')}</div>
-        <div class="skill-card-foot"><span>${escapeHtml(skill.progressionLabel || `${(skill.rewards || []).length} mastery milestones`)}</span><strong>Study path ↗</strong></div>
-      </button>`).join('') || '<p class="data-note">No disciplines match that search.</p>';
+    const isArcane = skill => skill.name === 'Magika' || skill.name === 'Runecrafting';
+    const matches = skills.filter(skill => {
+      const text = `${skill.name} ${skill.description} ${skill.experience} ${skill.xpStatus || ''}`.toLowerCase();
+      const categoryMatch = activeSkillCategory === 'all' || (activeSkillCategory === 'core' ? !isArcane(skill) : isArcane(skill));
+      return categoryMatch && text.includes(q);
+    });
+    const count = $('#skill-count');
+    if (count) count.textContent = `${matches.length} / ${skills.length} DISCIPLINES`;
+    host.innerHTML = matches.map(skill => {
+      const icon = skillIconIndex[skill.name] ?? 0;
+      const x = (icon % 5) * 25;
+      const y = Math.floor(icon / 5) * (100 / 3);
+      const label = skill.name === 'Magika' ? '10 Wandcasting records' : skill.name === 'Runecrafting' ? '5 Foundry recipes' : '10 legacy milestones';
+      const state = skill.name === 'Runecrafting' ? 'STAGING VERIFIED' : skill.name === 'Magika' ? 'SPELLBOOK AUTHORITATIVE' : 'LEGACY STATUS MAPPING OPEN';
+      const stateClass = skill.name === 'Runecrafting' ? 'is-staging' : skill.name === 'Magika' ? 'is-system' : 'is-legacy';
+      return `
+        <button class="skill-card codex-discipline-card" type="button" data-skill="${escapeHtml(skill.name)}" aria-label="Open ${escapeHtml(skill.name)} discipline record">
+          <div class="codex-discipline-card-top"><span class="discipline-icon-sprite" style="--sprite-x:${x}%;--sprite-y:${y}%" aria-hidden="true"></span><span class="codex-card-state ${stateClass}">${state}</span></div>
+          <h3>${escapeHtml(skill.name)}</h3><p>${escapeHtml(skill.description)}</p>
+          <div class="codex-discipline-card-meta"><span>${escapeHtml(label)}</span><strong>Open record <span aria-hidden="true">↗</span></strong></div>
+        </button>`;
+    }).join('') || '<p class="data-note">No disciplines match this search or filter.</p>';
     host.querySelectorAll('[data-skill]').forEach(button => button.addEventListener('click', () => openSkill(button.dataset.skill)));
   }
 
@@ -138,49 +153,92 @@
     const skill = skills.find(item => item.name === name);
     if (!skill) return;
     const dialog = $('#skill-dialog');
-    const rewards = (skill.rewards || []).map(reward => {
+    const rewards = (skill.rewards || []).map((reward, index) => {
       const status = reward.implementationStatus || 'status_unmapped';
       const labels = {
-        implemented: 'IMPLEMENTED · RUNTIME RECORD',
+        implemented: 'AVAILABLE · VERIFIED RUNTIME',
         partial: 'PARTIAL · LIMITATIONS APPLY',
         staging_verified: 'STAGING VERIFIED · CLIENT QA OPEN',
-        status_unmapped: 'RUNTIME STATUS NOT INDIVIDUALLY MAPPED',
-        design_preview: 'DESIGN PREVIEW · NOT LIVE'
+        status_unmapped: 'UNMAPPED · RUNTIME STATUS NOT INDIVIDUALLY RECONCILED',
+        design_preview: 'PLANNED · NOT LIVE'
       };
+      const x = (index % 5) * 25;
+      const y = Math.floor(index / 5) * 100;
       return `
-      <article class="mastery-item">
-        <div class="mastery-top"><span>${escapeHtml(reward.tier)}</span><span>LEVEL ${escapeHtml(reward.level)}</span></div>
-        <h4>${escapeHtml(reward.name)}</h4>
-        <div class="mastery-type">${escapeHtml(reward.type)}</div>
-        <p>${escapeHtml(reward.description)}</p>
-        <span class="preview-state status-${escapeHtml(status)}">${escapeHtml(labels[status] || 'STATUS NOT CONFIRMED')}</span>
-      </article>`;
+        <article class="mastery-item codex-mastery-item">
+          <div class="mastery-top"><span>${escapeHtml(reward.tier)}</span><span>LEVEL ${escapeHtml(reward.level)}</span></div>
+          <div class="codex-mastery-item-heading"><span class="mastery-seal" style="--mastery-x:${x}%;--mastery-y:${y}%" aria-hidden="true"></span><div><h4>${escapeHtml(reward.name)}</h4><div class="mastery-type">${escapeHtml(reward.type)}</div></div></div>
+          <p>${escapeHtml(reward.description)}</p><span class="preview-state status-${escapeHtml(status)}">${escapeHtml(labels[status] || 'STATUS NOT CONFIRMED')}</span>
+        </article>`;
     }).join('');
+    let detail = rewards;
+    if (skill.name === 'Magika') {
+      detail = `
+        <div class="codex-magika-detail">
+          <div class="codex-school-grid"><span><i class="school-aether"></i>Aether</span><span><i class="school-ember"></i>Ember</span><span><i class="school-frost"></i>Frost</span><span><i class="school-tempest"></i>Tempest</span></div>
+          <h3>Wandcasting progression</h3><p>${escapeHtml(skill.detailNote)}</p>
+          <p>There are 10 Magika/Wandcasting progression records in the aggregate runtime count. Their individual names are not expanded in this public index, so this page does not invent replacement mastery rewards.</p>
+          <a class="button button-outline" href="#systems" data-route="systems">Open Magika systems ↗</a>
+        </div>`;
+    } else if (!detail) {
+      detail = `<p class="data-note">${escapeHtml(skill.detailNote || 'No individual progression entries are published for this record yet.')}</p>`;
+    }
     const milestoneCount = skill.milestoneCount ?? (skill.rewards || []).length;
-    const detail = rewards || `<p class="data-note">${escapeHtml(skill.detailNote || 'The current server registry contains this progression table, but individual entries are not expanded in this public index.')}</p>`;
+    const introState = skill.name === 'Runecrafting'
+      ? 'Five recipe milestones have passed isolated Paper transaction checks; connected-client and resource-pack checks remain open.'
+      : skill.name === 'Magika'
+        ? 'The existing spellbook and Core registry remain authoritative for exact spell rules.'
+        : 'The legacy mastery rewards are preserved. Individual reward-to-runtime status mappings are still being reconciled.';
     $('#skill-dialog-content').innerHTML = `
-      <div class="dialog-inner">
+      <div class="dialog-inner codex-dialog-inner">
         <div class="eyebrow"><span class="eyebrow-line"></span> DISCIPLINE RECORD · ${escapeHtml(skill.name.toUpperCase())}</div>
         <h2 id="skill-dialog-title">${escapeHtml(skill.name)}</h2>
         <p class="dialog-description">${escapeHtml(skill.description)}</p>
         <div class="experience-box"><strong>How experience is earned</strong><p>${escapeHtml(skill.experience)}</p><small>${escapeHtml(skill.xpStatus || 'XP source status not specified')}</small></div>
+        <div class="codex-dialog-audit"><strong>${escapeHtml(introState)}</strong><span>${escapeHtml(milestoneCount)} progression records in this discipline.</span></div>
         <div class="eyebrow"><span class="eyebrow-line"></span> ${escapeHtml(skill.progressionHeading || `${milestoneCount} PROGRESSION RECORDS`)}</div>
         <div class="mastery-list">${detail}</div>
       </div>`;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
   $('#dialog-close')?.addEventListener('click', () => $('#skill-dialog').close());
   $('#skill-dialog')?.addEventListener('click', event => { if (event.target === $('#skill-dialog')) $('#skill-dialog').close(); });
   $('#skill-search')?.addEventListener('input', event => renderSkills(event.target.value));
+  document.querySelectorAll('[data-codex-filter]').forEach(button => button.addEventListener('click', () => {
+    activeSkillCategory = button.dataset.codexFilter || 'all';
+    document.querySelectorAll('[data-codex-filter]').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('is-active', active);
+      item.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    renderSkills($('#skill-search')?.value || '');
+  }));
+  document.querySelectorAll('[data-codex-jump]').forEach(button => button.addEventListener('click', () => {
+    const target = document.getElementById('codex-' + button.dataset.codexJump);
+    if (!target) return;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+    target.focus({preventScroll: true});
+  }));
+  function renderCodexRuneRecipes() {
+    const host = $('#codex-rune-recipes');
+    const runecrafting = skills.find(skill => skill.name === 'Runecrafting');
+    if (!host || !runecrafting) return;
+    host.innerHTML = (runecrafting.rewards || []).map(reward => `
+      <article><div><strong>${escapeHtml(reward.name.replace(' Recipe', ''))}</strong><span>LEVEL ${escapeHtml(reward.level)}</span></div>
+        <p>${escapeHtml(reward.description)}</p><small>STAGING VERIFIED · CLIENT QA OPEN</small></article>`).join('');
+  }
 
   function renderOverallRanks() {
-    const host = $('#overall-rank-grid');
-    if (!host) return;
-    host.innerHTML = overallRanks.map((rank, index) => `
+    const markup = overallRanks.map((rank, index) => `
       <article class="overall-rank-card ${index === overallRanks.length - 1 ? 'rank-apex' : ''}">
         <span class="rank-step">${String(index + 1).padStart(2, '0')}</span>
         <div><strong>${escapeHtml(rank.name)}</strong><small>LEVEL ${escapeHtml(rank.level)}</small></div>
       </article>`).join('');
+    ['#overall-rank-grid', '#codex-rank-grid'].forEach(selector => {
+      const host = $(selector);
+      if (host) host.innerHTML = markup;
+    });
   }
 
   function renderFurnitureCollections() {
@@ -414,6 +472,7 @@
   renderHomeSkillPreview();
   renderSkills();
   renderOverallRanks();
+  renderCodexRuneRecipes();
   renderFurnitureCollections();
   populateLeaderboardSelect();
   loadStatus();

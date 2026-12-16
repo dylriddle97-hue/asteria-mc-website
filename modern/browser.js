@@ -4,9 +4,9 @@ const nav=by('.nav-toggle');
 if(nav){nav.hidden=false;nav.addEventListener('click',()=>{const on=nav.getAttribute('aria-expanded')==='true';nav.setAttribute('aria-expanded',String(!on));nav.textContent=on?'Menu':'Close';}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.getAttribute('aria-expanded')==='true'){nav.click();nav.focus();}});}
 const copy=[...document.querySelectorAll('[data-copy]')];
 for(const button of copy)button.addEventListener('click',async()=>{
- const text=button.dataset.copy;
- try{await navigator.clipboard.writeText(text);button.textContent='Copied';set('.copy-feedback','Server address copied.');}
- catch{const range=new Range();range.selectNodeContents(button.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);set('.copy-feedback','Select Copy from your device menu.');}
+ const text=button.dataset.copy, feedback=button.closest('[data-copy-scope]')?.querySelector('.copy-feedback');
+ try{await navigator.clipboard.writeText(text);button.textContent='Copied';if(feedback)feedback.textContent='Server address copied.';}
+ catch{const range=new Range();range.selectNodeContents(button.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);if(feedback)feedback.textContent='Select Copy from your device menu.';}
 });
 async function getJSON(url){
  try{const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5500)});if(!r.headers.get('content-type')?.includes('application/json'))return null;return await r.json();}

@@ -50,3 +50,19 @@
 .realm-path figcaption{margin-top:.4rem;color:#c8cbbd;font-size:.78rem}
 @media(max-width:730px){.realm-path{grid-template-columns:1fr}.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.winter-hero{padding-top:3.4rem}}
 @media(prefers-reduced-motion:reduce){.winter-air,.winter-control{display:none}}
+
+.realm-dispatch{padding-block:clamp(1.6rem,4vw,2.8rem);border-top:1px solid #425447}
+.realm-dispatch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
+.realm-dispatch-head h2,.realm-dispatch-head p{margin-block:.15rem}
+.realm-dispatch ul{margin:0;padding:0;list-style:none}
+.realm-dispatch li{display:grid;grid-template-columns:minmax(10rem,.23fr) minmax(0,1fr);align-items:start;gap:.9rem;padding:1rem;border-top:1px solid #46564b;background:#18231d}
+.realm-dispatch li>.status{justify-self:start;margin-top:.3rem}
+.realm-dispatch h3,.realm-dispatch li p{margin:.15rem 0}
+.realm-dispatch li:last-child{border-bottom:1px solid #46564b}
+.dispatch-entry{scroll-margin-top:6rem}
+.realm-join{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1.2rem,4vw,3rem);padding:clamp(1rem,4vw,2rem);margin-bottom:clamp(1.3rem,4vw,3rem);background:#1c2921;border:1px solid #687264;border-left:3px solid #b39660;border-radius:.3rem}
+.realm-join h2,.realm-join p{margin-top:.15rem}
+.realm-join .server-address{justify-content:space-between}
+.realm-join ol{margin:.4rem 0 1rem;padding-left:1.4rem}
+.realm-join li+li{margin-top:.35rem}
+@media(max-width:640px){.realm-join,.realm-dispatch li{grid-template-columns:1fr}.realm-dispatch li{gap:.4rem}}

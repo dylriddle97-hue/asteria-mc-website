@@ -141,20 +141,11 @@
 .realm-art-heading h2,.realm-art-heading p{margin:0}
 .realm-art-heading .eyebrow{margin-bottom:.36rem}
 .realm-art-heading>p{color:var(--muted)}
-.realm-art-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:.85rem}
-.realm-art-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);background:#19251d;border:1px solid #576452;border-radius:.4rem;overflow:hidden;margin:0;min-width:0}
-.realm-art-piece img{width:100%;height:100%;min-height:0;object-fit:cover}
-.realm-art-piece figcaption{align-self:center;padding:clamp(.65rem,1.6vw,1.1rem)}
+.realm-art-layout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.realm-art-piece{display:grid;grid-template-rows:auto 1fr;background:#19251d;border:1px solid #576452;border-radius:.4rem;overflow:hidden;margin:0;min-width:0}
+.realm-art-piece img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.realm-art-piece figcaption{padding:clamp(.65rem,1.6vw,1.1rem);border-top:1px solid #576452}
 .realm-art-piece h3{margin:0 0 .3rem}
-.realm-art-piece p{margin:0 0 .3rem;color:var(--muted)}
 .realm-art-piece a{display:inline-flex;align-items:center;min-height:2.75rem}
 .realm-art-piece a:focus-visible{outline-offset:1px}
-.realm-art-north-road{grid-row:span 2;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-.realm-art-north-road img{aspect-ratio:920/325;object-fit:contain;background:#172b2b}
-.realm-art-north-road figcaption{border-top:1px solid #576452}
-@media(max-width:760px){
- .realm-art-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
- .realm-art-north-road{grid-column:1/-1;grid-row:auto}
- .realm-art-piece:not(.realm-art-north-road){grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
- .realm-art-piece:not(.realm-art-north-road) img{aspect-ratio:440/310;height:auto}
-}
+@media(max-width:580px){.realm-art-layout{grid-template-columns:minmax(0,1fr)}}

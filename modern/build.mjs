@@ -76,24 +76,49 @@ function emit(url,heading,desc,html,{banner=heading,listing=true,trail=[],layout
 }
 const section=(head,body,{headingIcon=''}={})=>'<section class="section"><h2'+(headingIcon?' class="mastery-heading"':'')+'>'+headingIcon+a(head)+'</h2>'+body+'</section>';
 const heroStatus=`<div class="realm-connect" data-copy-scope><div class="server-address"><code>play.asteriamc.com</code><button type="button" data-copy="play.asteriamc.com">Copy address</button></div><div class="status-line"><span class="status-mark" aria-hidden="true"></span><strong data-realm-state>Server status unavailable</strong><span data-player-count></span><span data-game-version>Java Edition</span></div><span class="copy-feedback" role="status" aria-live="polite"></span></div>`;
+// Original Asteria linework. Marketing cards do not reuse inventory renders.
+const marks={
+ dungeons:'M13 53V29a19 19 0 0 1 38 0v24M19 53V29a13 13 0 0 1 26 0v24M8 54h48M22 35h20M22 45h20M27 26v27m10-27v27M30 7h4M8 31h5m38 0h5',
+ magika:'M32 6 36 25 55 32 36 39 32 58 28 39 9 32 28 25ZM32 21v22M21 32h22M13 12v8m-4-4h8m30 32v8m-4-4h8',
+ construction:'M10 51h44v5H10zM15 44h34v7H15zM18 39h28v5H18zM22 21h20v18H22zM16 20l16-12 16 12M27 26v8m5-10v10m5-8v8M12 27h5m30 0h5',
+ exploration:'M32 5a27 27 0 1 1 0 54 27 27 0 0 1 0-54ZM32 11v5m0 32v5M11 32h5m32 0h5M40 22 35 35 22 42 29 29Z',
+ progression:'M13 49h12V35h12V23h14M13 55h38M13 43v6m12-20v6m12-18v6M45 16l6-6 6 6',
+ codex:'M7 15q13-6 25 3 12-9 25-3v34q-13-6-25 3-12-9-25-3ZM32 18v34M13 22q8-3 14 2m-14 6q8-3 14 2m-14 6q8-3 14 2m10-16q6-5 14-2m-14 10q6-5 14-2m-14 10q6-5 14-2',
+ community:'M12 13h40v29H33l-12 9v-9h-9ZM24 28h16m-8-8v16M12 9h40m-40 47h40',
+ commerce:'M32 10v42m-12 0h24M14 21h36M14 21 6 39h16Zm36 0-8 18h16ZM28 14l4-4 4 4',
+ store:'M13 22h38v28H13ZM13 30h38M19 22v-7h26v7M28 30h8v9h-8ZM18 44h28M11 53h42'
+};
+const emblem=(id)=>'<svg class="realm-emblem" aria-hidden="true" viewBox="0 0 64 64" fill="none" focusable="false"><path d="'+marks[id]+'" vector-effect="non-scaling-stroke"/></svg>';
 const gateway=[
- ['/codex/dungeons/','Explore Asteria','Discover the dungeons, waystones, and places that make up the realm.','/assets/gui/05-instanced-dungeons.jpg','Dungeon menu design reference'],
- ['/codex/disciplines/','Character Progression','See what each discipline teaches and where its next milestone leads.','/assets/gui/02-mastery-overview.jpg','Mastery screen design reference'],
- ['/codex/','The Codex','Find recipes, ranks, items, and guides in one searchable library.','/assets/gui/01-codex-of-disciplines.jpg','Codex of Disciplines design reference'],
- ['/community/','Community','Catch up on the beta and learn how to find the Asteria community.','/assets/gui/15-wayfarer-journal.jpg','Wayfarer’s Journal design reference'],
- ['/marketplace/','Marketplace','Find out how player listings work and when web browsing will open.','/assets/tavern-models.png','Asteria tavern furniture render sheet'],
- ['/store/','Store','Browse planned cosmetic categories and check whether the store is open.',roomOutput+'asteria_roomsets_orrery_table-front.webp','Crown Meridian Orrery furniture model'],
+ ['/codex/dungeons/','Explore Asteria','Browse the Atlas and find your next adventure.','dungeons','The world'],
+ ['/codex/disciplines/','Character Progression','See what each discipline teaches and when new options unlock.','progression','Your character'],
+ ['/codex/','The Codex','Find recipes, ranks, items, and guides in one searchable library.','codex','Reference'],
+ ['/community/','Community','Find the development updates and community links.','community','The realm'],
+ ['/marketplace/','Marketplace','Learn how player listings work. The live feed is not connected.','commerce','Player trade'],
+ ['/store/','Store','Preview the planned cosmetic categories. The store is not open.','store','Support Asteria'],
 ];
-function card([url,name,copy,img,alt]){return '<article class="card"><a class="card-visual" href="'+url+'" tabindex="-1" aria-hidden="true">'+art(img,'','plate',{sizes:'(max-width: 650px) 92vw, (max-width: 1000px) 45vw, 380px'})+'</a><div class="card-body"><h3><a href="'+url+'">'+a(name)+'</a></h3><p>'+a(copy)+'</p><span class="sr">'+a(alt)+'</span></div></article>';}
+function card([url,name,copy,id,label]){
+ return '<article class="gateway-card"><a href="'+url+'"><span class="gateway-icon">'+emblem(id)+'</span><div><p class="eyebrow">'+a(label)+'</p><h3>'+a(name)+'</h3><p>'+a(copy)+'</p></div><svg class="gateway-arrow" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 20 20" width="18" height="18"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article>';
+}
 const winterBackdrop='<div class="winter-air" aria-hidden="true"><span></span><span></span><span></span></div>';
 const weatherControl='<label class="winter-control"><input type="checkbox" data-snow checked> Falling snow</label>';
 const paths=[
- ['dungeons','01','Dungeons','The Atlas','Below the old roads','Bring a party or go alone. In staged Atlas encounters, clearing a room opens the next iron gate.','/codex/dungeons/','Explore the Atlas','/assets/gui/05-instanced-dungeons.jpg','Atlas dungeon interface design'],
- ['magika','02','Magika','The Spellbook','Follow the spell tree','Learn how mana, runes, and spell unlocks fit together before choosing your next branch.','/codex/magika/','Open the Magika guide','/assets/gui/03-magika-spellbook.jpg','Magika spellbook design'],
- ['construction','03','Construction','The Mason’s Bench','Make it a home','Start with simple oak furniture and work up to the Crown Meridian Orrery. Browse the patterns and see which pieces have passed staging tests.','/codex/furniture-and-decoration/','Browse furniture patterns',roomOutput+'asteria_roomsets_orrery_table-front.webp','Crown Meridian Orrery furniture render'],
- ['exploration','04','Exploration','The Wayfarer','Find your next waystone','Discover the routes that link Asteria. The Exploration guide explains waystones, travel and personal caches.','/codex/exploration/','Read the Exploration guide','/assets/gui/07-wayfarer-hub.jpg','Wayfarer Hub design'],
+ ['dungeons','01','Dungeons','The Atlas','Below the old roads','Bring a party or go alone. In staged Atlas encounters, clearing a room opens the next iron gate.','/codex/dungeons/','Explore the Atlas'],
+ ['magika','02','Magika','The Spellbook','Follow the spell tree','Learn how mana, runes, and spell unlocks fit together before choosing your next branch.','/codex/magika/','Open the Magika guide'],
+ ['construction','03','Construction','The Mason’s Bench','Make it a home','Build a cottage piece by piece, then work up to the furnishings of a great hall. Pattern pages show the materials and level each piece needs.','/codex/furniture-and-decoration/','Browse furniture patterns'],
+ ['exploration','04','Exploration','The Wayfarer','Find your next waystone','Discover the routes that link Asteria. The Exploration guide explains waystones, travel and personal caches.','/codex/exploration/','Read the Exploration guide'],
 ];
-const realmExplorer='<section class="realm-explorer section" data-realm-explorer aria-labelledby="realm-explorer-title"><div class="realm-explorer-intro"><p class="eyebrow">FIELD GUIDE</p><h2 id="realm-explorer-title">Choose your path</h2><p>Find a first adventure, a new craft, or a reason to leave the road.</p></div><div class="realm-path-controls" role="group" aria-label="Choose a field guide preview" hidden>'+paths.map(([id,num,name],i)=>'<button type="button" data-path="'+id+'" aria-controls="path-'+id+'" aria-pressed="'+(i===0)+'"><span aria-hidden="true">'+num+'</span>'+a(name)+'</button>').join('')+'</div>'+paths.map(([id,num,name,k,h,p,url,link,img,alt])=>'<article class="realm-path" id="path-'+id+'" data-path-panel><div class="realm-path-copy"><p class="eyebrow">'+a(k)+'</p><h3>'+a(h)+'</h3><p>'+a(p)+'</p>'+button(url,link)+'</div><figure>'+art(img,a(alt),'plate',{sizes:'(max-width: 730px) 88vw, 540px'})+'<figcaption>'+a(alt)+'</figcaption></figure></article>').join('')+'</section>';
+const plateDetails={
+ dungeons:['Atlas encounters',dungeons.length+' dungeons','From Emberglass Warrens to Stormvault Catacombs','Tested in staging'],
+ magika:['The spellbook','Mana and runes','Learn the costs before choosing your next spell.','Magika guide'],
+ construction:['The pattern book',recipes.length+' patterns',new Set(recipes.map(r=>r.tier)).size+' milestones, from cottage furniture to masterworks','Tested in staging'],
+ exploration:['The wayfarer’s guide','Roads and waystones','Learn how discovery, travel, and personal caches work.','Exploration guide']
+};
+function fieldPlate(id,num){
+ const [k,h,p,status]=plateDetails[id];
+ return '<div class="field-plate field-'+id+'"><div class="field-plate-top"><span>'+a(k)+'</span><span aria-hidden="true">'+num+'</span></div><div class="field-engraving">'+emblem(id)+'</div><div class="field-plate-copy"><p class="field-title">'+a(h)+'</p><p>'+a(p)+'</p>'+badge(status)+'</div></div>';
+}
+const realmExplorer='<section class="realm-explorer section" data-realm-explorer aria-labelledby="realm-explorer-title"><div class="realm-explorer-intro"><p class="eyebrow">FIELD GUIDE</p><h2 id="realm-explorer-title">Choose your path</h2><p>Find a first adventure, a new craft, or a reason to leave the road.</p></div><div class="realm-path-controls" role="group" aria-label="Choose a field guide preview" hidden>'+paths.map(([id,num,name],i)=>'<button type="button" data-path="'+id+'" aria-controls="path-'+id+'" aria-pressed="'+(i===0)+'"><span aria-hidden="true">'+num+'</span>'+a(name)+'</button>').join('')+'</div>'+paths.map(([id,num,name,k,h,p,url,link])=>'<article class="realm-path" id="path-'+id+'" data-path-panel><div class="realm-path-copy"><p class="eyebrow">'+a(k)+'</p><h3>'+a(h)+'</h3><p>'+a(p)+'</p>'+button(url,link)+'</div>'+fieldPlate(id,num)+'</article>').join('')+'</section>';
 const fieldNotes=[
  ['winter-field-guide','Website','A winter field guide','Explore four ways to play from the homepage and switch snowfall off whenever you like.'],
  ['construction-patterns','Tested in staging','A hundred ways to furnish a room','Ten Construction classes now have ten patterns each in staging.'],

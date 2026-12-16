@@ -637,3 +637,87 @@ html{scroll-padding-top:6.5rem}.header-inner{min-height:5.8rem}.brand{width:13.2
   .player-search-form,.link-input-row{grid-template-columns:minmax(0,1fr)}
   .player-search-form input,.link-input-row input{min-inline-size:0;max-inline-size:100%;width:100%}
 }
+
+
+/* ASTERIA CODEX V7 — corrected progression index, legibility and responsive layout. */
+.codex-page{max-width:min(var(--content-width,84rem),100%)}
+.codex-hero{grid-template-columns:minmax(0,1.04fr) minmax(22rem,.96fr);gap:clamp(2rem,4vw,4rem);padding:clamp(1.8rem,3.5vw,3.4rem)}
+.codex-hero-art{width:100%;max-width:none}
+.codex-hero-art>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.codex-hero-stats span{font-size:.88rem}
+.codex-hero-copy .codex-hero-footnote{font-size:.9rem}
+.codex-local-nav{flex-wrap:wrap;overflow-x:visible;gap:.55rem;padding:.75rem}
+.codex-local-nav button{min-height:3rem;padding:.65rem .95rem;font-size:.95rem}
+.codex-local-nav button[aria-current="location"]{color:#f3e7d1;background:#202934;border-color:#b89b5e}
+.codex-section{margin-block:4.25rem;scroll-margin-top:8rem}
+.codex-section-heading h2{font-size:clamp(2.1rem,3.7vw,3rem)}
+.codex-section-heading>div>p{font-size:1.1rem}
+.codex-mastery-preview{width:min(100%,32rem)}
+.codex-mastery-preview>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.codex-record-fields small{font-size:.86rem}
+.codex-discipline-summary>div{padding:1rem 1.1rem}
+.codex-discipline-summary strong{font-size:2rem}
+.codex-discipline-summary small{font-size:.9rem}
+.codex-search-wrap{min-height:3.6rem}
+.codex-search-wrap input{font-size:1.05rem}
+.codex-filter-row button{min-height:2.9rem;font-size:.95rem}
+.codex-discipline-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.codex-discipline-card{min-height:17rem;padding:1.35rem}
+.codex-discipline-card h3{font-size:1.5rem}
+.codex-discipline-card>p{font-size:1rem;line-height:1.6}
+.codex-discipline-card-meta span,.codex-discipline-card-meta strong{font-size:.9rem}
+.codex-card-state{max-width:13rem;padding:.4rem .55rem;font-size:.78rem}
+.codex-card-state.is-legacy{color:#6a5a3b;background:#f3eddf;border-color:#c6b48f}
+.codex-card-state.is-prayer{color:#70551d;background:#f4ead1;border-color:#b89b5e}
+.codex-audit-note p{font-size:.98rem}
+.codex-mastery-ladder{gap:.85rem}
+.codex-mastery-ladder article{padding:1rem .55rem}
+.codex-mastery-ladder strong{font-size:1rem}
+.codex-mastery-ladder small{font-size:.88rem}
+.codex-rank-grid .overall-rank-card strong{font-size:.98rem}
+.codex-rank-grid .overall-rank-card small{font-size:.84rem}
+.codex-blessing-grid p{min-height:5.2rem;font-size:.95rem;line-height:1.55}
+.codex-record-tag{font-size:.76rem}
+.codex-equipment-family p,.codex-equipment-family li{font-size:.98rem}
+.codex-style-grid span{font-size:.9rem}
+.codex-school-grid>span{font-size:.9rem}
+.codex-arcana-card>p{font-size:1rem}
+.codex-arcana-mark .discipline-icon-sprite{width:2.6rem;height:2.6rem;flex:0 0 2.6rem;border:0;background-color:transparent}
+.codex-prayer-symbol .discipline-icon-sprite{width:2.3rem;height:2.3rem;flex:0 0 2.3rem;border:0;background-color:transparent}
+.codex-prayer-detail{display:grid;gap:1rem}
+.codex-prayer-rule{padding:1rem 1.1rem;background:var(--paper-2);border-left:3px solid var(--gold-dark)}
+.codex-prayer-rule strong{color:var(--navy);font:600 1.1rem var(--serif)}
+.codex-prayer-rule p{margin:.35rem 0 0;color:var(--muted);font-size:.95rem}
+.codex-dungeoneering-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.codex-dungeoneering-overview>div{padding:1rem;background:var(--paper-2);border:1px solid var(--line);border-radius:.25rem}
+.codex-dungeoneering-overview strong{display:block;color:var(--oxblood);font:600 1.45rem var(--serif)}
+.codex-dungeoneering-overview span{display:block;margin-top:.25rem;color:var(--muted);font-size:.9rem;line-height:1.45}
+.codex-library-stats span{font-size:.88rem}
+.codex-source-links strong{font-size:1.05rem}
+.codex-source-links span{font-size:.9rem}
+.codex-status-pill{font-size:.78rem}
+.codex-status-grid p{font-size:.95rem}
+.codex-dialog-inner{padding:1.8rem 2rem 2.2rem}
+.codex-dialog-inner h2{font-size:2.7rem}
+.codex-mastery-item h4{font-size:1.25rem}
+.codex-mastery-item p{font-size:.98rem}
+.preview-state{font-size:.82rem}
+@media(max-width:1100px){
+  .codex-hero{grid-template-columns:1fr 1fr}
+  .codex-discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .codex-hero{grid-template-columns:1fr}
+  .codex-hero-art{max-width:100%}
+  .codex-local-nav{flex-wrap:nowrap;overflow-x:auto}
+  .codex-discipline-grid{grid-template-columns:1fr}
+  .codex-dungeoneering-overview{grid-template-columns:1fr}
+  .codex-section{margin-block:2.75rem;scroll-margin-top:6.5rem}
+}
+@media(max-width:480px){
+  .codex-hero-stats span{font-size:.82rem}
+  .codex-library-stats{grid-template-columns:1fr}
+  .codex-dialog-inner{padding:1.1rem}
+  .codex-dialog-inner h2{font-size:2.1rem}
+  .codex-section{margin-block:2.25rem}
+}

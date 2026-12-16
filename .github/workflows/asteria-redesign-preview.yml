@@ -26,6 +26,7 @@ jobs:
           node modern/build.mjs
           node --test modern/public-api.test.mjs
           node --check dist/realm.js
+          python modern/check-links.py
           test -f dist/codex/index.html
           test -f dist/marketplace/index.html
       - name: Upload a preview version without moving live traffic

@@ -11,3 +11,42 @@
 .hero-mark{display:block;max-width:100%}
 
 .mastery-heading{display:flex;align-items:center;gap:.65rem}.mastery-heading .pixel-icon{width:2rem;height:2rem;flex:0 0 2rem}
+
+/* The winter field guide uses the same brass and evergreen palette as the Codex. */
+.winter-page{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 5%,#21342f 0,transparent 50rem)}
+.winter-page>.wrap{position:relative;z-index:1}
+.winter-hero{position:relative;padding-top:clamp(3.5rem,6vw,5rem)}
+.winter-control{position:absolute;inset-block-start:.65rem;inset-inline-end:0;display:inline-flex;gap:.5rem;align-items:center;min-height:2.5rem;padding:.1rem .55rem;color:#ddd7c5;background:#111b17;border:1px solid #59655c;border-radius:.3rem;font-size:.84rem;cursor:pointer;z-index:2}
+.winter-control input{width:1rem;height:1rem;accent-color:#e7c683}
+.winter-control:focus-within{outline:2px solid #e7c683;outline-offset:3px}
+.winter-air{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.85}
+.winter-air span{position:absolute;inset:-220px 0 0;will-change:transform;animation:winterfall 21s linear infinite}
+.winter-air span:nth-child(1){background-image:radial-gradient(circle at 36px 21px,#f1f7f4 0 1px,transparent 1.6px),radial-gradient(circle at 134px 151px,#c0d8ce 0 1px,transparent 1.5px);background-size:179px 220px;opacity:.36}
+.winter-air span:nth-child(2){background-image:radial-gradient(circle at 95px 174px,#f0f4ed 0 1.25px,transparent 2.1px),radial-gradient(circle at 213px 78px,#d4e7e2 0 .8px,transparent 1.6px);background-size:277px 180px;animation-duration:14s;animation-delay:-6s;opacity:.45}
+.winter-air span:nth-child(3){background-image:radial-gradient(circle at 164px 151px,#f2f6ef 0 1.75px,transparent 3px),radial-gradient(circle at 347px 12px,#e4eee8 0 1.1px,transparent 2px);background-size:389px 185px;animation-duration:9s;animation-delay:-4s;opacity:.5}
+@keyframes winterfall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(17px,110px,0)}100%{transform:translate3d(0,220px,0)}}
+@keyframes wintermid{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,90px,0)}100%{transform:translate3d(0,180px,0)}}
+@keyframes winternear{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-15px,92.5px,0)}100%{transform:translate3d(0,185px,0)}}
+.winter-air span:nth-child(2){animation-name:wintermid}.winter-air span:nth-child(3){animation-name:winternear}
+.winter-page:has([data-snow]:not(:checked)) .winter-air{display:none}
+.winter-discover .intro{padding-top:4rem}
+.realm-explorer{border-block:1px solid #425447;padding:clamp(1.6rem,5vw,3rem) 0}
+.realm-explorer-intro{padding-left:1rem;border-left:3px solid #b39660;margin-bottom:1.15rem}
+.realm-explorer-intro h2,.realm-explorer-intro p{margin-block:.2rem}
+.realm-path-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:1.25rem 0 .75rem}
+.realm-path-controls[hidden],.realm-path[hidden]{display:none}
+.realm-path-controls button{border:1px solid #627065;border-radius:.25rem;background:#17211b;color:#e2e4d9;padding:.62rem .75rem;text-align:left;min-height:3rem;cursor:pointer;font:inherit;font-weight:650;transition:background .2s,border-color .2s}
+.realm-path-controls button span{color:#d8bc7d;font-size:.72rem;display:block;letter-spacing:.08em}
+.realm-path-controls button:hover{background:#27342c;border-color:#dec484}
+.realm-path-controls button[aria-pressed="true"]{background:#e5cea0;color:#151c16;border-color:#e5cea0;box-shadow:inset 0 -3px #a08249}
+.realm-path-controls button[aria-pressed="true"] span{color:#533f22}
+.realm-path-controls button:focus-visible{outline:2px solid #f2d7a0;outline-offset:3px}
+.realm-path{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(.7rem,2vw,1.75rem);padding:clamp(1rem,3vw,2rem);margin-block:.75rem 0;background:#19231d;border:1px solid #4e5e51;border-radius:.45rem}
+.realm-path-copy h3{margin:.25rem 0 .6rem;font-size:clamp(1.5rem,3vw,2.45rem)}
+.realm-path-copy p:not(.eyebrow){max-width:43ch}
+.realm-path-copy .button{margin-top:.4rem}
+.realm-path figure{min-width:0;margin:0}
+.realm-path figure .plate{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101813;border:1px solid #373f35;border-radius:.25rem}
+.realm-path figcaption{margin-top:.4rem;color:#c8cbbd;font-size:.78rem}
+@media(max-width:730px){.realm-path{grid-template-columns:1fr}.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.winter-hero{padding-top:3.4rem}}
+@media(prefers-reduced-motion:reduce){.winter-air,.winter-control{display:none}}

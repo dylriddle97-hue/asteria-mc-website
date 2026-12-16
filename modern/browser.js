@@ -83,3 +83,25 @@ if(directory){
  const switchSidebar=()=>{directory.open=wide.matches;};
  switchSidebar();wide.addEventListener('change',switchSidebar);
 }
+
+for(const explorer of document.querySelectorAll('[data-realm-explorer]')){
+ const controls=explorer.querySelector('.realm-path-controls');
+ const buttons=[...controls.querySelectorAll('[data-path]')];
+ const panels=[...explorer.querySelectorAll('[data-path-panel]')];
+ if(!buttons.length||buttons.length!==panels.length||buttons.some(b=>!panels.some(p=>p.id===b.getAttribute('aria-controls'))))continue;
+ function select(active){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b===active));
+  for(const p of panels)p.hidden=p.id!==active.getAttribute('aria-controls');
+ }
+ select(buttons[0]);
+ controls.hidden=false;
+ for(const b of buttons)b.addEventListener('click',()=>select(b));
+}
+const snow=by('[data-snow]');
+if(snow){
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const sync=()=>{snow.disabled=motion.matches;};
+ try{snow.checked=localStorage.getItem('asteria-snow')!=='off';}catch{}
+ snow.addEventListener('change',()=>{try{localStorage.setItem('asteria-snow',snow.checked?'on':'off');}catch{}});
+ sync();motion.addEventListener('change',sync);
+}

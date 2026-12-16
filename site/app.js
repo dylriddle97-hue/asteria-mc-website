@@ -10,7 +10,7 @@
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   let toastTimer;
   let activeSkillCategory = 'all';
-  const skillIconIndex = {Mining:0,Excavation:1,Woodcutting:2,Farming:3,Fishing:4,Combat:5,Archery:6,Defense:7,Agility:8,Magika:9,Smithing:10,Enchanting:11,Alchemy:12,Construction:13,Exploration:14,Commerce:15,Prayer:16,Runecrafting:17,Dungeoneering:18};
+  const skillIconIndex = {Mining:0,Excavation:1,Woodcutting:2,Farming:3,Fishing:4,Combat:5,Archery:6,Defense:7,Agility:8,Magika:9,Smithing:10,Enchanting:11,Alchemy:12,Construction:13,Exploration:14,Commerce:16,Prayer:15,Runecrafting:17,Dungeoneering:18};
 
   function toast(message) {
     const node = $('#toast');
@@ -134,14 +134,12 @@
     if (count) count.textContent = `${matches.length} / ${skills.length} DISCIPLINES`;
     host.innerHTML = matches.map(skill => {
       const icon = skillIconIndex[skill.name] ?? 0;
-      const x = (icon % 5) * 25;
-      const y = Math.floor(icon / 5) * (100 / 3);
       const label = skill.name === 'Magika' ? '10 Wandcasting records' : skill.name === 'Runecrafting' ? '5 Foundry recipes' : '10 legacy milestones';
       const state = skill.name === 'Runecrafting' ? 'STAGING VERIFIED' : skill.name === 'Magika' ? 'SPELLBOOK AUTHORITATIVE' : 'LEGACY STATUS MAPPING OPEN';
       const stateClass = skill.name === 'Runecrafting' ? 'is-staging' : skill.name === 'Magika' ? 'is-system' : 'is-legacy';
       return `
         <button class="skill-card codex-discipline-card" type="button" data-skill="${escapeHtml(skill.name)}" aria-label="Open ${escapeHtml(skill.name)} discipline record">
-          <div class="codex-discipline-card-top"><span class="discipline-icon-sprite" style="--sprite-x:${x}%;--sprite-y:${y}%" aria-hidden="true"></span><span class="codex-card-state ${stateClass}">${state}</span></div>
+          <div class="codex-discipline-card-top"><span class="discipline-icon-sprite" data-icon-index="${icon}" aria-hidden="true"></span><span class="codex-card-state ${stateClass}">${state}</span></div>
           <h3>${escapeHtml(skill.name)}</h3><p>${escapeHtml(skill.description)}</p>
           <div class="codex-discipline-card-meta"><span>${escapeHtml(label)}</span><strong>Open record <span aria-hidden="true">↗</span></strong></div>
         </button>`;
@@ -162,12 +160,10 @@
         status_unmapped: 'UNMAPPED · RUNTIME STATUS NOT INDIVIDUALLY RECONCILED',
         design_preview: 'PLANNED · NOT LIVE'
       };
-      const x = (index % 5) * 25;
-      const y = Math.floor(index / 5) * 100;
       return `
         <article class="mastery-item codex-mastery-item">
           <div class="mastery-top"><span>${escapeHtml(reward.tier)}</span><span>LEVEL ${escapeHtml(reward.level)}</span></div>
-          <div class="codex-mastery-item-heading"><span class="mastery-seal" style="--mastery-x:${x}%;--mastery-y:${y}%" aria-hidden="true"></span><div><h4>${escapeHtml(reward.name)}</h4><div class="mastery-type">${escapeHtml(reward.type)}</div></div></div>
+          <div class="codex-mastery-item-heading"><span class="mastery-seal" data-tier-index="${index}" aria-hidden="true"></span><div><h4>${escapeHtml(reward.name)}</h4><div class="mastery-type">${escapeHtml(reward.type)}</div></div></div>
           <p>${escapeHtml(reward.description)}</p><span class="preview-state status-${escapeHtml(status)}">${escapeHtml(labels[status] || 'STATUS NOT CONFIRMED')}</span>
         </article>`;
     }).join('');

@@ -20,6 +20,11 @@ for (const kind of ['skills','mastery','magika']) {
  }
 }
 const icon=f=>sprites.has(f)?'<img class="pixel-icon" src="'+spritePath+f+'" width="32" height="32" loading="lazy" alt="">':'';
+const requiredIcon=f=>{
+ const markup=icon(f);
+ if(!markup)throw new Error('Missing required skill icon: '+f);
+ return markup;
+};
 const assets=JSON.parse(fs.readFileSync(out+'/asset-inventory.json'));
 const roomSource='modern/room-art';
 const roomOutput='/assets/roomsets/';
@@ -69,17 +74,17 @@ function emit(url,heading,desc,html,{banner=heading,listing=true,trail=[],layout
  fs.writeFileSync(out+'/'+dest,`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111b17"><title>${a(heading)} | Asteria MC</title><meta name="description" content="${a(desc)}"><link rel="canonical" href="${a(canon)}">${!production||!listing?'<meta name="robots" content="noindex, follow">':''}<meta property="og:type" content="website"><meta property="og:title" content="${a(heading)} | Asteria MC"><meta property="og:description" content="${a(desc)}"><meta property="og:url" content="${a(canon)}"><meta property="og:image" content="${origin}/assets/asteria-square.png"><meta property="og:image:alt" content="Asteria compass emblem"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/asteria-favicon.png"><link rel="stylesheet" href="/realm.css"><script type="module" src="/realm.js"></script>${url==='/'?'<script type="application/ld+json">'+structured+'</script>':''}</head><body><a class="skip" href="#main">Skip to content</a><header class="header"><div class="wrap navwrap"><a class="word" href="/" aria-label="Asteria MC home"><img src="/assets/asteria-favicon.png" width="34" height="34" alt=""><span>Asteria MC</span></a><button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" hidden>Menu</button><nav id="main-nav" aria-label="Main navigation">${siteNav}</nav>${button('/play/','Play Now','primary nav-play')}</div></header><main id="main" tabindex="-1" class="${a(layout)}">${breadcrumbs}${html}</main><footer><div class="wrap footgrid"><div><strong>Asteria MC</strong><p>An independent Minecraft Java server in closed beta.</p></div><nav aria-label="More from Asteria"><a href="/updates/">Updates</a><a href="/rules/">Rules</a><a href="/privacy/">Privacy</a><a href="/players/">Character profiles</a><a href="/codex/commands-and-help/">Help</a></nav><p>Not affiliated with Mojang or Microsoft.</p></div></footer></body></html>`);
  if(listing)pages.push({url,heading,desc});
 }
-const section=(head,body)=>'<section class="section"><h2>'+a(head)+'</h2>'+body+'</section>';
+const section=(head,body,{headingIcon=''}={})=>'<section class="section"><h2'+(headingIcon?' class="mastery-heading"':'')+'>'+headingIcon+a(head)+'</h2>'+body+'</section>';
 const heroStatus=`<div class="realm-connect"><div class="server-address"><code>play.asteriamc.com</code><button type="button" data-copy="play.asteriamc.com">Copy address</button></div><div class="status-line"><span class="status-mark" aria-hidden="true"></span><strong data-realm-state>Server status unavailable</strong><span data-player-count></span><span data-game-version>Java Edition</span></div><span class="copy-feedback" role="status" aria-live="polite"></span></div>`;
 const gateway=[
  ['/codex/dungeons/','Explore Asteria','Discover the dungeons, waystones, and places that make up the realm.','/assets/gui/05-instanced-dungeons.jpg','Dungeon menu design reference'],
  ['/codex/disciplines/','Character Progression','See what each discipline teaches and where its next milestone leads.','/assets/gui/02-mastery-overview.jpg','Mastery screen design reference'],
- ['/codex/','The Codex','Find recipes, ranks, items, and guides in one searchable library.','/assets/codex-preview.png','Preview of the Asteria Codex'],
+ ['/codex/','The Codex','Find recipes, ranks, items, and guides in one searchable library.','/assets/gui/01-codex-of-disciplines.jpg','Codex of Disciplines design reference'],
  ['/community/','Community','Catch up on the beta and learn how to find the Asteria community.','/assets/gui/15-wayfarer-journal.jpg','Wayfarer’s Journal design reference'],
  ['/marketplace/','Marketplace','Find out how player listings work and when web browsing will open.','/assets/tavern-models.png','Asteria tavern furniture render sheet'],
- ['/store/','Store','Browse planned cosmetic categories and check whether the store is open.','/assets/compass-monument.png','Asteria compass furniture models'],
+ ['/store/','Store','Browse planned cosmetic categories and check whether the store is open.',roomOutput+'asteria_roomsets_orrery_table-front.webp','Crown Meridian Orrery furniture model'],
 ];
-function card([url,name,copy,img,alt]){return '<article class="card"><a class="card-visual" href="'+url+'" tabindex="-1" aria-hidden="true">'+art(img,'')+'</a><div class="card-body"><h3><a href="'+url+'">'+a(name)+'</a></h3><p>'+a(copy)+'</p><span class="sr">'+a(alt)+'</span></div></article>';}
+function card([url,name,copy,img,alt]){return '<article class="card"><a class="card-visual" href="'+url+'" tabindex="-1" aria-hidden="true">'+art(img,'','plate',{sizes:'(max-width: 650px) 92vw, (max-width: 1000px) 45vw, 380px'})+'</a><div class="card-body"><h3><a href="'+url+'">'+a(name)+'</a></h3><p>'+a(copy)+'</p><span class="sr">'+a(alt)+'</span></div></article>';}
 const features=[
  ['Skills and mastery','Learn a discipline, then check which milestone rewards are available.','/codex/mastery/'],
  ['Dungeons and exploration','Explore instanced encounters and discover destinations through waystones.','/codex/dungeons/'],
@@ -129,7 +134,7 @@ for(const c of catalog.values()){
  }
  if(c.slug==='mastery'){
   body+='<div class="notice"><p>The design registry lists 180 milestones and 1,020 proposed unlocks. Those numbers describe the design backlog. They are not the number of rewards active on the server.</p></div>';
-  body+=Object.entries(byGroup).map(([track,ms])=>section(track,'<ul class="chips">'+ms.map(m=>'<li><a href="'+milestoneHref(track,m.level)+'">'+a(m.tier)+' · '+m.level+'</a></li>').join('')+'</ul>')).join('');
+  body+=Object.entries(byGroup).map(([track,ms])=>section(track,'<ul class="chips">'+ms.map(m=>'<li><a href="'+milestoneHref(track,m.level)+'">'+a(m.tier)+' · '+m.level+'</a></li>').join('')+'</ul>',{headingIcon:requiredIcon('skills-'+key(track)+'.png')})).join('');
   for(const m of planned){
    const matching=skills.find(s=>key(s.name)===key(m.track));
    const now=matching?.rewards.filter(r=>r.level===m.level)??[];
@@ -153,7 +158,7 @@ for(const c of catalog.values()){
   body+=section('Construction recipes',button('/codex/furniture-and-decoration/','Browse furniture patterns'));
  }
  if(c.slug==='furniture-and-decoration'){
-  body+=section('Collection previews',furniture.map(f=>'<details class="collection"><summary>'+a(f.name)+' <span>· '+f.count+' pieces</span></summary>'+figure(f.image,f.name+' collection with complete furniture models','Resource-pack model render')+list(f.items,a)+'</details>').join(''));
+  body+=section('Collection previews',furniture.map(f=>'<details class="collection"><summary>'+a(f.name)+' <span>· '+f.count+' pieces</span></summary>'+(f.image&&f.image!=='/assets/compass-monument.png'?figure(f.image,f.name+' collection with complete furniture models','Resource-pack model render'):'')+list(f.items,a)+'</details>').join(''));
   body+=section('Construction patterns','<p>These 100 patterns were loaded in staging. The last tier is cosmetic and earns no crafting or placement XP.</p>'+[...new Set(recipes.map(r=>r.tier))].map(t=>'<details class="collection"><summary>Level '+t+' · '+a(recipes.find(r=>r.tier===t).category)+'</summary>'+list(recipes.filter(r=>r.tier===t),r=>'<a href="'+constructionHref(r.id)+'">'+a(r.name)+'</a>')+'</details>').join(''));
   for(const r of recipes){
    const views=roomArt.has(r.id+'-front')?'<div class="model-views">'+['front','back'].map(v=>figure(roomOutput+r.id+'-'+v+'.webp',r.name+', '+v+' three-quarter render',v==='front'?'Front view · model render':'Back view · model render')).join('')+'</div>':'';

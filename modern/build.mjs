@@ -143,13 +143,22 @@ emit('/community/','Asteria Community','Find Asteria development news and the st
 const index=[], codexTrail=[['/codex/','Codex']];
 const catalog=new Map(topics.map(([slug,name,description])=>[slug,{slug,name,description,href:'/codex/'+slug+'/'}]));
 const entry=(url,title,summary,category,status='')=>index.push({url,title,summary,category,status});
-const menu='<details class="contents"><summary>Codex categories</summary><nav aria-label="Codex categories">'+[...catalog.values()].map(c=>'<a href="'+c.href+'">'+a(c.name)+'</a>').join('')+'</nav></details>';
-const pageCodex=(body)=>'<div class="wrap codex-layout">'+menu+'<div class="codex-main">'+body+'</div></div>';
+const codexGroups=[
+ ['first-steps','First steps','Find your bearings before your first login.','exploration',['getting-started','character-record','commands-and-help']],
+ ['character-and-combat','Character and combat','Plan your levels, equipment, and abilities.','progression',['disciplines','standing-and-ranks','mastery','magika','prayer','equipment','weapons-and-armor']],
+ ['craft-and-trade','Craft and trade','Find materials, make gear, or furnish a room.','construction',['crafting','resources-and-ores','furniture-and-decoration','economy-and-commerce']],
+ ['world-and-story','World and story','Follow quests, find waystones, and take on the Atlas.','dungeons',['dungeons','exploration','quests-and-lore','leagues-and-chapters']],
+].map(([id,title,summary,mark,slugs])=>({id,title,summary,mark,categories:slugs.map(slug=>catalog.get(slug))}));
+const grouped=codexGroups.flatMap(g=>g.categories);
+if(grouped.some(c=>!c)||new Set(grouped.map(c=>c.slug)).size!==catalog.size||grouped.length!==catalog.size)throw new Error('Codex group coverage must match the category catalog');
+const menu=(active='')=>'<details class="contents"><summary>Codex categories</summary><nav aria-label="Codex categories"><a class="codex-sidebar-home" href="/codex/"'+(!active?' aria-current="page"':'')+'>Codex home</a>'+codexGroups.map(g=>'<div class="codex-sidebar-group"><p>'+a(g.title)+'</p>'+g.categories.map(c=>'<a href="'+c.href+'"'+(active===c.href?' aria-current="page"':active.startsWith(c.href)?' aria-current="location"':'')+'>'+a(c.name)+'</a>').join('')+'</div>').join('')+'</nav></details>';
+const pageCodex=(body,active='')=>'<div class="wrap codex-layout">'+menu(active)+'<div class="codex-main">'+body+'</div></div>';
 const table=(headers,rows)=>'<div class="tablewrap" tabindex="0" role="region" aria-label="'+a(headers[0]+' table')+'"><table><thead><tr>'+headers.map(x=>'<th scope="col">'+a(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((x,i)=>i===0?'<th scope="row">'+x+'</th>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const list=(values,fn)=>'<ul class="rows">'+values.map(v=>'<li>'+fn(v)+'</li>').join('')+'</ul>';
 const searchBox=`<form class="filter" id="codex-search" role="search" action="/codex/" method="get"><label>Search the Codex<input type="search" name="q" placeholder="Try Rune Foundry or Standing" maxlength="100"></label><label>Category<select name="category"><option value="">All categories</option>${[...catalog.values()].map(c=>'<option value="'+c.slug+'">'+a(c.name)+'</option>').join('')}<option value="proposals">Planned unlocks</option></select></label><button class="button primary">Search</button></form><div id="search-message" aria-live="polite"></div><div id="codex-results"></div><noscript><p>Search needs JavaScript. All categories and entries are also linked below.</p></noscript>`;
-const folderGrid='<div class="category-grid">'+[...catalog.values()].map(c=>'<article><h2><a href="'+c.href+'">'+a(c.name)+'</a></h2><p>'+a(c.description)+'</p></article>').join('')+'</div>';
-emit('/codex/','Asteria Codex','Search Asteria’s Minecraft RPG encyclopedia, including skills, mastery, ranks, dungeons, furniture and recipes.',pageCodex(title('ASTERIA CODEX','The Codex','Find a recipe, look up a rank, or see what unlocks next. Entries show whether a feature has been tested or is still planned.')+searchBox+folderGrid));
+const codexShelf='<nav class="codex-shelf" aria-label="Jump to a Codex subject">'+codexGroups.map(g=>'<a href="#'+g.id+'">'+emblem(g.mark)+a(g.title)+'</a>').join('')+'</nav>';
+const folderGrid='<div class="codex-shelves">'+codexGroups.map(g=>'<section class="codex-group" id="'+g.id+'"><div class="codex-group-head"><span class="codex-group-mark">'+emblem(g.mark)+'</span><div><h2>'+a(g.title)+'</h2><p>'+a(g.summary)+'</p></div></div><ul>'+g.categories.map(c=>'<li><a href="'+c.href+'"><span><strong>'+a(c.name)+'</strong><span class="codex-topic-desc">'+a(c.description)+'</span></span><span aria-hidden="true" class="codex-topic-arrow">›</span></a></li>').join('')+'</ul></section>').join('')+'</div>';
+emit('/codex/','Asteria Codex','Search Asteria’s Minecraft RPG encyclopedia, including skills, mastery, ranks, dungeons, furniture and recipes.',pageCodex(title('ASTERIA CODEX','The Codex','Find a recipe, look up a rank, or see what unlocks next. Entries show whether a feature has been tested or is still planned.')+searchBox+codexShelf+folderGrid));
 const actualSkill=(s)=>'/codex/disciplines/'+key(s.name)+'/';
 const milestoneHref=(track,lv)=>'/codex/mastery/'+key(track)+'-'+lv+'/';
 const constructionHref=(id)=>'/codex/furniture-and-decoration/'+id+'/';
@@ -157,12 +166,12 @@ const rewardHref=(s,r)=>'/codex/mastery/'+key(s.name)+'-'+r.level+'-'+key(r.name
 const rewardStatus=s=>({'staging_verified':'Tested in staging','implemented':'Implemented in audited build','status_unmapped':'Live status not confirmed','partial':'Partially implemented','design_preview':'Planned'})[s]??'Live status not confirmed';
 let byGroup={};for(const x of planned)(byGroup[x.track]??=[]).push(x);
 function detail(c,url,n,desc,body,opts={}){
- emit(url,n,desc,pageCodex(title(c.name,n,desc)+body),{trail:[...codexTrail,[c.href,c.name]],listing:opts.listing??true,banner:n});
+ emit(url,n,desc,pageCodex(title(c.name,n,desc)+body,url),{trail:[...codexTrail,[c.href,c.name]],listing:opts.listing??true,banner:n});
  entry(url,n,desc,c.slug,opts.status??'');
 }
 for(const c of catalog.values()){
  let body='';
- const g=guides[c.slug];if(g)body+='<div class="notice">'+badge(g[0])+'<p>'+a(g[1])+'</p>'+(g[3]?button(g[3],g[4]):'')+'</div>'+(g[2]?figure(g[2],c.name+' in Asteria',c.name==='weapons-and-armor'?'Equipment model preview':'Project art reference; not an in-game capture'):'');
+ const g=guides[c.slug];if(g)body+='<div class="notice">'+badge(g[0])+'<p>'+a(g[1])+'</p>'+(g[3]?button(g[3],g[4]):'')+'</div>';
  if(c.slug==='disciplines'){
   body+=section('Audited disciplines',list(skills,s=>'<div class="entry-with-icon">'+icon('skills-'+key(s.name)+'.png')+'<div><a href="'+actualSkill(s)+'">'+a(s.name)+'</a><p>'+a(human(s.description))+'</p></div></div>'));
   body+=section('Supporting track','<p>'+a(human(runecrafting.description))+'</p>'+button('/codex/crafting/','Rune Foundry recipes'));
@@ -194,7 +203,7 @@ for(const c of catalog.values()){
  }
  if(c.slug==='standing-and-ranks')body+=table(['Standing','Minimum character level'],ranks.map(r=>[a(r.name),a(r.level)]));
  if(c.slug==='crafting'){
-  body+=figure('/assets/gui/11-rune-foundry.jpg','Rune Foundry interface design reference','Use the full view to inspect the slot layout');
+  body+='<details class="collection codex-reference"><summary>View the Rune Foundry interface reference</summary>'+figure('/assets/gui/11-rune-foundry.jpg','Rune Foundry interface design reference','Use the full view to inspect the slot layout')+'</details>';
   body+=section('Rune Foundry recipes',list(runes,r=>'<a href="'+c.href+key(r.name)+'/">'+a(r.name)+'</a><p>Requires level '+r.level+'</p>'));
   for(const r of runes)detail(c,c.href+key(r.name)+'/',r.name,'Runecrafting level '+r.level+' · Recipe verified in staging.',icon('magika-'+key(r.tier).replaceAll('-','_')+'.png')+'<p>'+badge(rewardStatus(r.implementationStatus))+'</p><p>'+a(human(r.description))+'</p>'+section('Related guides',button('/codex/magika/','Magika')));
   body+=section('Construction recipes',button('/codex/furniture-and-decoration/','Browse furniture patterns'));
@@ -218,7 +227,8 @@ for(const c of catalog.values()){
    'leagues-and-chapters':['economy-and-commerce','exploration']
  }[c.slug];
  if(related)body+=section('Related entries',list(related,k=>'<a href="'+catalog.get(k).href+'">'+a(catalog.get(k).name)+'</a>'));
- emit(c.href,c.name,c.description,pageCodex(title('CODEX',c.name,c.description)+body),{trail:codexTrail});
+ if(g?.[2])body+='<details class="collection codex-reference"><summary>View '+(c.slug==='weapons-and-armor'?'equipment model art':'the design reference')+'</summary>'+figure(g[2],c.name+' in Asteria',c.slug==='weapons-and-armor'?'Equipment model preview':'Project art reference; not an in-game capture')+'</details>';
+ emit(c.href,c.name,c.description,pageCodex(title('CODEX',c.name,c.description)+body,c.href),{trail:codexTrail});
  entry(c.href,c.name,c.description,c.slug,g?.[0]??'');
 }
 const profiles=`<form class="filter" method="get" action="/players/profile/"><label>Minecraft username<input name="username" autocomplete="off" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required></label><button class="button primary">Find profile</button></form>`;

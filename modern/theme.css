@@ -66,3 +66,28 @@
 .realm-join ol{margin:.4rem 0 1rem;padding-left:1.4rem}
 .realm-join li+li{margin-top:.35rem}
 @media(max-width:640px){.realm-join,.realm-dispatch li{grid-template-columns:1fr}.realm-dispatch li{gap:.4rem}}
+
+/* Editorial atlas: original Asteria engravings, no isolated 3D or inventory thumbnails. */
+.realm-emblem{display:block;width:100%;height:auto;color:inherit;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.field-plate{isolation:isolate;position:relative;display:grid;grid-template-columns:minmax(68px,.72fr) minmax(0,1.28fr);grid-template-rows:auto 1fr;align-items:center;gap:.85rem 1.2rem;min-width:0;min-height:14rem;padding:1.25rem;background:#111a17;border:1px solid #566256;border-radius:.24rem;color:#ecdec0}
+.field-plate::after{content:"";position:absolute;inset:5px;border:1px solid #3d493e;border-radius:.15rem;pointer-events:none;z-index:-1}
+.field-plate-top{grid-column:1/-1;display:flex;justify-content:space-between;gap:.75rem;align-items:center;font-size:.73rem;text-transform:uppercase;letter-spacing:.11em;color:#ddcb9e;border-bottom:1px solid #495649;padding-bottom:.6rem}
+.field-engraving{position:relative;display:grid;place-items:center;justify-self:center;aspect-ratio:1;width:min(100%,8.25rem);border-radius:50%;border:1px solid #73806b;outline:1px solid #3c4a3e;outline-offset:4px;background:#1c2922;color:#d3bc87}
+.field-engraving .realm-emblem{width:60%;stroke-width:1.5}
+.field-magika .field-engraving{background:#20262d;color:#c7ccde}
+.field-exploration .field-engraving{background:#202b28;color:#b0d1c5}
+.field-plate-copy{min-width:0}
+.field-plate-copy p{margin:0 0 .55rem;color:#d8ddcf}
+.field-plate-copy .field-title{font:600 clamp(1.2rem,2.4vw,1.95rem)/1.14 Georgia,serif;color:#f1e3c4}
+.field-plate-copy .status{margin-top:.2rem;color:#ead7a4}
+.gateway-card{min-width:0;display:flex;background:#19241e;border:1px solid #4a5b4e;border-radius:.35rem}
+.gateway-card>a{display:grid;width:100%;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.8rem;padding:1.05rem;color:inherit;text-decoration:none;border-radius:inherit;transition:background-color .2s}
+.gateway-card>a:hover{background:#28382d}
+.gateway-card>a:hover h3,.gateway-card>a:focus-visible h3{text-decoration:underline;text-underline-offset:.2em}
+.gateway-card .gateway-icon{display:grid;place-items:center;width:2.95rem;height:2.95rem;background:#111c16;color:#e2c784;border:1px solid #7b775e;border-radius:50%}
+.gateway-icon .realm-emblem{width:1.7rem}
+.gateway-card h3{margin:.28rem 0 .35rem;font-size:1.15rem;line-height:1.2;color:#f0dfb0}
+.gateway-card p{margin:0;color:#d6ddcf;line-height:1.48}
+.gateway-card .eyebrow{color:#dec388;font-size:.68rem}
+.gateway-arrow{color:#e2c784;font-weight:700}
+@media(max-width:420px){.field-plate{min-height:0;gap:.9rem;padding:1rem}.field-engraving{width:min(100%,5rem)}.gateway-card>a{gap:.65rem;padding:.85rem}}

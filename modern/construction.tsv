@@ -1,0 +1,101 @@
+# level	class	nexo_id	name	craft_xp	place_xp	materials
+1	Cottage Furniture	noble_side_chair_night	Oak Side Chair	7	5	OAK_PLANKS:4,STICK:2
+1	Cottage Furniture	banquet_bench_night	Oak Hall Bench	9	6	OAK_PLANKS:6,STICK:2
+1	Cottage Furniture	asteria_builders_hearth_stool	Emberbank Stool	8	5	OAK_PLANKS:3,STICK:2
+1	Cottage Furniture	asteria_builders_hearth_table	Emberbank Peg Table	10	5	OAK_PLANKS:7,STICK:3
+1	Cottage Furniture	asteria_builders_hearth_rack	Emberbank Plate Rack	12	6	OAK_PLANKS:6,CLAY_BALL:3
+1	Cottage Furniture	asteria_roomsets_hearth_settle	Emberbank Fireside Settle	12	8	OAK_PLANKS:12,WHITE_WOOL:4
+1	Cottage Furniture	asteria_roomsets_bread_hutch	Emberbank Bread Hutch	9	6	OAK_PLANKS:8,IRON_NUGGET:3
+1	Cottage Furniture	asteria_roomsets_washstand	Emberbank Washstand	9	6	OAK_PLANKS:7,CLAY_BALL:4
+1	Cottage Furniture	asteria_roomsets_basket	Emberbank Rush Basket	7	4	WHEAT:6,STICK:3
+1	Cottage Furniture	asteria_roomsets_milk_stool	Emberbank Milk Pail & Stand	7	5	OAK_PLANKS:3,IRON_NUGGET:4
+5	Timber Joinery	asteria_arch_detail_timber_oak_knee	Oak Knee Brace	12	8	OAK_LOG:2,OAK_PLANKS:4
+5	Timber Joinery	asteria_arch_detail_timber_spruce_corbel	Spruce Corbel	13	9	SPRUCE_LOG:2,SPRUCE_PLANKS:4
+5	Timber Joinery	asteria_builders_wright_bench	Blackbough Joiner’s Bench	12	7	SPRUCE_PLANKS:9,IRON_NUGGET:4
+5	Timber Joinery	asteria_builders_wright_horse	Blackbough Sawhorse	14	8	SPRUCE_LOG:3,STICK:4
+5	Timber Joinery	asteria_builders_wright_tools	Blackbough Tool Stand	16	9	SPRUCE_PLANKS:5,IRON_INGOT:1
+5	Timber Joinery	asteria_roomsets_tool_chest	Blackbough Tool Chest	15	9	SPRUCE_PLANKS:10,IRON_NUGGET:6
+5	Timber Joinery	asteria_roomsets_pegboard	Blackbough Joiner’s Pegboard	15	9	SPRUCE_PLANKS:8,STICK:4,IRON_NUGGET:4
+5	Timber Joinery	asteria_roomsets_lathe	Blackbough Treadle Lathe	18	11	SPRUCE_PLANKS:12,IRON_INGOT:2
+5	Timber Joinery	asteria_roomsets_shaving_bin	Blackbough Shaving Bin	12	8	SPRUCE_PLANKS:6,STICK:4
+5	Timber Joinery	asteria_roomsets_lumber_cradle	Blackbough Timber Cradle	14	9	SPRUCE_LOG:4,SPRUCE_PLANKS:5
+10	Garden Planters	asteria_garden_rose_clay	Clay Rose Planter	17	10	FLOWER_POT:1,ROSE_BUSH:1,TERRACOTTA:3
+10	Garden Planters	asteria_garden_marigold_wood	Marigold Window Box	19	11	SPRUCE_PLANKS:4,DANDELION:2,DIRT:1
+10	Garden Planters	asteria_builders_seed_tray	Thimblewick Seed Tray	16	9	TERRACOTTA:6,WHEAT_SEEDS:4
+10	Garden Planters	asteria_builders_seed_planter	Thimblewick Three-Tier Planter	18	10	TERRACOTTA:6,AZALEA:2,DIRT:3
+10	Garden Planters	asteria_builders_seed_seat	Thimblewick Potting Stool	20	11	SPRUCE_PLANKS:6,GREEN_WOOL:2
+10	Garden Planters	asteria_roomsets_herb_dresser	Thimblewick Herb Dresser	20	12	SPRUCE_PLANKS:10,FLOWER_POT:3
+10	Garden Planters	asteria_roomsets_espalier	Thimblewick Espalier Trellis	21	12	SPRUCE_FENCE:5,AZALEA_LEAVES:4
+10	Garden Planters	asteria_roomsets_cold_frame	Thimblewick Seedling Cold Frame	22	13	SPRUCE_PLANKS:8,GLASS_PANE:6,WHEAT_SEEDS:3
+10	Garden Planters	asteria_roomsets_water_urn	Thimblewick Glazed Water Urn	18	11	TERRACOTTA:7,CYAN_DYE:2
+10	Garden Planters	asteria_roomsets_pot_stack	Thimblewick Nested Seed Pots	17	10	FLOWER_POT:4,TERRACOTTA:3
+20	Glazier’s Workshop	asteria_castle_rect_joined_1x2	Joined Window 1×2	22	14	OAK_PLANKS:6,GLASS_PANE:4
+20	Glazier’s Workshop	asteria_castle_rect_joined_2x2	Joined Window 2×2	26	16	OAK_PLANKS:8,GLASS_PANE:8
+20	Glazier’s Workshop	asteria_builders_lumen_screen	Verdigris Studio Screen	24	14	CUT_COPPER:6,CYAN_STAINED_GLASS_PANE:8
+20	Glazier’s Workshop	asteria_builders_lumen_light	Verdigris Prism Lamp	26	15	COPPER_INGOT:5,SEA_LANTERN:1,CYAN_STAINED_GLASS:2
+20	Glazier’s Workshop	asteria_builders_lumen_sill	Verdigris Sample Stand	28	16	CUT_COPPER:6,CYAN_STAINED_GLASS_PANE:6
+20	Glazier’s Workshop	asteria_roomsets_prism_cabinet	Verdigris Prism Cabinet	26	16	CUT_COPPER:9,CYAN_STAINED_GLASS_PANE:7
+20	Glazier’s Workshop	asteria_roomsets_solder_table	Verdigris Solder Table	27	16	CUT_COPPER:8,SPRUCE_PLANKS:5,IRON_INGOT:2
+20	Glazier’s Workshop	asteria_roomsets_bottle_fiddle	Verdigris Bottle Rack	24	14	COPPER_INGOT:5,GLASS_BOTTLE:5,SPRUCE_PLANKS:4
+20	Glazier’s Workshop	asteria_roomsets_mosaic_divider	Verdigris Mosaic Divider	28	17	CUT_COPPER:8,CYAN_STAINED_GLASS_PANE:6,ORANGE_STAINED_GLASS_PANE:3
+20	Glazier’s Workshop	asteria_roomsets_floor_lantern	Verdigris Standing Lantern	25	15	COPPER_INGOT:8,LANTERN:1,CYAN_STAINED_GLASS_PANE:3
+30	Manor Furnishings	banquet_table_night	Banquet Table	30	18	DARK_OAK_PLANKS:12,STICK:4,IRON_NUGGET:6
+30	Manor Furnishings	feast_sideboard_night	Feast Sideboard	34	20	DARK_OAK_PLANKS:14,IRON_NUGGET:8
+30	Manor Furnishings	asteria_builders_maproom_desk	Rook & Quill Surveyor Desk	32	19	DARK_OAK_PLANKS:12,PAPER:4,COPPER_INGOT:2
+30	Manor Furnishings	asteria_builders_maproom_chair	Rook & Quill Map Chair	34	20	DARK_OAK_PLANKS:8,RED_WOOL:4
+30	Manor Furnishings	asteria_builders_maproom_stand	Rook & Quill Chart Stand	36	21	DARK_OAK_PLANKS:7,PAPER:6,IRON_NUGGET:3
+30	Manor Furnishings	asteria_roomsets_atlas_bookcase	Rook & Quill Atlas Bookcase	33	20	DARK_OAK_PLANKS:13,BOOK:6
+30	Manor Furnishings	asteria_roomsets_flat_file	Rook & Quill Map Flat File	32	19	DARK_OAK_PLANKS:11,COPPER_INGOT:3,PAPER:4
+30	Manor Furnishings	asteria_roomsets_drafting_table	Rook & Quill Drafting Table	34	20	DARK_OAK_PLANKS:11,PAPER:6,IRON_NUGGET:4
+30	Manor Furnishings	asteria_roomsets_map_tubes	Rook & Quill Chart Tube Stand	29	17	DARK_OAK_PLANKS:6,PAPER:8,LEATHER:2
+30	Manor Furnishings	asteria_roomsets_travel_globe	Rook & Quill Survey Globe	31	18	DARK_OAK_PLANKS:5,COPPER_INGOT:4,PAPER:6
+40	Hall Textiles	asteria_insignia_rug_gatehouse_step	Gatehouse Rug	40	24	BLACK_WOOL:8,YELLOW_WOOL:4,STRING:4
+40	Hall Textiles	asteria_insignia_rug_ribbon_threshold	Ribbon Threshold Rug	44	26	BLUE_WOOL:10,YELLOW_WOOL:4,STRING:4
+40	Hall Textiles	asteria_builders_reliquary_pedestal	Sablethread Trophy Plinth	40	24	POLISHED_DEEPSLATE:10,RED_WOOL:4,GOLD_NUGGET:6
+40	Hall Textiles	asteria_builders_reliquary_rack	Sablethread Pennant Rack	42	25	DARK_OAK_PLANKS:9,RED_WOOL:6,GOLD_NUGGET:6
+40	Hall Textiles	asteria_builders_reliquary_case	Sablethread Specimen Case	44	26	DARK_OAK_PLANKS:9,GLASS_PANE:5,RED_WOOL:3
+40	Hall Textiles	asteria_roomsets_medal_case	Sablethread Medal Cabinet	39	23	DARK_OAK_PLANKS:12,GLASS_PANE:5,GOLD_NUGGET:6
+40	Hall Textiles	asteria_roomsets_shield_stand	Sablethread Heraldic Shield Stand	40	24	POLISHED_DEEPSLATE:9,SHIELD:1,RED_WOOL:3
+40	Hall Textiles	asteria_roomsets_velvet_settee	Sablethread Velvet Settee	41	25	DARK_OAK_PLANKS:10,RED_WOOL:8,GOLD_NUGGET:3
+40	Hall Textiles	asteria_roomsets_portrait_easel	Sablethread Portrait Easel	38	22	DARK_OAK_PLANKS:8,PAINTING:1,GOLD_NUGGET:5
+40	Hall Textiles	asteria_roomsets_award_counter	Sablethread Awards Counter	40	24	POLISHED_DEEPSLATE:10,DARK_OAK_PLANKS:8,RED_WOOL:3
+50	Castle Masonry	asteria_castle_trim_bearing_ashlar_pier_2	Ashlar Pier	49	30	STONE_BRICKS:16,POLISHED_ANDESITE:6
+50	Castle Masonry	asteria_castle_trim_column_ribbon_3	Ribbon Column	55	33	QUARTZ_BLOCK:10,SMOOTH_STONE:8
+50	Castle Masonry	asteria_builders_mason_gauge	Ashline Alignment Gauge	48	28	POLISHED_ANDESITE:12,COPPER_INGOT:4,AMETHYST_SHARD:2
+50	Castle Masonry	asteria_builders_mason_table	Ashline Mason’s Lofting Table	50	29	STONE_BRICKS:14,POLISHED_ANDESITE:8
+50	Castle Masonry	asteria_builders_mason_pier	Ashline Stepped Buttress	52	30	STONE_BRICKS:16,POLISHED_ANDESITE:10
+50	Castle Masonry	asteria_roomsets_chisel_station	Ashline Chisel Station	47	28	POLISHED_ANDESITE:13,IRON_INGOT:4
+50	Castle Masonry	asteria_roomsets_stone_sample_rack	Ashline Stone Sample Rack	48	29	STONE_BRICKS:10,POLISHED_ANDESITE:6
+50	Castle Masonry	asteria_roomsets_stone_sink	Ashline Stone Wash Trough	46	27	STONE_BRICKS:12,COPPER_INGOT:4
+50	Castle Masonry	asteria_roomsets_block_pallet	Ashline Block Pallet	43	26	POLISHED_ANDESITE:10,SPRUCE_PLANKS:5
+50	Castle Masonry	asteria_roomsets_mason_rule	Ashline Surveying Tripod	45	27	POLISHED_ANDESITE:6,COPPER_INGOT:4,STICK:6
+65	Courtyard Atelier	asteria_courtyard_nocturne_mosaic_astrolabe_table	Mosaic Astrolabe Table	65	39	CUT_COPPER:12,TERRACOTTA:10,AMETHYST_SHARD:4
+65	Courtyard Atelier	asteria_courtyard_nocturne_mourning_rose_fountain	Mourning Rose Fountain	72	43	QUARTZ_BLOCK:16,STONE_BRICKS:16,ROSE_BUSH:2
+65	Courtyard Atelier	asteria_builders_nocturne_lantern	Moonfen Mothlight Lantern	60	36	OXIDIZED_COPPER:8,AMETHYST_SHARD:6,LANTERN:1
+65	Courtyard Atelier	asteria_builders_nocturne_bench	Moonfen Garden Seat	62	37	MOSSY_STONE_BRICKS:10,PURPLE_WOOL:6
+65	Courtyard Atelier	asteria_builders_nocturne_bowl	Moonfen Rain Bowl	64	38	QUARTZ_BLOCK:12,LILY_PAD:2,AMETHYST_SHARD:3
+65	Courtyard Atelier	asteria_roomsets_fern_bowl	Moonfen Silverfern Planter	56	34	MOSSY_STONE_BRICKS:10,FERN:3,AMETHYST_SHARD:3
+65	Courtyard Atelier	asteria_roomsets_reflecting_pool	Moonfen Reflecting Basin	59	35	QUARTZ_BLOCK:16,LILY_PAD:3,CYAN_STAINED_GLASS:3
+65	Courtyard Atelier	asteria_roomsets_garden_divider	Moonfen Lantern Trellis	57	34	OXIDIZED_COPPER:9,AZALEA_LEAVES:6,LANTERN:1
+65	Courtyard Atelier	asteria_roomsets_wicker_chaise	Moonfen Wicker Chaise	55	33	MOSSY_STONE_BRICKS:8,PURPLE_WOOL:6,WHEAT:5
+65	Courtyard Atelier	asteria_roomsets_moon_pedestal	Moonfen Sundial Plinth	57	34	QUARTZ_BLOCK:10,COPPER_INGOT:5,AMETHYST_SHARD:4
+80	Cathedral Architecture	asteria_castle_trim_bearing_cathedral_bundle_5	Cathedral Pillar Bundle	87	51	QUARTZ_BLOCK:24,STONE_BRICKS:16,GOLD_INGOT:2
+80	Cathedral Architecture	asteria_courtyard_nocturne_chapel_leaded_screen	Chapel Leaded Screen	94	56	GRAY_STAINED_GLASS_PANE:18,IRON_INGOT:8,AMETHYST_SHARD:6
+80	Cathedral Architecture	asteria_builders_vesper_lens	Vesperglass Night Lens	72	43	AMETHYST_SHARD:12,TINTED_GLASS:6,GOLD_INGOT:4
+80	Cathedral Architecture	asteria_builders_vesper_lectern	Vesperglass Choir Lectern	74	44	QUARTZ_BLOCK:16,DARK_OAK_PLANKS:10,GOLD_INGOT:2
+80	Cathedral Architecture	asteria_builders_vesper_candle	Vesperglass Seven-Candle Stand	76	45	QUARTZ_BLOCK:12,GOLD_INGOT:4,WHITE_CANDLE:7
+80	Cathedral Architecture	asteria_roomsets_choir_stall	Vesperglass Choir Stall	67	40	DARK_OAK_PLANKS:16,QUARTZ_BLOCK:9,PURPLE_WOOL:5
+80	Cathedral Architecture	asteria_roomsets_prayer_kneeler	Vesperglass Cushioned Prie-Dieu	64	38	DARK_OAK_PLANKS:11,PURPLE_WOOL:6,GOLD_NUGGET:4
+80	Cathedral Architecture	asteria_roomsets_reliquary	Vesperglass Standing Reliquary	69	41	QUARTZ_BLOCK:14,TINTED_GLASS:5,GOLD_INGOT:3
+80	Cathedral Architecture	asteria_roomsets_hymnal_rack	Vesperglass Hymnal Shelf	66	40	DARK_OAK_PLANKS:13,BOOK:7,QUARTZ_BLOCK:6
+80	Cathedral Architecture	asteria_roomsets_mosaic_font	Vesperglass Mosaic Font	68	41	QUARTZ_BLOCK:15,GOLD_INGOT:3,AMETHYST_SHARD:5
+100	Masterworks	asteria_castle_trim_column_crown_7	Crown Column	0	0	QUARTZ_BLOCK:32,GOLD_INGOT:4,AMETHYST_SHARD:8
+100	Masterworks	asteria_insignia_rug_grand_starcourt	Grand Starcourt Rug	0	0	BLUE_WOOL:24,YELLOW_WOOL:12,STRING:12
+100	Masterworks	asteria_builders_astral_loom	Crown Meridian Star Loom	0	0	CRYING_OBSIDIAN:14,AMETHYST_SHARD:16,GOLD_INGOT:8
+100	Masterworks	asteria_builders_astral_throne	Crown Meridian Seat	0	0	POLISHED_DEEPSLATE:24,BLUE_WOOL:10,GOLD_INGOT:6
+100	Masterworks	asteria_builders_astral_obelisk	Crown Meridian Beacon	0	0	CRYING_OBSIDIAN:20,SEA_LANTERN:4,AMETHYST_SHARD:12
+100	Masterworks	asteria_roomsets_armillary	Crown Meridian Armillary	0	0	CRYING_OBSIDIAN:13,GOLD_INGOT:6,AMETHYST_SHARD:8
+100	Masterworks	asteria_roomsets_orrery_table	Crown Meridian Orrery	0	0	POLISHED_DEEPSLATE:20,GOLD_INGOT:8,AMETHYST_SHARD:6
+100	Masterworks	asteria_roomsets_observatory_desk	Crown Meridian Star Chart Desk	0	0	POLISHED_DEEPSLATE:16,PAPER:12,GOLD_INGOT:5
+100	Masterworks	asteria_roomsets_lens_cabinet	Crown Meridian Lens Cabinet	0	0	POLISHED_DEEPSLATE:16,TINTED_GLASS:8,AMETHYST_SHARD:6
+100	Masterworks	asteria_roomsets_astral_lamp	Crown Meridian Star Lamp	0	0	CRYING_OBSIDIAN:10,SEA_LANTERN:2,GOLD_INGOT:5

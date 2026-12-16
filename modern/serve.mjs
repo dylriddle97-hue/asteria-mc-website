@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import worker from './preview-worker.mjs';
-const base=resolve('dist');const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.xml':'application/xml','.txt':'text/plain'};
+const base=resolve('dist');const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.xml':'application/xml','.svg':'image/svg+xml','.txt':'text/plain'};
 const headerFile=await readFile(base+'/_headers','utf8');
 const csp=headerFile.match(/Content-Security-Policy: (.+)/)?.[1]??'';
 const config=await readFile(base+'/404.html');

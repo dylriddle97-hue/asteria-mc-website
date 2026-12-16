@@ -504,3 +504,48 @@ html{scroll-padding-top:6.5rem}.header-inner{min-height:5.8rem}.brand{width:13.2
 /* Explicit states for legacy Codex records and staging-only recipes. */
 .preview-state.status-status_unmapped{color:#5d6067;background:#ececee;border-color:#c6c7cb}
 .preview-state.status-staging_verified{color:#73551b;background:#f7edcf;border-color:#c6a45d}
+
+
+/* Codex icon atlas: use the measured artwork cells, not the padded sheet grid. */
+.discipline-icon-sprite{background-size:707.9646% 707.9646%;background-position:var(--atlas-x) var(--atlas-y);border:0;border-radius:.2rem;box-shadow:none;}
+.discipline-icon-sprite[data-icon-index="0"]{--atlas-x:9.0247%;--atlas-y:19.2868%;}
+.discipline-icon-sprite[data-icon-index="1"]{--atlas-x:29.4760%;--atlas-y:19.2868%;}
+.discipline-icon-sprite[data-icon-index="2"]{--atlas-x:50.0000%;--atlas-y:19.2868%;}
+.discipline-icon-sprite[data-icon-index="3"]{--atlas-x:70.4512%;--atlas-y:19.2868%;}
+.discipline-icon-sprite[data-icon-index="4"]{--atlas-x:90.9753%;--atlas-y:19.2868%;}
+.discipline-icon-sprite[data-icon-index="5"]{--atlas-x:9.0247%;--atlas-y:39.7380%;}
+.discipline-icon-sprite[data-icon-index="6"]{--atlas-x:29.4760%;--atlas-y:39.7380%;}
+.discipline-icon-sprite[data-icon-index="7"]{--atlas-x:50.0000%;--atlas-y:39.7380%;}
+.discipline-icon-sprite[data-icon-index="8"]{--atlas-x:70.4512%;--atlas-y:39.7380%;}
+.discipline-icon-sprite[data-icon-index="9"]{--atlas-x:90.9753%;--atlas-y:39.7380%;}
+.discipline-icon-sprite[data-icon-index="10"]{--atlas-x:9.0247%;--atlas-y:60.2620%;}
+.discipline-icon-sprite[data-icon-index="11"]{--atlas-x:29.4760%;--atlas-y:60.2620%;}
+.discipline-icon-sprite[data-icon-index="12"]{--atlas-x:50.0000%;--atlas-y:60.2620%;}
+.discipline-icon-sprite[data-icon-index="13"]{--atlas-x:70.4512%;--atlas-y:60.2620%;}
+.discipline-icon-sprite[data-icon-index="14"]{--atlas-x:90.9753%;--atlas-y:60.2620%;}
+.discipline-icon-sprite[data-icon-index="15"]{--atlas-x:9.0247%;--atlas-y:80.7132%;}
+.discipline-icon-sprite[data-icon-index="16"]{--atlas-x:29.4760%;--atlas-y:80.7132%;}
+.discipline-icon-sprite[data-icon-index="17"]{--atlas-x:50.0000%;--atlas-y:80.7132%;}
+.discipline-icon-sprite[data-icon-index="18"]{--atlas-x:70.4512%;--atlas-y:80.7132%;}
+
+/* The mastery artwork has two rows of seals and a third row of controls. */
+.mastery-seal{background-size:539.4872% 303.5897%;background-position:var(--seal-x) var(--seal-y);background-repeat:no-repeat;}
+.mastery-seal[data-tier-index="0"]{--seal-x:3.9673%;--seal-y:6.6751%;}
+.mastery-seal[data-tier-index="1"]{--seal-x:26.9545%;--seal-y:6.6751%;}
+.mastery-seal[data-tier-index="2"]{--seal-x:50.0000%;--seal-y:6.6751%;}
+.mastery-seal[data-tier-index="3"]{--seal-x:72.9872%;--seal-y:6.6751%;}
+.mastery-seal[data-tier-index="4"]{--seal-x:95.9743%;--seal-y:6.6751%;}
+.mastery-seal[data-tier-index="5"]{--seal-x:3.9673%;--seal-y:55.7935%;}
+.mastery-seal[data-tier-index="6"]{--seal-x:26.9545%;--seal-y:55.7935%;}
+.mastery-seal[data-tier-index="7"]{--seal-x:50.0000%;--seal-y:55.7935%;}
+.mastery-seal[data-tier-index="8"]{--seal-x:72.9872%;--seal-y:55.7935%;}
+.mastery-seal[data-tier-index="9"]{--seal-x:95.9743%;--seal-y:55.7935%;}
+
+/* The primary wordmark belongs to the entire homepage hero, not its left column. */
+.home-hero{row-gap:clamp(1.35rem,3vw,2.5rem);padding-top:clamp(1.5rem,4vw,3rem);}
+.home-hero-brand{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;}
+.home-hero-brand .hero-brand-link{width:min(100%,37rem);max-width:100%;margin:0 auto;}
+.home-hero-brand .hero-brand-mark{display:block;width:100%;height:auto;object-fit:contain;object-position:center;}
+.home-hero-brand h1{margin:.35rem 0 0;max-width:100%;font-size:clamp(1.65rem,3.3vw,2.85rem);line-height:1.15;letter-spacing:-.015em;}
+.home-hero-brand h1 em{color:var(--oxblood);font-style:normal;}
+@media(max-width:760px){.home-hero{row-gap:1.5rem;padding-top:1.25rem;}.home-hero-brand .hero-brand-link{width:min(100%,31rem);max-width:100%;}.home-hero-brand h1{font-size:clamp(1.55rem,6vw,2.4rem);}}

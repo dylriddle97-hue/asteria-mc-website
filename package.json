@@ -4,12 +4,12 @@
   "private": true,
   "description": "Asteria MC website with responsive brand assets, custom server address, Codex, armory, interface atlas, and Cloudflare Pages Worker",
   "scripts": {
-    "deploy": "cd site && wrangler pages deploy . --project-name=asteria-mc --branch=main",
+    "deploy": "wrangler deploy",
     "db:create": "wrangler d1 create asteria-web",
     "db:migrate": "wrangler d1 execute asteria-web --remote --file=database/schema.sql"
   },
   "devDependencies": {
-    "wrangler": "^4.53.0"
+    "wrangler": "4.174.0"
   },
   "type": "module"
 }

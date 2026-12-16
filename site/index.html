@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=20261216-image-frame-fix">
+  <link rel="stylesheet" href="/styles.css?v=20261216-codex-v7">
   <title>Asteria MC | Minecraft Java Server</title>
 </head>
 <body>
@@ -96,7 +96,7 @@
         <div><strong>30</strong><span>Overall ranks</span></div>
         <div><strong>5</strong><span>Prayer blessings</span></div>
       </div>
-      <p class="codex-hero-footnote">15 core skill paths · 150 legacy rewards · Magika and Runecrafting retain their own progression records.</p>
+      <p class="codex-hero-footnote">15 core skill paths · 150 legacy rewards · Magika and Prayer complete the 17-entry index; Runecrafting remains a separate supporting track.</p>
     </div>
     <figure class="codex-hero-art">
       <img src="/assets/gui/01-codex-of-disciplines.jpg" alt="Asteria Codex of Disciplines interface design, with medieval pixel-art icons and an ornate dark iron and brass frame" loading="lazy" decoding="async" width="2720" height="1530">
@@ -128,10 +128,10 @@
   </section>
 
   <section class="codex-section" id="codex-disciplines" tabindex="-1" aria-labelledby="codex-disciplines-title">
-    <div class="codex-section-heading codex-section-heading-split"><div><div class="eyebrow"><span class="eyebrow-line"></span> TRAIN EVERY PATH</div><h2 id="codex-disciplines-title">Disciplines &amp; Mastery</h2><p>Fifteen core skills form the foundation of progression. Magika and Runecrafting are documented as separate runtime systems with their own records and exact unlock rules.</p></div><figure class="codex-mastery-preview"><img src="/assets/gui/02-mastery-overview.jpg" alt="Asteria mastery overview showing ten centered Roman numeral mastery badges" loading="lazy" width="2720" height="1530"><figcaption>THE TEN MASTERY TIERS · INTERFACE REFERENCE</figcaption></figure></div>
-    <div class="codex-discipline-summary"><div><strong>15</strong><span>Core disciplines</span><small>150 legacy mastery rewards</small></div><div><strong>2</strong><span>Arcane systems</span><small>10 Wandcasting + 5 Foundry records</small></div><div><strong>17</strong><span>Runtime disciplines</span><small>165 aggregate mastery records</small></div></div>
+    <div class="codex-section-heading codex-section-heading-split"><div><div class="eyebrow"><span class="eyebrow-line"></span> TRAIN EVERY PATH</div><h2 id="codex-disciplines-title">Disciplines &amp; Mastery</h2><p>Fifteen core skills form the foundation. Prayer and Magika are included as separate service records in the 17-entry index; Runecrafting is documented below as a supporting Foundry track pending registry reconciliation.</p></div><figure class="codex-mastery-preview"><img src="/assets/gui/02-mastery-overview.jpg" alt="Asteria mastery overview showing ten centered Roman numeral mastery badges" loading="lazy" width="2720" height="1530"><figcaption>THE TEN MASTERY TIERS · INTERFACE REFERENCE</figcaption></figure></div>
+    <div class="codex-discipline-summary"><div><strong>15</strong><span>Core skills</span><small>150 legacy mastery rewards</small></div><div><strong>2</strong><span>Additional systems</span><small>10 Wandcasting + 5 Prayer blessings</small></div><div><strong>17</strong><span>Indexed disciplines</span><small>165 aggregate progression records</small></div></div>
     <div class="codex-toolbar"><label class="codex-search-wrap" for="skill-search"><span aria-hidden="true">⌕</span><input type="search" id="skill-search" placeholder="Search disciplines, descriptions or XP sources…" aria-label="Search disciplines, descriptions or XP sources"></label><span class="micro-label" id="skill-count" aria-live="polite">17 / 17 DISCIPLINES</span></div>
-    <div class="codex-filter-row" role="group" aria-label="Filter disciplines"><button type="button" class="is-active" data-codex-filter="all" aria-pressed="true">All 17</button><button type="button" data-codex-filter="core" aria-pressed="false">15 core skills</button><button type="button" data-codex-filter="arcane" aria-pressed="false">Magika &amp; Runecrafting</button></div>
+    <div class="codex-filter-row" role="group" aria-label="Filter disciplines"><button type="button" class="is-active" data-codex-filter="all" aria-pressed="true">All 17</button><button type="button" data-codex-filter="core" aria-pressed="false">15 core skills</button><button type="button" data-codex-filter="systems" aria-pressed="false">Magika &amp; Prayer</button></div>
     <div class="skill-grid codex-discipline-grid" id="skill-grid"></div>
     <div class="codex-audit-note"><div class="codex-audit-mark" aria-hidden="true">✦</div><div><strong>Runtime registry snapshot</strong><p>The latest inspected aggregate reports 17 runtime disciplines and 165 mastery records: 33 implemented, 2 partial and 130 previews. The 150 legacy core reward IDs are preserved, but individual legacy-to-runtime status mappings are still being reconciled. A missing individual mapping does not mean a reward is unavailable.</p></div></div>
     <div class="codex-mastery-reference"><div class="codex-subheading"><div class="eyebrow"><span class="eyebrow-line"></span> THE MASTERY LADDER</div><h3>Mastery levels</h3><p>The fifteen original skills use the same mastery levels.</p></div>
@@ -159,15 +159,9 @@
   </section>
 
   <section class="codex-section" id="codex-prayer" tabindex="-1" aria-labelledby="codex-prayer-title">
-    <div class="codex-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE SACRED ARTS</div><h2 id="codex-prayer-title">Prayer &amp; Sacred Blessings</h2><p>Prayer is its own service, not one of the 17 runtime disciplines. Blessings are unlocked at their registered levels and share a single active blessing slot.</p></div><span class="codex-section-index">5 BLESSINGS</span></div>
-    <div class="codex-prayer-banner"><div class="codex-prayer-symbol" aria-hidden="true">✦</div><div><strong>Faith is a choice of focus.</strong><p>Activate one blessing at a time. Existing Prayer point costs, drain, cap and termination rules remain authoritative; proposed alternatives do not add a second blessing slot.</p></div><span class="codex-status-pill status-staging">VISUALS STAGING-TESTED</span></div>
-    <div class="codex-blessing-grid">
-      <article><span class="codex-blessing-icon">⬡</span><div class="codex-overline">LEVEL 1</div><h3>Guardian</h3><p>Protective blessing and the first registered Wayfarer altar unlock.</p><span class="codex-record-tag">EXISTING BLESSING</span></article>
-      <article><span class="codex-blessing-icon">⚔</span><div class="codex-overline">LEVEL 8</div><h3>Fervor</h3><p>Offensive blessing. The documented guide records +1 melee damage.</p><span class="codex-record-tag">EXISTING BLESSING</span></article>
-      <article><span class="codex-blessing-icon">➤</span><div class="codex-overline">LEVEL 18</div><h3>Pilgrim</h3><p>Movement-focused blessing for travel and support.</p><span class="codex-record-tag">EXISTING BLESSING</span></article>
-      <article><span class="codex-blessing-icon">◈</span><div class="codex-overline">LEVEL 35</div><h3>Vigil</h3><p>Defensive blessing with a documented fall-safety effect.</p><span class="codex-record-tag">EXISTING BLESSING</span></article>
-      <article><span class="codex-blessing-icon">⬟</span><div class="codex-overline">LEVEL 55</div><h3>Aegis</h3><p>Fifth registered blessing. Its exact effect and point behavior remain defined by the authoritative Prayer registry.</p><span class="codex-record-tag">EXISTING BLESSING</span></article>
-    </div>
+    <div class="codex-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE SACRED ARTS</div><h2 id="codex-prayer-title">Prayer &amp; Sacred Blessings</h2><p>Prayer is a separate progression service represented in the 17-entry index. Its five blessings unlock at registered levels and share a single active blessing slot.</p></div><span class="codex-section-index">5 BLESSINGS</span></div>
+    <div class="codex-prayer-banner"><div class="codex-prayer-symbol" aria-hidden="true"><span class="discipline-icon-sprite" data-icon-index="15"></span></div><div><strong>Faith is a choice of focus.</strong><p>Activate one blessing at a time. Existing Prayer point costs, drain, cap and termination rules remain authoritative; proposed alternatives do not add a second blessing slot.</p></div><span class="codex-status-pill status-staging">VISUALS STAGING-TESTED</span></div>
+    <div class="codex-blessing-grid" id="codex-prayer-blessings" aria-label="Five registered Prayer blessings"></div>
     <div class="codex-altar-row"><span class="codex-overline">REGISTERED ALTAR MILESTONES</span><span><strong>Wayfarer</strong> Level 1</span><span><strong>Moonwell</strong> Level 25</span><span><strong>Celestial</strong> Level 60</span></div>
     <p class="codex-data-note">All five blessing effects passed server tests. Their appearance in Minecraft still needs a check.</p>
   </section>
@@ -191,20 +185,21 @@
   <section class="codex-section" id="codex-arcana" tabindex="-1" aria-labelledby="codex-arcana-title">
     <div class="codex-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE ARCANE ARTS</div><h2 id="codex-arcana-title">Magika &amp; the Rune Foundry</h2><p>Magika's existing spellbook and Runecrafting's committed recipe transactions remain separate, authoritative systems.</p></div><span class="codex-section-index">4 SCHOOLS · 5 RUNE TYPES</span></div>
     <div class="codex-arcana-grid">
-      <article class="codex-arcana-card codex-magika-card"><div class="codex-arcana-mark" aria-hidden="true">✧</div><div class="codex-overline">WANDCASTING · SPELLBOOK</div><h3>Magika</h3><p>The arcane discipline of wandcasting, spell preparation and elemental study. The current spellbook remains authoritative for every spell's exact level, mana cost, rune cost, cooldown and blocked-cast behavior.</p><div class="codex-school-grid"><span><i class="school-aether"></i>Aether</span><span><i class="school-ember"></i>Ember</span><span><i class="school-frost"></i>Frost</span><span><i class="school-tempest"></i>Tempest</span></div><div class="codex-arcana-facts"><span><strong>24</strong> existing spells</span><span><strong>8</strong> wands &amp; staves</span><span><strong>29</strong> workbench recipes</span></div><p class="codex-small-note">Astral is an ingredient, not a fifth school. The public Codex does not invent replacement spell unlocks.</p><a class="codex-text-link" href="#systems" data-route="systems">Explore Magika systems ↗</a></article>
-      <article class="codex-arcana-card codex-rune-card"><div class="codex-arcana-mark" aria-hidden="true">ᚱ</div><div class="codex-overline">RUNE FOUNDRY · COMMITTED BATCHES</div><h3>Runecrafting</h3><p>Shape elemental and astral runes at the Rune Foundry. Experience is awarded only after a valid batch commits successfully.</p><div class="codex-rune-recipe-grid" id="codex-rune-recipes"></div><p class="codex-small-note">Five recipe milestones have passed isolated Paper transaction checks. Connected-client rendering and external resource-pack checks remain open.</p></article>
+      <article class="codex-arcana-card codex-magika-card"><div class="codex-arcana-mark" aria-hidden="true"><span class="discipline-icon-sprite" data-icon-index="9"></span></div><div class="codex-overline">WANDCASTING · SPELLBOOK</div><h3>Magika</h3><p>The arcane discipline of wandcasting, spell preparation and elemental study. The current spellbook remains authoritative for every spell's exact level, mana cost, rune cost, cooldown and blocked-cast behavior.</p><div class="codex-school-grid"><span><i class="school-aether"></i>Aether</span><span><i class="school-ember"></i>Ember</span><span><i class="school-frost"></i>Frost</span><span><i class="school-tempest"></i>Tempest</span></div><div class="codex-arcana-facts"><span><strong>24</strong> existing spells</span><span><strong>8</strong> wands &amp; staves</span><span><strong>29</strong> workbench recipes</span></div><p class="codex-small-note">Astral is an ingredient, not a fifth school. The public Codex does not invent replacement spell unlocks.</p><a class="codex-text-link" href="#systems" data-route="systems">Explore Magika systems ↗</a></article>
+      <article class="codex-arcana-card codex-rune-card"><div class="codex-arcana-mark" aria-hidden="true"><span class="discipline-icon-sprite" data-icon-index="17"></span></div><div class="codex-overline">RUNE FOUNDRY · COMMITTED BATCHES</div><h3>Runecrafting</h3><p>A supporting Rune Foundry progression track for shaping elemental and astral runes. Its membership in the 17-discipline runtime index remains pending registry reconciliation; recipe XP is awarded only after a valid batch commits.</p><div class="codex-rune-recipe-grid" id="codex-rune-recipes"></div><p class="codex-small-note">Five recipe milestones have passed isolated Paper transaction checks. Connected-client rendering and external resource-pack checks remain open.</p></article>
     </div>
   </section>
 
   <section class="codex-section" id="codex-dungeoneering" tabindex="-1" aria-labelledby="codex-dungeoneering-title">
     <div class="codex-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> EXPEDITION PROGRESSION</div><h2 id="codex-dungeoneering-title">Dungeoneering</h2><p>Five dungeons are in the current Atlas test set. Dungeoneering is a separate progression track and does not count toward the 17 disciplines above.</p></div><span class="codex-status-pill status-staging">SEPARATE STAGING TRACK</span></div>
+    <div class="codex-dungeoneering-overview"><div><strong>1–100</strong><span>Separate Dungeoneering progression</span></div><div><strong>10</strong><span>Approved mastery bundles</span></div><div><strong>1 · 10 · 25 · 45 · 65 · 80</strong><span>Mandatory tier gates in the design specification</span></div></div><p class="codex-small-note">The separate track is design-approved; live XP awards, registry membership and public entry gates still require runtime verification.</p>
     <div class="codex-dungeon-grid"><article><span>Tier II</span><h3>Emberglass Warrens</h3><p>3 personal caches</p></article><article><span>Tier III</span><h3>Gloamroot Reliquary</h3><p>4 personal caches</p></article><article><span>Tier IV</span><h3>Hollow Bell Bastion</h3><p>5 personal caches</p></article><article><span>Tier V</span><h3>Ashen Menagerie</h3><p>6 personal caches</p></article><article><span>Tier VI</span><h3>Stormvault Catacombs</h3><p>7 personal caches</p></article></div>
     <p class="codex-data-note">Each dungeon also has a boss vault. Cache and vault rewards have been tested on a separate server. This list does not announce public rewards or entry requirements.</p>
   </section>
 
   <section class="codex-section codex-library-section" id="codex-library" tabindex="-1" aria-labelledby="codex-library-title">
     <div class="codex-section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DESIGN &amp; IMPLEMENTATION RECORDS</div><h2 id="codex-library-title">Planned unlocks</h2><p>The design library keeps the original rewards and lists proposed gear, recipes and abilities. Proposed entries are not active.</p></div></div>
-    <div class="codex-library-stats"><div><strong>180</strong><span>Design milestones across 18 documented tracks</span></div><div><strong>600</strong><span>Proposed gear, recipe and service options</span></div><div><strong>420</strong><span>Proposed technique and utility options</span></div><div><strong>1,020</strong><span>Total expanded design options</span></div></div>
+    <div class="codex-library-stats"><div><strong>190</strong><span>Design milestones across 19 documented tracks, including Dungeoneering</span></div><div><strong>600</strong><span>Proposed gear, recipe and service options</span></div><div><strong>420</strong><span>Proposed technique and utility options</span></div><div><strong>1,020</strong><span>Total expanded design options</span></div></div>
     <div class="codex-source-links">
       <a href="https://docs.google.com/document/d/1zTBPj7pFqv8zS2JBwQYp_8ouf-yA6vbBNzeNMEAF87g/edit" target="_blank" rel="noopener"><strong>Expanded Skills, Masteries &amp; Combat Gear Codex v2.1</strong><span>Legacy rewards and proposed fighting-style gear/ability expansions ↗</span></a>
       <a href="https://docs.google.com/document/d/1aHlewunr56mX28a2Lv6MVZrwZ3Keqxoe5yo9afH01V0/edit" target="_blank" rel="noopener"><strong>Mastery Unlock Implementation Registry v2.1</strong><span>Stable IDs, implementation contracts, dependencies and acceptance tests ↗</span></a>
@@ -400,12 +395,12 @@
   </footer>
 
   <dialog id="gui-lightbox" class="gui-lightbox" aria-label="Expanded Asteria interface preview" aria-modal="true"><div class="gui-lightbox-inner"><button class="dialog-close" id="gui-lightbox-close" type="button" aria-label="Close interface preview">×</button><img id="gui-lightbox-image" alt=""><div id="gui-lightbox-caption" class="gui-lightbox-caption"></div></div></dialog>
-  <dialog id="skill-dialog" class="skill-dialog" aria-label="Discipline and mastery details"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close skill details">×</button><div id="skill-dialog-content"></div></dialog>
+  <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-dialog-title" aria-describedby="skill-dialog-description"><button class="dialog-close" id="dialog-close" type="button" aria-label="Close skill details">×</button><div id="skill-dialog-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/config.js?v=20261216-site-review"></script>
-  <script src="/codex-data.js?v=20261216-site-review"></script>
+  <script src="/codex-data.js?v=20261216-codex-v7"></script>
   <script src="/rank-data.js"></script>
   <script src="/systems-data.js"></script>
-  <script src="/app.js?v=20261216-site-review" defer></script>
+  <script src="/app.js?v=20261216-codex-v7" defer></script>
 </body>
 </html>

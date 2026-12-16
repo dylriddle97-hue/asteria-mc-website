@@ -556,7 +556,64 @@ html{scroll-padding-top:6.5rem}.header-inner{min-height:5.8rem}.brand{width:13.2
 .site-header-centered .main-nav .nav-play:hover,.site-header-centered .main-nav .nav-play[aria-current=page]{color:var(--navy);border-color:var(--navy)}
 #main-content > .page-view h1:focus{outline:none}
 :where(.main-nav a,.nav-more summary,.mobile-home,.text-link,.gui-card img,.skill-card):focus-visible{outline:3px solid var(--oxblood);outline-offset:3px}
-.codex-hero-art img,.gui-card img,.armory-item-card img,.home-news-card img,.home-discover-card img{object-fit:contain;background:#171e2a}
+/* IMAGE FRAME REPAIR — editorial imagery fills consistent frames; interface boards stay uncropped. */
+.home-news-card > img,
+.home-discover-card > img,
+.armory-item-card > img,
+.furniture-card > img,
+.world-showcase-image > img,
+.world-visual > img,
+.world-art-panel > img,
+.artisan-station-strip > img,
+.system-feature-image > img:not([src*="/gui/"]),
+.system-image-stack > img:not([src*="/gui/"]),
+.starsteel-gallery > img,
+.hero-visual-main > img,
+.hero-visual-support img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+  object-position:center;
+  background:#141b25;
+}
+.home-news-card > img,
+.world-showcase-image > img,
+.armory-item-card > img,
+.furniture-card > img,
+.starsteel-gallery > img,
+.hero-visual-support img {aspect-ratio:16/9;}
+.home-discover-card > img {aspect-ratio:16/10;}
+.world-visual > img,
+.world-art-panel > img {aspect-ratio:4/3;}
+.artisan-station-strip > img,
+.system-feature-image > img:not([src*="/gui/"]) {aspect-ratio:16/10;}
+.system-image-stack > img:not([src*="/gui/"]) {aspect-ratio:16/9;}
+.hero-visual-main > img {aspect-ratio:16/10;}
+
+/* Armory cards use a full-width image header and a separate padded text area. */
+.armory-item-card {padding:0;}
+.armory-item-card > img {width:100%;aspect-ratio:16/9;object-fit:cover;}
+.armory-item-body {padding:1.2rem;}
+
+/* UI screenshots, icon atlases and brand marks must remain fully legible. */
+.codex-hero-art > img,
+.codex-mastery-preview > img,
+.gui-card > img,
+.home-interface-card > img,
+.home-discover-card > img[src*="/gui/"],
+.armory-item-card > img[src*="/gui/"],
+.system-feature-image > img[src*="/gui/"],
+.system-image-stack > img[src*="/gui/"] {
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:contain;
+  object-position:center;
+  background:#141b25;
+}
+.codex-icon-atlas > img {object-fit:contain;}
+.brand-logo,.footer-logo {object-fit:contain;}
 .gui-card [role=button]{cursor:zoom-in}
 .gui-lightbox-image,#gui-lightbox-image{max-inline-size:100%;max-block-size:80dvh;object-fit:contain}
 .page-hero > p,.system-feature p,.armory-item-body p,.release-card p,.guide-grid p,.privacy-grid p{max-inline-size:70ch;line-height:1.65}

@@ -721,3 +721,7 @@ html{scroll-padding-top:6.5rem}.header-inner{min-height:5.8rem}.brand{width:13.2
   .codex-dialog-inner h2{font-size:2.1rem}
   .codex-section{margin-block:2.25rem}
 }
+
+/* Keep the five-blessing Prayer reference full width inside the skill dialog. */
+.codex-prayer-detail{grid-column:1/-1}
+.codex-prayer-detail .codex-blessing-grid{margin:0}

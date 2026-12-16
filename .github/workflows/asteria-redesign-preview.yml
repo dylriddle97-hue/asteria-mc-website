@@ -1,0 +1,47 @@
+name: Asteria redesign preview
+on:
+  push:
+    branches: ['redesign/asteria-modernization']
+
+permissions:
+  contents: read
+concurrency:
+  group: asteria-redesign-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and test
+        run: |
+          python -m pip install Pillow
+          node modern/build.mjs
+          node --test modern/public-api.test.mjs
+          node --check dist/realm.js
+          python modern/check-links.py
+          test -f dist/codex/index.html
+          test -f dist/marketplace/index.html
+      - name: Upload a preview version without moving live traffic
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No authorized Cloudflare deployment credentials are available to this branch. Staging artifact still available."
+            exit 0
+          fi
+          npx --yes wrangler@4.174.0 versions upload --config wrangler.preview.toml --preview-alias redesign --message "$GITHUB_SHA"
+      - name: Publish build artifact for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asteria-modernization-staging
+          path: dist/

@@ -1,6 +1,17 @@
 name = "dark-mouse-d344"
+main = "modern/production-worker.mjs"
 compatibility_date = "2026-12-15"
+preview_urls = true
+
+[build]
+command = "bash modern/release-build.sh"
 
 [assets]
-directory = "./site"
+directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+html_handling = "force-trailing-slash"
+run_worker_first = true
+
+[previews.vars]
+ASTERIA_ENV = "preview"

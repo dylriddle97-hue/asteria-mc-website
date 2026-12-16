@@ -1350,53 +1350,59 @@ window.ASTERIA_SKILLS = [
     ]
   },
   {
-    "name": "Runecrafting",
-    "description": "Make elemental and astral runes at the Rune Foundry. Higher levels unlock more recipes.",
-    "experience": "Use /runecrafting in Survival in a Magika-enabled world. The Foundry consumes the exact ingredients from the main inventory and returns the rune batch. Cancelled or rejected transactions must not consume ingredients or grant XP.",
-    "glyph": "ᚱ",
-    "xpStatus": "Five rune recipes passed test-server checks. In-game visuals still need testing.",
+    "name": "Prayer",
+    "description": "Choose one sacred blessing at a time. Prayer remains a separate progression service with five registered blessings and its own point, drain and activation rules.",
+    "experience": "Prayer points and progression are governed by the existing Prayer service. Use the in-game Prayer interface for current point sources and balance.",
+    "glyph": "✦",
+    "xpStatus": "The five blessing effects passed server-side tests. Exact point gains, activation, drain, cap and termination rules remain defined by the authoritative Prayer registry.",
     "milestoneCount": 5,
-    "progressionLabel": "5 rune recipes",
-    "progressionHeading": "FIVE FOUNDRY RECIPES",
+    "progressionLabel": "5 registered blessings",
+    "progressionHeading": "REGISTERED PRAYER BLESSINGS",
+    "detailNote": "Prayer has five existing blessings. One blessing may be active at a time; the exact point costs, drain, cap and stop conditions are not replaced by this reference.",
     "rewards": [
       {
-        "tier": "Aether Rune",
+        "tier": "Blessing I",
         "level": 1,
-        "name": "Aether Rune Recipe",
-        "type": "Rune recipe",
-        "description": "1 Cobblestone + 1 Flint → 12 Aether Runes. Grants 8 Runecrafting XP per committed batch.",
+        "name": "Guardian",
+        "type": "Protective blessing",
+        "icon": "⬡",
+        "description": "Protective blessing and the first registered Wayfarer altar unlock.",
         "implementationStatus": "staging_verified"
       },
       {
-        "tier": "Ember Rune",
-        "level": 6,
-        "name": "Ember Rune Recipe",
-        "type": "Rune recipe",
-        "description": "1 Clay Ball + 1 Coal → 12 Ember Runes. Grants 12 Runecrafting XP per committed batch.",
-        "implementationStatus": "staging_verified"
-      },
-      {
-        "tier": "Frost Rune",
+        "tier": "Blessing II",
         "level": 8,
-        "name": "Frost Rune Recipe",
-        "type": "Rune recipe",
-        "description": "1 Clay Ball + 1 Snowball → 12 Frost Runes. Grants 14 Runecrafting XP per committed batch.",
+        "name": "Fervor",
+        "type": "Offensive blessing",
+        "icon": "⚔",
+        "description": "Offensive blessing. The documented guide records +1 melee damage.",
         "implementationStatus": "staging_verified"
       },
       {
-        "tier": "Tempest Rune",
-        "level": 12,
-        "name": "Tempest Rune Recipe",
-        "type": "Rune recipe",
-        "description": "1 Clay Ball + 1 Copper Ingot → 12 Tempest Runes. Grants 18 Runecrafting XP per committed batch.",
+        "tier": "Blessing III",
+        "level": 18,
+        "name": "Pilgrim",
+        "type": "Movement blessing",
+        "icon": "➤",
+        "description": "Movement-focused blessing for travel and support.",
         "implementationStatus": "staging_verified"
       },
       {
-        "tier": "Astral Rune",
+        "tier": "Blessing IV",
         "level": 35,
-        "name": "Astral Rune Recipe",
-        "type": "Rune recipe",
-        "description": "1 Clay Ball + 1 Amethyst Shard + 1 Lapis Lazuli → 8 Astral Runes. Grants 30 Runecrafting XP per committed batch.",
+        "name": "Vigil",
+        "type": "Defensive blessing",
+        "icon": "◈",
+        "description": "Defensive blessing with a documented fall-safety effect.",
+        "implementationStatus": "staging_verified"
+      },
+      {
+        "tier": "Blessing V",
+        "level": 55,
+        "name": "Aegis",
+        "type": "Defensive blessing",
+        "icon": "⬟",
+        "description": "Fifth registered blessing. Its exact effect and point behavior remain defined by the authoritative Prayer registry.",
         "implementationStatus": "staging_verified"
       }
     ]
@@ -1412,5 +1418,57 @@ window.ASTERIA_SKILLS = [
     "progressionHeading": "WANDCASTING REGISTRY",
     "detailNote": "The runtime registry contains ten Magika/Wandcasting progression records. The existing spellbook lists 24 spells across four schools with exact levels, mana, rune costs, and cooldowns. This public index intentionally does not invent replacement mastery names or alter spell rules.",
     "rewards": []
+  }
+];
+
+window.ASTERIA_RUNECRAFTING = {
+  "name": "Runecrafting",
+  "description": "A supporting Rune Foundry progression track for elemental and astral rune recipes. Its membership in the runtime discipline registry remains pending reconciliation.",
+  "experience": "Use /runecrafting in Survival in a Magika-enabled world. The Foundry consumes the exact ingredients from the main inventory and returns the rune batch. Cancelled or rejected transactions must not consume ingredients or grant XP.",
+  "xpStatus": "Five rune recipes passed test-server checks. In-game visuals still need testing.",
+  "milestoneCount": 5,
+  "progressionHeading": "RUNE FOUNDRY RECIPE MILESTONES"
+};
+
+window.ASTERIA_RUNE_RECIPES = [
+  {
+    "tier": "Aether Rune",
+    "level": 1,
+    "name": "Aether Rune Recipe",
+    "type": "Rune recipe",
+    "description": "1 Cobblestone + 1 Flint → 12 Aether Runes. Grants 8 Runecrafting XP per committed batch.",
+    "implementationStatus": "staging_verified"
+  },
+  {
+    "tier": "Ember Rune",
+    "level": 6,
+    "name": "Ember Rune Recipe",
+    "type": "Rune recipe",
+    "description": "1 Clay Ball + 1 Coal → 12 Ember Runes. Grants 12 Runecrafting XP per committed batch.",
+    "implementationStatus": "staging_verified"
+  },
+  {
+    "tier": "Frost Rune",
+    "level": 8,
+    "name": "Frost Rune Recipe",
+    "type": "Rune recipe",
+    "description": "1 Clay Ball + 1 Snowball → 12 Frost Runes. Grants 14 Runecrafting XP per committed batch.",
+    "implementationStatus": "staging_verified"
+  },
+  {
+    "tier": "Tempest Rune",
+    "level": 12,
+    "name": "Tempest Rune Recipe",
+    "type": "Rune recipe",
+    "description": "1 Clay Ball + 1 Copper Ingot → 12 Tempest Runes. Grants 18 Runecrafting XP per committed batch.",
+    "implementationStatus": "staging_verified"
+  },
+  {
+    "tier": "Astral Rune",
+    "level": 35,
+    "name": "Astral Rune Recipe",
+    "type": "Rune recipe",
+    "description": "1 Clay Ball + 1 Amethyst Shard + 1 Lapis Lazuli → 8 Astral Runes. Grants 30 Runecrafting XP per committed batch.",
+    "implementationStatus": "staging_verified"
   }
 ];

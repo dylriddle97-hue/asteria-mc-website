@@ -97,11 +97,3 @@ for(const explorer of document.querySelectorAll('[data-realm-explorer]')){
  controls.hidden=false;
  for(const b of buttons)b.addEventListener('click',()=>select(b));
 }
-const snow=by('[data-snow]');
-if(snow){
- const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const sync=()=>{snow.disabled=motion.matches;};
- try{snow.checked=localStorage.getItem('asteria-snow')!=='off';}catch{}
- snow.addEventListener('change',()=>{try{localStorage.setItem('asteria-snow',snow.checked?'on':'off');}catch{}});
- sync();motion.addEventListener('change',sync);
-}

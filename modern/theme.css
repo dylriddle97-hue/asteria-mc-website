@@ -136,6 +136,29 @@
 .realm-art-piece a:focus-visible{outline-offset:1px}
 @media(max-width:580px){.realm-art-layout{grid-template-columns:minmax(0,1fr)}}
 
+/* Keep the approved hero mark prominent, but make room for the join controls. */
+.hero-entry{display:grid;justify-items:center;width:100%;min-width:0}
+.winter-hero .hero-logo{margin-inline:auto}
+@media(min-width:921px){
+ .winter-hero{padding-block:clamp(1rem,calc(8svh - 2.85rem),3.6rem) clamp(1.15rem,3svh,3rem)}
+ .winter-hero .hero-logo{width:clamp(33rem,min(56vw,calc((100svh - 25rem)*1.53)),38.15rem)}
+ .winter-hero .lede{max-width:75ch}
+ .winter-hero .hero-entry{grid-template-columns:auto minmax(0,27rem);justify-content:center;align-items:center;gap:clamp(1rem,3vw,2rem);margin-top:.95rem}
+ .winter-hero .actions{margin:0}
+ .winter-hero .realm-connect{width:100%;padding:.72rem .85rem}
+ .winter-hero+.realm-art{margin-top:clamp(1rem,3svh,2.4rem)}
+}
+@media(max-width:920px){
+ .header .nav-toggle{min-inline-size:4rem;justify-content:center}
+ .header #main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.45rem 0 .1rem}
+ .header .nav-toggle[aria-expanded="false"]:not([hidden])~#main-nav{display:none}
+ .header #main-nav>a{min-width:0;padding-inline:.65rem;border-radius:.28rem;overflow-wrap:anywhere}
+ .header #main-nav>a[aria-current]{background:var(--surface-2)}
+}
+@media(max-width:580px){
+ .header #main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* Official monogram paired with the original isolated Asteria lettering. */
 .word.nav-monogram{display:inline-flex;gap:.32rem;flex:none}
 .word.nav-monogram .nav-lettering{width:8.25rem;height:auto;flex:none}

@@ -1,7 +1,38 @@
 const by=(s)=>document.querySelector(s);
 const set=(s,t)=>{for(const e of document.querySelectorAll(s))e.textContent=t;};
-const nav=by('.nav-toggle');
-if(nav){nav.hidden=false;nav.addEventListener('click',()=>{const on=nav.getAttribute('aria-expanded')==='true';nav.setAttribute('aria-expanded',String(!on));nav.textContent=on?'Menu':'Close';}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.getAttribute('aria-expanded')==='true'){nav.click();nav.focus();}});}
+const nav=by('.nav-toggle'), navLinks=by('#main-nav');
+if(nav&&navLinks){
+ const small=window.matchMedia('(max-width: 920px)'), header=nav.closest('header');
+ let navFocus=null;
+ const tracks=(e)=>e===nav||navLinks.contains(e);
+ document.addEventListener('focusin',e=>{navFocus=tracks(e.target)?e.target:null;});
+ document.addEventListener('pointerdown',e=>{if(!tracks(e.target))navFocus=null;});
+ const isOpen=()=>nav.getAttribute('aria-expanded')==='true';
+ const setOpen=(open)=>{
+  nav.setAttribute('aria-expanded',String(open));
+  nav.textContent=open?'Close':'Menu';
+ };
+ nav.hidden=false;
+ nav.addEventListener('click',()=>setOpen(!isOpen()));
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&small.matches&&isOpen()&&header.contains(document.activeElement)){
+   e.preventDefault();setOpen(false);nav.focus();
+  }
+ });
+ small.addEventListener('change',()=>{
+  const focused=document.activeElement;
+  const active=focused===document.body?navFocus:focused;
+  setOpen(false);
+  if(small.matches&&active&&navLinks.contains(active))nav.focus();
+  if(!small.matches&&active===nav)(navLinks.querySelector('[aria-current]')??navLinks.querySelector('a'))?.focus();
+ });
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return;
+  const restore=small.matches&&navLinks.contains(document.activeElement);
+  setOpen(false);
+  if(restore)nav.focus();
+ });
+}
 const copy=[...document.querySelectorAll('[data-copy]')];
 for(const button of copy)button.addEventListener('click',async()=>{
  const text=button.dataset.copy, feedback=button.closest('[data-copy-scope]')?.querySelector('.copy-feedback');

@@ -142,3 +142,17 @@
 @media(max-width:1060px){.word.nav-monogram .nav-lettering{width:7rem}}
 @media(max-width:580px){.word.nav-monogram{gap:.26rem}.word.nav-monogram .nav-lettering{width:clamp(5.8rem,27vw,7.15rem)}}
 @media(max-width:360px){.word.nav-monogram .nav-lettering{width:4.5rem}.navwrap{gap:.32rem}}
+
+/* Two featured guides, with the rest of the Codex one click away. */
+.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-route-index{margin-top:clamp(1.35rem,3vw,2.15rem)}
+.field-route-index>h3{margin:0 0 .65rem;font-size:clamp(1.35rem,3vw,1.75rem)}
+.field-route-index>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(.75rem,3vw,2.1rem);margin:0;padding:0;list-style:none}
+.field-route-index>ul>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #425447}
+.field-route-index h4,.field-route-index p{margin:0 0 .2rem}
+.field-route-index h4{font-size:1.06rem}
+.field-route-index .realm-emblem{width:2rem;height:2rem;object-fit:contain;image-rendering:pixelated}
+.field-route-links{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.15rem 0 0;padding:0;list-style:none}
+.field-route-links a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.18em}
+.field-route-index .field-route-all{margin:.55rem 0 0}
+@media(max-width:700px){.field-route-index>ul{grid-template-columns:1fr}}

@@ -230,7 +230,10 @@ for(const c of catalog.values()){
   }
  }
  if(c.slug==='dungeons'){
-  body+=section('Atlas dungeons',list(dungeons,(e)=>'<a href="'+c.href+key(e)+'/">'+a(e)+'</a>'));
+  const dungeonSkill=skills.find(s=>key(s.name)==='dungeoneering');
+  body+=section('How dungeons work','<p>A dungeon is a private adventure for you or your group. Clear rooms, open iron gates, and defeat the boss. You do not share an instance with strangers.</p><ol><li>Find a dungeon entrance and check its entry requirements.</li><li>Choose <strong>Solo</strong> to start on your own, or <strong>Party</strong> to invite nearby players. The leader starts after people accept.</li><li>Defeat the enemies in a room to open the next gate. If you need to leave, use an exit station between rooms.</li><li>Claim your personal rewards from the caches or boss vault. Other party members have their own claims.</li></ol>');
+  body+=section('Dungeoneering and progression','<p>Dungeoneering is the skill tied to dungeon runs. The Atlas groups encounters into tiers, from introductory routes to harder fights. Different dungeons can have different entry levels, enemies and rewards. Tier is a difficulty label, not a minimum level. We’ll list exact requirements once they’re confirmed.</p><p>New dungeons and updates will appear here as they’re verified. Staging-tested entries are not a promise of public beta access or final loot.</p>'+(dungeonSkill?button(actualSkill(dungeonSkill),'See the Dungeoneering skill'):''));
+  body+=section('Pick a dungeon',table(['Dungeon','Tier','Minimum level','Status'],dungeons.map((e,i)=>['<a href="'+c.href+key(e)+'/">'+a(e)+'</a>',a(i+2),'Not confirmed',badge('Tested in staging')])));
   for(const [i,n] of dungeons.entries())detail(c,c.href+key(n)+'/',n,'Atlas dungeon · Tier '+(i+2),' <p>'+badge('Tested in staging')+'</p><p>Use the normal entrance to choose Solo or Party. The encounter gates and personal cache path are in staging. Final drops and public availability are not confirmed.</p>'+section('Related guide',button('/codex/exploration/','Exploration')),{status:'Tested in staging'});
  }
  const related={

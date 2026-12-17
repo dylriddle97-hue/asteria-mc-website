@@ -16,9 +16,6 @@
 .winter-page{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 5%,#21342f 0,transparent 50rem)}
 .winter-page>.wrap{position:relative;z-index:1}
 .winter-hero{position:relative;padding-top:clamp(3.5rem,6vw,5rem)}
-.winter-control{position:absolute;inset-block-start:.65rem;inset-inline-end:0;display:inline-flex;gap:.5rem;align-items:center;min-height:2.5rem;padding:.1rem .55rem;color:#ddd7c5;background:#111b17;border:1px solid #59655c;border-radius:.3rem;font-size:.84rem;cursor:pointer;z-index:2}
-.winter-control input{width:1rem;height:1rem;accent-color:#e7c683}
-.winter-control:focus-within{outline:2px solid #e7c683;outline-offset:3px}
 .winter-air{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.85}
 .winter-air span{position:absolute;inset:-220px 0 0;will-change:transform;animation:winterfall 21s linear infinite}
 .winter-air span:nth-child(1){background-image:radial-gradient(circle at 36px 21px,#f1f7f4 0 1px,transparent 1.6px),radial-gradient(circle at 134px 151px,#c0d8ce 0 1px,transparent 1.5px);background-size:179px 220px;opacity:.36}
@@ -28,7 +25,6 @@
 @keyframes wintermid{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(12px,90px,0)}100%{transform:translate3d(0,180px,0)}}
 @keyframes winternear{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-15px,92.5px,0)}100%{transform:translate3d(0,185px,0)}}
 .winter-air span:nth-child(2){animation-name:wintermid}.winter-air span:nth-child(3){animation-name:winternear}
-.winter-page:has([data-snow]:not(:checked)) .winter-air{display:none}
 .winter-discover .intro{padding-top:4rem}
 .realm-explorer{border-block:1px solid #425447;padding:clamp(1.6rem,5vw,3rem) 0}
 .realm-explorer-intro{padding-left:1rem;border-left:3px solid #b39660;margin-bottom:1.15rem}
@@ -49,7 +45,7 @@
 .realm-path figure .plate{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101813;border:1px solid #373f35;border-radius:.25rem}
 .realm-path figcaption{margin-top:.4rem;color:#c8cbbd;font-size:.78rem}
 @media(max-width:730px){.realm-path{grid-template-columns:1fr}.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.winter-hero{padding-top:3.4rem}}
-@media(prefers-reduced-motion:reduce){.winter-air,.winter-control{display:none}}
+@media(prefers-reduced-motion:reduce){.winter-air{display:none}}
 
 .realm-dispatch{padding-block:clamp(1.6rem,4vw,2.8rem);border-top:1px solid #425447}
 .realm-dispatch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -139,3 +135,24 @@
 .realm-art-piece a{display:inline-flex;align-items:center;min-height:2.75rem}
 .realm-art-piece a:focus-visible{outline-offset:1px}
 @media(max-width:580px){.realm-art-layout{grid-template-columns:minmax(0,1fr)}}
+
+/* Official monogram paired with the original isolated Asteria lettering. */
+.word.nav-monogram{display:inline-flex;gap:.32rem;flex:none}
+.word.nav-monogram .nav-lettering{width:8.25rem;height:auto;flex:none}
+@media(max-width:1060px){.word.nav-monogram .nav-lettering{width:7rem}}
+@media(max-width:580px){.word.nav-monogram{gap:.26rem}.word.nav-monogram .nav-lettering{width:clamp(5.8rem,27vw,7.15rem)}}
+@media(max-width:360px){.word.nav-monogram .nav-lettering{width:4.5rem}.navwrap{gap:.32rem}}
+
+/* Two featured guides, with the rest of the Codex one click away. */
+.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field-route-index{margin-top:clamp(1.35rem,3vw,2.15rem)}
+.field-route-index>h3{margin:0 0 .65rem;font-size:clamp(1.35rem,3vw,1.75rem)}
+.field-route-index>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(.75rem,3vw,2.1rem);margin:0;padding:0;list-style:none}
+.field-route-index>ul>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.75rem;padding:.85rem 0;border-top:1px solid #425447}
+.field-route-index h4,.field-route-index p{margin:0 0 .2rem}
+.field-route-index h4{font-size:1.06rem}
+.field-route-index .realm-emblem{width:2rem;height:2rem;object-fit:contain;image-rendering:pixelated}
+.field-route-links{display:flex;flex-wrap:wrap;gap:0 1rem;margin:.15rem 0 0;padding:0;list-style:none}
+.field-route-links a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.18em}
+.field-route-index .field-route-all{margin:.55rem 0 0}
+@media(max-width:700px){.field-route-index>ul{grid-template-columns:1fr}}

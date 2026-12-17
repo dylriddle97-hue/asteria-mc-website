@@ -141,3 +141,4 @@
 .word.nav-monogram .nav-lettering{width:8.25rem;height:auto;flex:none}
 @media(max-width:1060px){.word.nav-monogram .nav-lettering{width:7rem}}
 @media(max-width:580px){.word.nav-monogram{gap:.26rem}.word.nav-monogram .nav-lettering{width:clamp(5.8rem,27vw,7.15rem)}}
+@media(max-width:360px){.word.nav-monogram .nav-lettering{width:4.5rem}.navwrap{gap:.32rem}}

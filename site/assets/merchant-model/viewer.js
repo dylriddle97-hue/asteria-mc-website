@@ -1,6 +1,6 @@
 /* Local, dependency-free 3D Minecraft skin previews. No third-party network requests. */
-const roles={banker:"Banker",farmer:"Farmer",fisher:"Fisher",miner:"Miner"};
-// Entries are restricted to verified active NPC textures. Keep credentials, signed skin values
+const roles={banker:"Banker",farmer:"Farmer",fisher:"Fisher",miner:"Miner",florist:"Florist",dyer:"Dyer",baker:"Baker",blacksmith:"Blacksmith",alchemist:"Alchemist",auctioneer:"Auctioneer",broker:"Broker",courier:"Courier",guide:"Guide"};
+// Entries are restricted to verified active NPC or owner-provided planned skin textures. Keep credentials, signed skin values
 // and personal player identity out of this manifest.
 const manifestPath=new URL("./skins.json",import.meta.url);
 let manifestPromise;
@@ -36,7 +36,7 @@ function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image
 function mountModel(host,role,skin,info){
  let yaw=-.56,pitch=-.10,drag=null,frame=0;
  const figure=make("figure","merchant-portrait"),area=make("div","merchant-portrait-stage"),canvas=make("canvas","merchant-portrait-canvas");
- canvas.width=256;canvas.height=300;canvas.setAttribute("role","img");canvas.setAttribute("aria-label",roles[role]+" in-game appearance, interactive 3D Minecraft character");canvas.tabIndex=0;canvas.setAttribute("aria-describedby","merchant-model-tip-"+role);
+ canvas.width=256;canvas.height=300;canvas.setAttribute("role","img");canvas.setAttribute("aria-label",roles[role]+(info.status==="planned"?" planned skin, not installed in-game":" in-game appearance")+", interactive 3D Minecraft character");canvas.tabIndex=0;canvas.setAttribute("aria-describedby","merchant-model-tip-"+role);
  const help=make("p","merchant-portrait-tip","Drag or use arrow keys to rotate.");help.id="merchant-model-tip-"+role;
  const controls=make("div","merchant-portrait-controls");
  const left=make("button","merchant-portrait-button","↶"),reset=make("button","merchant-portrait-button","Reset"),right=make("button","merchant-portrait-button","↷");
@@ -71,7 +71,7 @@ function mountModel(host,role,skin,info){
 export async function mountMerchantModel(host){
  if(!host||host.dataset.merchantMounted)return;host.dataset.merchantMounted="1";const role=host.dataset.merchantModel;
  if(!Object.hasOwn(roles,role))return;
- try{const info=(await manifest())[role];if(!info||info.verified!==true||!["classic","slim"].includes(info.model))throw Error("unverified");
+ try{const info=(await manifest())[role];if(!info||info.verified!==true||!["live","planned"].includes(info.status)||!["classic","slim"].includes(info.model))throw Error("unverified");
   // Do not interpolate any manifest-supplied URL. Use only known same-origin role filenames.
   const skin=await loadImage(new URL("./"+role+".png",import.meta.url));
   if(skin.width!==64||skin.height!==64)throw Error("unsupported skin");

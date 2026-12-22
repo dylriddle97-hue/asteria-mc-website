@@ -20,3 +20,15 @@
 .merchant-ident-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0}.merchant-ident-grid article{min-width:0}.merchant-ident-grid h3{text-align:center;margin:.4rem 0 .6rem}.merchant-ident-banker{border:1px solid #657084;background:#182334;border-radius:.7rem;padding:1rem;color:#e5edf5}.merchant-ident-banker h3{color:#efce8c}.merchant-ident-banker p{color:#d4dfeb}.merchant-ident-banker .eyebrow{color:#efce8c}
 @media(max-width:690px){.merchant-ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:490px){.merchant-ident-grid{grid-template-columns:1fr}.merchant-ident-grid .merchant-preview{max-width:260px;margin-inline:auto}}
+
+/* Shared Asteria palette; upcoming characters are explicitly identified. */
+.merchant-portrait{background:radial-gradient(ellipse at 50% 68%,#344235 0%,#1b2b22 58%,#132018 100%);border-color:#52634f;color:#f1eadb}
+.merchant-portrait-controls button.merchant-portrait-button{background:#25362a;border-color:#64745f;color:#f1eadb}.merchant-portrait-controls button:hover{background:#394837;border-color:#e2c484}
+.merchant-portrait-tip,.merchant-portrait-unavailable{color:#c2c8bb}.merchant-ident-banker{background:#192620;border-color:#435346;color:#f1eadb}.merchant-ident-banker p{color:#c2c8bb}
+.merchant-roster-intro{color:var(--muted,#bec9bf);margin:.5rem 0 1.1rem}
+.merchant-roster-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px solid #435346;padding-top:1.15rem;margin-top:1.65rem}.merchant-roster-heading h3{margin:0;font-size:1.55rem}.merchant-roster-heading p{margin:0;font-size:.88rem;color:#bec9bf}
+.merchant-ident-grid h4{font-family:Georgia,serif;font-size:1.13rem;text-align:center;color:#f1eadb;margin:.3rem 0 .2rem}
+.merchant-ident-grid article{text-align:center}.merchant-status{display:inline-block;font:650 .73rem system-ui;color:#a9d699;border:1px solid #678260;background:#233628;border-radius:1.25rem;padding:.3rem .55rem;margin:0 0 .6rem}.merchant-status.planned{color:#e2c484;border-color:#908055;background:#382f1f}
+.merchant-roster-note{color:#c2c8bb;font-size:.87rem;margin:.75rem 0}.merchant-ident-grid .merchant-preview{margin-bottom:.2rem}
+.merchant-gallery-nav{display:flex;gap:.55rem;flex-wrap:wrap;margin:.9rem 0 1.2rem}.merchant-gallery-nav a{font-size:.86rem;color:#e2c484;border:1px solid #52634f;border-radius:.35rem;padding:.4rem .7rem;text-decoration:none}
+@media(min-width:360px) and (max-width:490px){.merchant-ident-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.merchant-ident-grid .merchant-portrait{padding:.35rem}.merchant-ident-grid .merchant-portrait-stage{min-height:120px}.merchant-ident-grid .merchant-portrait-controls{gap:.18rem}.merchant-ident-grid .merchant-portrait-controls button.merchant-portrait-button{min-width:32px;min-height:44px;padding:.32rem;font-size:.75rem}.merchant-ident-grid .merchant-portrait-tip{font-size:.72rem}}

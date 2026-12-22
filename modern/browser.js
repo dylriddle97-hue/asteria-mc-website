@@ -1,3 +1,4 @@
+import './stats-browser.js';
 const by=(s)=>document.querySelector(s);
 const set=(s,t)=>{for(const e of document.querySelectorAll(s))e.textContent=t;};
 const nav=by('.nav-toggle');

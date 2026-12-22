@@ -35,3 +35,14 @@ test('read-only Codex data routes map to known static files',async()=>{
  }
  const head=await dispatch(req('/api/v1/health','HEAD'));assert.equal(head.status,200);assert.equal(await head.text(),'');
 });
+
+test('stats proxy is read-only, validates query and strips private upstream fields',async()=>{
+ const num={play_ticks:1200,player_kills:2,deaths:0,mob_kills:9,blocks_mined:120,blocks_placed:11};
+ const fixture={status:'available',totals:{...num,players:1,updated:2000000000,bank:100},rows:[{...num,rank:1,username:'TestPlayer',uuid:'private',bank:999}],history:[{...num,day:23000,players:1,inventory:'private'}],hasMore:false,secret:'private'};
+ const r=await dispatch(req('/api/v1/stats?metric=deaths&q=Test&page=0'),{},async u=>{assert.equal(u,'https://atlas.asteriamc.com/api/public/stats?metric=deaths&q=Test&page=0');return Response.json(fixture)});
+ assert.equal(r.status,200);const data=await r.json();assert.equal(data.rows[0].username,'TestPlayer');for(const key of ['bank','uuid','inventory','secret'])assert.equal(JSON.stringify(data).includes(key),false);
+ assert.equal((await dispatch(req('/api/v1/stats?metric=bank'),{},()=>{throw Error('should not fetch')})).status,400);
+ assert.equal((await dispatch(req('/api/v1/stats','POST'))).status,405);
+ assert.equal((await dispatch(req('/api/v1/stats'),{},async()=>Response.json({status:'available'}))).status,503);
+ assert.equal((await dispatch(req('/api/v1/stats'),{},async()=>new Response('',{status:404}))).status,503);
+});

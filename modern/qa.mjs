@@ -6,7 +6,7 @@ const {chromium}=load(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL??'http://127.0.0.1:8457';
 fs.mkdirSync('qa-output',{recursive:true});
 const actualRoutes=JSON.parse(fs.readFileSync('dist/data/page-inventory.json','utf8'));
-const urls=['/','/discover/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/leaderboards/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/community/'];
+const urls=['/','/discover/','/archive/','/players/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/leaderboards/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/community/'];
 const summary={checks:[],layouts:[],errors:[],lcp:[],axe:[],crawled:0};
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const failures=[];
@@ -32,12 +32,17 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  await p.goto(base+'/');
  if(label==='mobile'){
   await p.getByRole('button',{name:'Menu',exact:true}).click();
-  await p.locator('#main-nav').getByRole('link',{name:'Codex',exact:true}).waitFor();
+  await p.locator('#main-nav').getByRole('link',{name:'Codex archive',exact:true}).waitFor();
   await p.keyboard.press('Escape');
   check(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='false','Mobile menu does not close on Escape');
  }
- await p.getByRole('button',{name:'Copy address'}).click();
+ await p.locator('.hero').getByRole('button',{name:'Copy address'}).click();
  const copied=await p.evaluate(()=>navigator.clipboard.readText());check(copied==='play.asteriamc.com',label+' copy address');
+ await p.getByRole('region',{name:'Enter Asteria'}).getByRole('button',{name:'Copy address'}).click();
+ check(await p.evaluate(()=>navigator.clipboard.readText())==='play.asteriamc.com',label+' second copy address');
+ check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/"]').count()===1,label+' Atlas link');
+ check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/player.html"]').count()===1,label+' My Account link');
+ check(await p.locator('main .realm-feature-grid > li').count()===7,label+' SMP feature list');
  await p.goto(base+'/codex/');
  await p.getByRole('searchbox').fill('Rush Basket');await p.getByRole('button',{name:'Search',exact:true}).click();
  await p.locator('#codex-results').getByRole('link',{name:'Emberbank Rush Basket'}).waitFor();
@@ -45,9 +50,9 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  check(await p.getByRole('heading',{name:'Emberbank Rush Basket',exact:true}).isVisible(),label+' recipe navigation');
  await p.goto(base+'/codex/?q=wont-match-123');await p.getByText('No matching entries.',{exact:false}).waitFor();
  await p.goto(base+'/marketplace/');
- await p.getByRole('searchbox').fill('glass');await p.getByRole('button',{name:'Apply filters'}).click();
- check(new URL(p.url()).searchParams.get('q')==='glass',label+' market filters not encoded');
- await p.getByText('Your filters were kept.',{exact:false}).waitFor();
+ check(await p.getByText('There are no live listings', {exact:false}).isVisible(),label+' market status missing');
+ check(await p.locator('input[type=search]').count()===0,label+' misleading marketplace search');
+ await p.goto(base+'/players/');check(await p.getByRole('link',{name:'Open My Account'}).getAttribute('href')==='https://atlas.asteriamc.com/player.html',label+' wrong private account link');
  await p.goto(base+'/#rankings');await p.waitForURL('**/leaderboards/');
  await context.close();
 }

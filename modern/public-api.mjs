@@ -12,12 +12,29 @@ async function readStatus(fetcher){
   return json({status:'available',address,online:body.online,players:body.online?count:null,version:body.online&&typeof body.version?.name_clean==='string'?body.version.name_clean.slice(0,80):null,observedAt:new Date().toISOString()},200,'public, max-age=20');
  }catch{return unavailable('The server status provider could not be reached.');}
 }
+
+const statKeys=['play_ticks','player_kills','deaths','mob_kills','blocks_mined','blocks_placed'];
+const whole=n=>Number.isSafeInteger(n)&&n>=0;
+function cleanMetrics(row){if(!row||!statKeys.every(k=>whole(row[k])))return null;return Object.fromEntries(statKeys.map(k=>[k,row[k]]));}
+function cleanStats(data,metric,page){
+ if(data?.status!=='available'||!whole(data.totals?.players)||!(data.totals.updated===null||whole(data.totals.updated))||!Array.isArray(data.rows)||data.rows.length>50||!Array.isArray(data.history)||data.history.length>30||typeof data.hasMore!=='boolean')return null;
+ const totals=cleanMetrics(data.totals);if(!totals)return null;
+ const rows=[];for(const row of data.rows){const v=cleanMetrics(row);if(!v||typeof row.username!=='string'||!/^[A-Za-z0-9_]{3,16}$/.test(row.username)||!whole(row.rank)||row.rank===0)return null;rows.push({username:row.username,rank:row.rank,...v});}
+ const history=[];for(const point of data.history){const v=cleanMetrics(point);if(!v||!whole(point.players)||!whole(point.day))return null;history.push({day:point.day,players:point.players,...v});}
+ return json({status:'available',totals:{players:data.totals.players,updated:data.totals.updated,...totals},rows,history,hasMore:data.hasMore,metric,page});
+}
+
 export async function dispatch(request, env={}, fetcher=fetch){
  const u=new URL(request.url); const path=u.pathname.replace(/\/$/,'');
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
  if(u.search.length>512)return bad('Query is too long.',414);
  let r;
  if(path==='/api/v1/status'||path==='/api/status')r=await readStatus(fetcher);
+ else if(path==='/api/v1/stats'){
+  const metric=u.searchParams.get('metric')||'play_ticks',q=u.searchParams.get('q')||'',page=u.searchParams.get('page')||'0';
+  if(!['play_ticks','player_kills','deaths','mob_kills','blocks_mined','blocks_placed'].includes(metric)||!/^\w{0,16}$/.test(q)||!/^\d{1,5}$/.test(page)||Number(page)>10000)r=bad('Invalid stats filters.');
+  else try{const upstream=await fetcher('https://atlas.asteriamc.com/api/public/stats?'+new URLSearchParams({metric,q,page}),{headers:{accept:'application/json'},signal:AbortSignal.timeout(5000),redirect:'error'}); if(!upstream.ok)r=unavailable('The statistics feed is not connected yet.');else {const data=await upstream.json();r=cleanStats(data,metric,Number(page))||unavailable('The statistics feed returned no records.');}}catch{r=unavailable('The statistics feed is not connected yet.');}
+ }
  else if(path==='/api/v1/health')r=json({status:'available',publicPlayerFeed:false,marketplaceFeed:false,storeConfigured:false});
  else if(/^\/api\/v1\/(skills|items|dungeons)$/.test(path)&&env.ASSETS)r=await env.ASSETS.fetch(new Request(new URL('/data/'+path.split('/').at(-1)+'.json',u),{method:request.method}));
  else if(path.startsWith('/api/v1/players/')){

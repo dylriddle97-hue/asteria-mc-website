@@ -34,7 +34,7 @@ function render(data){
  $('stats-stamp').textContent=data.totals.updated?'Last sync: '+new Date(data.totals.updated*1000).toLocaleString():'No players have shared records yet';
  chart(data.history||[]);const table=$('stats-table'),body=table.tBodies[0];body.replaceChildren();$('stats-value-label').textContent=labels[selected];
  for(const row of data.rows){const tr=document.createElement('tr');const rank=document.createElement('td'),r=document.createElement('span');r.className='stats-rank';r.dataset.rank=String(row.rank);r.textContent='#'+row.rank;rank.append(r);const name=document.createElement('td');name.className='stats-name';name.textContent=row.username;const value=document.createElement('td');value.textContent=format(selected,row[selected]);const action=document.createElement('td'),btn=document.createElement('button');btn.className='stats-view';btn.textContent='View';btn.setAttribute('aria-label','View '+row.username+' record');btn.onclick=()=>player(row);action.append(btn);tr.append(rank,name,value,action);body.append(tr)}
- table.hidden=!data.rows.length;$('stats-table-state').textContent=data.rows.length?data.rows.length+' public records on this page':q?'No matching public player.':'No public records yet. Players can opt in using /atlas statson.';
+ table.hidden=!data.rows.length;$('stats-table-state').textContent=data.rows.length?data.rows.length+' public records on this page':q?'No matching public player.':'No public records yet. Results appear automatically as players join and sync.';
  $('stats-prev').disabled=page===0;$('stats-next').disabled=!data.hasMore;$('stats-page').textContent='Page '+(page+1);
 }
 async function load(){

@@ -2,8 +2,8 @@ import {dispatch} from './public-api.mjs';
 
 const canonicalHost = 'asteriamc.com';
 const moved = new Map(Object.entries({
-  '/world':'/discover/', '/rankings':'/leaderboards/', '/treasury':'/store/',
-  '/account':'/players/', '/systems':'/codex/crafting/', '/armory':'/codex/weapons-and-armor/'
+  '/world':'https://atlas.asteriamc.com/', '/rankings':'/leaderboards/', '/treasury':'/store/',
+  '/account':'https://atlas.asteriamc.com/?view=account', '/players':'https://atlas.asteriamc.com/?view=account', '/players/profile':'https://atlas.asteriamc.com/?view=account', '/systems':'/codex/crafting/', '/armory':'/codex/weapons-and-armor/'
 }));
 
 export default {async fetch(request, env) {

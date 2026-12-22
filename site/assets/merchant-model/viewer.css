@@ -1,0 +1,22 @@
+.merchant-preview{min-width:0;max-width:100%;margin:0 0 1rem}
+.merchant-portrait{margin:0;background:radial-gradient(ellipse at 50% 72%,#263449 0%,#142132 58%,#0e1725 100%);border:1px solid #657084;border-radius:.7rem;padding:.8rem;max-width:100%;text-align:center;color:#e5edf5}
+.merchant-portrait-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:200px}
+.merchant-portrait-stage:after{content:"";pointer-events:none;position:absolute;bottom:9%;left:18%;right:18%;height:12%;border-radius:50%;background:#080d1680;filter:blur(7px)}
+.merchant-portrait-canvas{position:relative;z-index:1;display:block;width:min(100%,220px);height:auto;aspect-ratio:256/300;image-rendering:pixelated;cursor:grab;touch-action:pan-y;outline-offset:3px}
+.merchant-portrait-canvas.dragging{cursor:grabbing}
+.merchant-portrait-canvas:focus-visible,.merchant-portrait-button:focus-visible{outline:2px solid #f8cc80;outline-offset:3px}
+.merchant-portrait-controls{display:flex;justify-content:center;align-items:center;gap:.4rem;margin:.35rem 0 .2rem}
+.merchant-portrait-controls button.merchant-portrait-button{min-width:44px;min-height:44px;margin:0;padding:.35rem .65rem;line-height:1;border:1px solid #8695a7;background:#26364b;color:#fff;border-radius:.35rem;font:inherit;cursor:pointer}
+.merchant-portrait-controls button:hover{background:#40536d}
+.merchant-portrait-tip,.merchant-portrait-unavailable{font-size:.85rem;line-height:1.45;color:#d4dfeb;margin:.5rem 0 0;text-align:center}
+.merchant-portrait-unavailable{padding:.75rem;border:1px dashed #7e8ca0;border-radius:.4rem}
+.merchant-group .merchant-preview{max-width:260px}
+.merchant-group .merchant-body{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:1rem;align-items:start}
+@media(max-width:720px){.merchant-group .merchant-body{grid-template-columns:1fr}.merchant-group .merchant-preview{max-width:260px;margin-inline:auto}}
+
+.merchant-banker{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);align-items:center;gap:1.2rem;margin-top:1.25rem}.merchant-banker .merchant-preview{margin:0}
+@media(max-width:620px){.merchant-banker{grid-template-columns:1fr}.merchant-banker .merchant-preview{max-width:260px;margin-inline:auto}}
+
+.merchant-ident-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:1.25rem 0}.merchant-ident-grid article{min-width:0}.merchant-ident-grid h3{text-align:center;margin:.4rem 0 .6rem}.merchant-ident-banker{border:1px solid #657084;background:#182334;border-radius:.7rem;padding:1rem;color:#e5edf5}.merchant-ident-banker h3{color:#efce8c}.merchant-ident-banker p{color:#d4dfeb}.merchant-ident-banker .eyebrow{color:#efce8c}
+@media(max-width:690px){.merchant-ident-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:490px){.merchant-ident-grid{grid-template-columns:1fr}.merchant-ident-grid .merchant-preview{max-width:260px;margin-inline:auto}}

@@ -1,0 +1,22 @@
+{
+  "banker": {
+    "verified": true,
+    "model": "classic",
+    "sha256": "5a28011c66652c343b1de1a28b085122b6a305bc1557fc966701ca2e08c13ba1"
+  },
+  "farmer": {
+    "verified": true,
+    "model": "classic",
+    "sha256": "abc01fbe855411784499003acdd6238d5c48b26a22d9443dacbfdd9469f3e5a9"
+  },
+  "fisher": {
+    "verified": true,
+    "model": "classic",
+    "sha256": "c295b4706d9612168bf43e923d4bc47c4b013700c8f2fe475ffdf93933ccf8dc"
+  },
+  "miner": {
+    "verified": true,
+    "model": "classic",
+    "sha256": "07d8a5d0fcc6c57b068627f722fc19bff9ef199610d252cfb03565541bc63d94"
+  }
+}

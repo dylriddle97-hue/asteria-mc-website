@@ -46,3 +46,11 @@ test('stats proxy is read-only, validates query and strips private upstream fiel
  assert.equal((await dispatch(req('/api/v1/stats'),{},async()=>Response.json({status:'available'}))).status,503);
  assert.equal((await dispatch(req('/api/v1/stats'),{},async()=>new Response('',{status:404}))).status,503);
 });
+
+test('service binding only reads exact public route and does not forward authentication',async()=>{
+ const req=new Request('https://asteriamc.com/api/v1/stats?metric=player_kills&q=Example&page=1',{headers:{Cookie:'secret',Authorization:'Bearer private'}});
+ let called=0;
+ const totals={players:0,updated:null,play_ticks:0,player_kills:0,deaths:0,mob_kills:0,blocks_mined:0,blocks_placed:0};
+ const r=await dispatch(req,{ATLAS_STATS:{fetch:async r=>{called++;assert.equal(r.url,'https://atlas.asteriamc.com/api/public/stats?metric=player_kills&q=Example&page=1');assert.equal(r.method,'GET');assert.equal(r.headers.get('cookie'),null);assert.equal(r.headers.get('authorization'),null);return Response.json({status:'available',totals,rows:[],history:[],hasMore:false})}}},()=>{throw Error('Unexpected public fetch')});
+ assert.equal(r.status,200);assert.equal(called,1);assert.equal((await r.json()).totals.players,0);
+});

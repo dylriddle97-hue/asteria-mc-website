@@ -1,14 +1,14 @@
 import {dispatch} from './public-api.mjs';
 
 const canonicalHost = 'asteriamc.com';
-// NPC skin artwork has one authoritative copy on the existing Atlas Worker.
- // This allowlist exposes only the four verified public textures, never API data,
- // cookies, coordinates, signed profiles, or user-uploaded content.
+// The four owner-approved R11 designs are bundled as exact public static PNGs.
+// The nine unchanged designs retain the existing Atlas artwork proxy. No API data,
+// cookies, coordinates, signed profiles or player uploads are forwarded.
 const skinDigests = Object.freeze({
- 'banker.png':'5a28011c66652c343b1de1a28b085122b6a305bc1557fc966701ca2e08c13ba1',
- 'farmer.png':'abc01fbe855411784499003acdd6238d5c48b26a22d9443dacbfdd9469f3e5a9',
- 'fisher.png':'c295b4706d9612168bf43e923d4bc47c4b013700c8f2fe475ffdf93933ccf8dc',
- 'miner.png':'07d8a5d0fcc6c57b068627f722fc19bff9ef199610d252cfb03565541bc63d94',
+ 'banker.png':'c7f6256c4ca6c5dddd9eb5b200e6b42d138b11234ee59e98d7392daddd47ff11',
+ 'farmer.png':'4e8db2eed49ece5e5c0694bc453f59285602b9c4caacbcb63a559700f9899dc2',
+ 'fisher.png':'6bce06bc3eaf9f4275e6dd1e1d38440de4253854df90b131ad2547ee5c4c4096',
+ 'miner.png':'9b57163d214e10e8a9037dbb3e4fb3ab37f3dfa1607da529714a7acf6cfa8054',
  'florist.png':'3314f43dfcbc099c43fe5cbeea1e5dc3084f4cb1f5e0dcc2b0799d13aee9d75a',
  'dyer.png':'998231e8839bf77d4e2af953f3c40196d7e5122dab870a532d9662434eeb39af',
  'baker.png':'46ca2e5b38a80927d6425e2bdb1b0f17a38f26062d4b03d44f9fca99377c9e49',
@@ -19,11 +19,16 @@ const skinDigests = Object.freeze({
  'courier.png':'6bc09624e6937f187744b24b01ae34f02ccedf5df8b709f6b3454d896782cdcd',
  'guide.png':'60dda6529217bdd47b0a61237274c510a979fe98b9b03a763d2496380c415fe5'
 });
+const locallyBundled = new Set(['banker.png','farmer.png','fisher.png','miner.png']);
 async function publicMerchantSkin(request,env,path){
  const name=path.slice('/assets/merchant-model/'.length),failed=()=>new Response(null,{status:503,headers:{'Cache-Control':'no-store'}});
- if(!Object.hasOwn(skinDigests,name)||!env.ATLAS_STATS)return failed();
+ if(!Object.hasOwn(skinDigests,name))return failed();
  try{
-  const upstream=await env.ATLAS_STATS.fetch(new Request('https://atlas.asteriamc.com/merchant-model/'+name,{headers:{accept:'image/png'}}));
+  // Only fixed names from the allowlist, and never copy request headers or query strings.
+  const local=locallyBundled.has(name),binding=local?env.ASSETS:env.ATLAS_STATS;
+  if(!binding)return failed();
+  const assetURL=local?'https://asteriamc.com/assets/merchant-model/'+name:'https://atlas.asteriamc.com/merchant-model/'+name;
+  const upstream=await binding.fetch(new Request(assetURL,{headers:{accept:'image/png'}}));
   if(!upstream.ok||!upstream.headers.get('content-type')?.startsWith('image/png'))return failed();
   const bytes=await upstream.arrayBuffer();if(bytes.byteLength>8192)return failed();
   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');

@@ -36,7 +36,7 @@ function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image
 function mountModel(host,role,skin,info){
  let yaw=-.56,pitch=-.10,drag=null,frame=0;
  const figure=make("figure","merchant-portrait"),area=make("div","merchant-portrait-stage"),canvas=make("canvas","merchant-portrait-canvas");
- canvas.width=256;canvas.height=300;canvas.setAttribute("role","img");canvas.setAttribute("aria-label",roles[role]+(info.status==="planned"?" planned skin, not installed in-game":" in-game appearance")+", interactive 3D Minecraft character");canvas.tabIndex=0;canvas.setAttribute("aria-describedby","merchant-model-tip-"+role);
+ canvas.width=256;canvas.height=300;canvas.setAttribute("role","img");canvas.setAttribute("aria-label",roles[role]+(info.status==="planned"?" planned skin, not installed in-game":info.appearance==="updated-design"?" updated skin design preview; in-game installation may differ":" in-game appearance")+", interactive 3D Minecraft character");canvas.tabIndex=0;canvas.setAttribute("aria-describedby","merchant-model-tip-"+role);
  const help=make("p","merchant-portrait-tip","Drag or use arrow keys to rotate.");help.id="merchant-model-tip-"+role;
  const controls=make("div","merchant-portrait-controls");
  const left=make("button","merchant-portrait-button","↶"),reset=make("button","merchant-portrait-button","Reset"),right=make("button","merchant-portrait-button","↷");

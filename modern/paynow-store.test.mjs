@@ -61,3 +61,10 @@ test('third party checkout URLs and upstream failures are sanitized',async()=>{
  const failed=await storeDispatch(get(),env,async()=>new Response('sensitive',{status:500}));
  assert.equal(failed.status,503);assert.ok(!(await failed.text()).includes('sensitive'));
 });
+
+test('provider diagnostic exposes only safe HTTP category, never provider body',async()=>{
+ const denied=await storeDispatch(get(),env,async()=>new Response('private response material',{status:403}));
+ assert.deepEqual(await denied.json(),{state:'unavailable',products:[],diagnostic:'paynow_http_403'});
+ const unreachable=await storeDispatch(get(),env,async()=>{throw Error('private network error');});
+ assert.deepEqual(await unreachable.json(),{state:'unavailable',products:[],diagnostic:'provider_connection_or_response'});
+});

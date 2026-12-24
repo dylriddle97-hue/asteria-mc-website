@@ -1,3 +1,4 @@
+import {storeDispatch} from './paynow-store.mjs';
 import {dispatch} from './public-api.mjs';
 
 const canonicalHost = 'asteriamc.com';
@@ -42,7 +43,8 @@ export default {async fetch(request, env) {
   const preview = url.hostname !== canonicalHost;
   const path = url.pathname.replace(/\/$/, '');
   let result;
-  if (url.pathname.startsWith('/api/')) result = await dispatch(request, env);
+  if (url.pathname.startsWith('/api/store/')) result = await storeDispatch(request,env);
+  else if (url.pathname.startsWith('/api/')) result = await dispatch(request, env);
   else if (!['GET','HEAD'].includes(request.method)) {
     result = new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
   } else if (/^\/assets\/merchant-model\/(banker|farmer|fisher|miner|florist|dyer|baker|blacksmith|alchemist|auctioneer|broker|courier|guide)\.png$/.test(url.pathname)) {

@@ -15,7 +15,7 @@ async function callPayNow(env,req,path,{method='GET',authorization,body,fetcher=
  if(country&&/^[A-Z]{2}$/.test(country))headers['x-paynow-customer-countrycode']=country;
  if(body){headers['Content-Type']='application/json';}
  const r=await fetcher(api+path,{method,headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(12000)});
- if(!r.ok)throw new Error('PayNow request failed');
+ if(!r.ok){const failure=new Error('PayNow request failed');failure.upstreamStatus=r.status;throw failure;}
  return r.json();
 }
 function imageUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&(/(^|\.)paynow\.(gg|store)$/.test(u.hostname))?u.href:null;}catch{return null;}}
@@ -39,7 +39,7 @@ export async function storeDispatch(req,env,fetcher=fetch){
   if(!configured(env))return reply({state:'setup',products:[]});
   try{const entries=await catalog(env,req,fetcher);
     return reply({state:enabled(env,req)?'available':'review',products:entries.map(({game,...p})=>p)});
-  }catch{return reply({state:'unavailable',products:[]},503);}
+  }catch(e){const code=Number.isInteger(e?.upstreamStatus)&&e.upstreamStatus>=400&&e.upstreamStatus<=599?e.upstreamStatus:null;return reply({state:'unavailable',products:[],diagnostic:code?'paynow_http_'+code:'provider_connection_or_response'},503);}
  }
  if(path!=='/api/store/checkout'||req.method!=='POST')return reply({error:'Not found'},404);
  if(!configured(env)||!enabled(env,req))return reply({error:'Checkout is not open yet.'},503);

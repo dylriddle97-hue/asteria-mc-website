@@ -397,7 +397,7 @@
 
 /* Owner-approved illustrated v5 homepage and exact R-counter restoration. */
 .portal-home .brand-icon{display:inline-block;flex:none;vertical-align:middle;width:1.25rem;height:1.25rem;color:var(--gold)}
-/* Bagel-inspired information architecture, original Asteria art and identity.
+/* Original Asteria art and identity.
    All illustration and labels are custom or drawn from existing approved assets. */
 .portal-home{background:radial-gradient(ellipse at 50% 0,#213b30,transparent 45rem),#101a15}
 .portal-wrap{padding-top:clamp(1.2rem,3vw,2.8rem);max-width:73rem}

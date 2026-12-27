@@ -3,6 +3,8 @@ main = "modern/production-worker.mjs"
 compatibility_date = "2026-12-15"
 compatibility_flags = ["global_fetch_strictly_public"]
 preview_urls = true
+# Store settings are kept in Cloudflare, not here. Without this, a deploy removes them.
+keep_vars = true
 
 [build]
 command = "bash modern/release-build.sh"

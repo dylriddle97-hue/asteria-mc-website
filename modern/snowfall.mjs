@@ -1,25 +1,13 @@
-// A local-only preference; default decorative motion is available only with a working toggle.
+// Decorative entrance only. No new preference or sign-in UI; honor the legacy
+// local opt-out and OS reduced-motion setting. Never animate for five seconds.
 const key='asteria:snowfall';
 export function setupSnowfall(doc,win){
- const home=doc.querySelector('.winter-page'),toggle=doc.querySelector('[data-snow-toggle]');
- const state=toggle?.querySelector('[data-snow-state]');
- if(!home||!toggle||!state)return;
+ const home=doc.querySelector('.winter-page');
+ if(!home)return;
  const reduced=win.matchMedia('(prefers-reduced-motion: reduce)');
- let wanted=true;
+ let wanted=true,finished=false;
  try{wanted=win.localStorage.getItem(key)!=='off';}catch{}
- function render(){
-  const active=wanted&&!reduced.matches;
-  home.dataset.snowfall=active?'on':'off';
-  toggle.hidden=reduced.matches;
-  toggle.setAttribute('aria-pressed',String(active));
-  state.textContent=active?'On':'Off';
- }
- toggle.addEventListener('click',()=>{
-  if(reduced.matches)return;
-  wanted=!wanted;
-  try{win.localStorage.setItem(key,wanted?'on':'off');}catch{}
-  render();
- });
+ function render(){home.dataset.snowfall=!wanted||reduced.matches?'off':finished?'still':'on';}
  reduced.addEventListener('change',render);
  win.addEventListener('storage',event=>{
   if(event.key!==key&&event.key!==null)return;
@@ -28,5 +16,7 @@ export function setupSnowfall(doc,win){
   else return;
   render();
  });
+ // Time-box even on a later reduced-motion/preference change; never restart.
+ win.setTimeout(()=>{finished=true;render();},4500);
  render();
 }

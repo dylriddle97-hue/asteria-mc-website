@@ -16,16 +16,10 @@
 .winter-page{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 5%,#21342f 0,transparent 50rem)}
 .winter-page>.wrap{position:relative;z-index:1}
 .winter-hero{position:relative;padding-top:clamp(3.5rem,6vw,5rem)}
-/* Snow is optional, decorative, and never starts without its working control.
+/* Snow is optional, decorative, and never starts without JavaScript; decorative motion ends automatically.
    The combined layer opacity is capped so even overlapped flakes do not wash out text. */
 .winter-air{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.18}
 .winter-page[data-snowfall="on"] .winter-air{display:block}
-.winter-settings{position:absolute;inset-block-start:.25rem;inset-inline-end:0;z-index:2}
-.winter-settings button{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.36rem .72rem;background:#192620;color:var(--ink);border:1px solid #84977c;border-radius:.35rem;font-size:.83rem}
-.winter-settings button[hidden]{display:none}
-.winter-settings button span{font-size:.73rem;color:var(--muted);border-inline-start:1px solid #84977c;padding-inline-start:.55rem}
-.winter-settings button[aria-pressed="true"] span{color:var(--gold)}
-.winter-settings button:hover{border-color:var(--gold)}
 .winter-air span{position:absolute;inset:-220px 0 0;will-change:transform;animation:winterfall 21s linear infinite}
 .winter-air span:nth-child(1){background-image:radial-gradient(circle at 36px 21px,#f1f7f4 0 1px,transparent 1.6px),radial-gradient(circle at 134px 151px,#c0d8ce 0 1px,transparent 1.5px);background-size:179px 220px;opacity:.36}
 .winter-air span:nth-child(2){background-image:radial-gradient(circle at 95px 174px,#f0f4ed 0 1.25px,transparent 2.1px),radial-gradient(circle at 213px 78px,#d4e7e2 0 .8px,transparent 1.6px);background-size:277px 180px;animation-duration:14s;animation-delay:-6s;opacity:.45}
@@ -54,7 +48,7 @@
 .realm-path figure .plate{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#101813;border:1px solid #373f35;border-radius:.25rem}
 .realm-path figcaption{margin-top:.4rem;color:#c8cbbd;font-size:.78rem}
 @media(max-width:730px){.realm-path{grid-template-columns:1fr}.realm-path-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.winter-hero{padding-top:3.4rem}}
-@media(prefers-reduced-motion:reduce){.winter-page[data-snowfall="on"] .winter-air,.winter-settings button{display:none}}
+@media(prefers-reduced-motion:reduce){.winter-page[data-snowfall="on"] .winter-air,.winter-page[data-snowfall="still"] .winter-air{display:none}}
 
 .realm-dispatch{padding-block:clamp(1.6rem,4vw,2.8rem);border-top:1px solid #425447}
 .realm-dispatch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -396,3 +390,68 @@
 
 /* Manual address fallback is created only if Clipboard API access fails. */
 .copy-manual{display:block;width:100%;min-width:0;min-height:2.75rem;box-sizing:border-box;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:.3rem;padding:.42rem .65rem;margin-top:.35rem}
+
+/* Keep a static decorative layer after the brief entry animation. */
+.winter-page[data-snowfall="still"] .winter-air{display:block}.winter-page[data-snowfall="still"] .winter-air span{animation:none;will-change:auto}
+@media(prefers-reduced-motion:reduce){.winter-page[data-snowfall="still"] .winter-air{display:none}}
+
+/* Owner-approved illustrated v5 homepage and exact R-counter restoration. */
+.portal-home .brand-icon{display:inline-block;flex:none;vertical-align:middle;width:1.25rem;height:1.25rem;color:var(--gold)}
+/* Bagel-inspired information architecture, original Asteria art and identity.
+   All illustration and labels are custom or drawn from existing approved assets. */
+.portal-home{background:radial-gradient(ellipse at 50% 0,#213b30,transparent 45rem),#101a15}
+.portal-wrap{padding-top:clamp(1.2rem,3vw,2.8rem);max-width:73rem}
+.portal-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"brand brand brand market market market market market market server server server" "stats stats stats stats join join join join atlas atlas atlas atlas";gap:1rem}
+.portal-grid>*{min-width:0;min-height:260px;border-radius:1rem;position:relative;isolation:isolate;overflow:hidden;border:1px solid #597050}
+.portal-grid h1,.portal-grid h2,.portal-support h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;letter-spacing:-.035em}
+.portal-brand{grid-area:brand;background:radial-gradient(ellipse at 50% 32%,#5d5636,#263d2d 65%,#17281e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem .85rem;color:var(--ink)}
+.portal-brand .eyebrow{font-size:.61rem;letter-spacing:.12em;line-height:1.4;margin:0;color:#f4dfaa}
+.portal-brand>img{width:min(76%,11rem);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 20px #080f0a70);margin:.25rem auto}
+.portal-brand h1{font-size:clamp(1.65rem,2.5vw,2.4rem);margin:.2rem 0 .1rem}
+.portal-brand p:not(.eyebrow){font-size:.82rem;line-height:1.4;color:#e5e0cb;margin:0}
+.portal-beta{display:inline-flex;gap:.35rem;align-items:center;font-weight:750;letter-spacing:.1em;font-size:.63rem;color:#e1d4a6;margin:.65rem 0 0}.portal-beta .brand-icon{width:15px;height:15px}
+.portal-tile{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);padding:1.25rem 1.2rem;transition:transform .2s,border-color .2s,box-shadow .2s}
+.portal-tile:hover,.portal-tile:focus-visible{color:var(--ink);transform:translateY(-3px);border-color:#f1cb87;box-shadow:0 10px 24px #080c0880}
+.portal-tile h2{font-size:clamp(1.4rem,2.4vw,2.2rem);margin:0 0 .25rem;line-height:1.08}.portal-tile p{color:#e6e8da;font-size:.92rem;margin:0;line-height:1.35}
+.tile-copy{position:relative;z-index:2}.tile-arrow{position:absolute;bottom:.8rem;right:.8rem;background:#132219e9;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid #8b986b;z-index:2}.tile-arrow .brand-icon{width:1.25rem}
+.tile-status{display:inline-flex;align-self:flex-start;position:relative;z-index:2;font-size:.7rem;font-weight:700;background:#12251dd9;color:#f4dca4;padding:.3rem .55rem;border:1px solid #82956c;border-radius:1.2rem}
+.tile-market{grid-area:market;background:#564a32;min-height:290px}.portal-market-art{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:center 65%;z-index:-2}
+.tile-market:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,#071510df 0%,#12221a88 22%,transparent 62%,#101a13bf 100%)}
+.portal-art-note{position:absolute;font-size:.65rem;color:white;bottom:.9rem;left:50%;transform:translateX(-50%);text-shadow:0 2px 4px #000;white-space:nowrap}
+.portal-server{grid-area:server;background:linear-gradient(145deg,#293a29,#1a2921);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding:1rem .75rem}
+.portal-server .eyebrow{font-size:.61rem;margin:0 .1rem .55rem;letter-spacing:.11em}
+.portal-server-mark{display:grid;place-items:center;width:3.1rem;height:3.1rem;background:#16271c;border-radius:.75rem;border:1px solid #7c855d;margin-bottom:.6rem}.portal-server-mark .brand-icon{width:2rem;height:2rem}
+.portal-server h2{font-size:1.45rem;margin:0 0 .15rem}.portal-server>p:not(.eyebrow){font-size:.77rem;margin:0 0 .6rem;color:#d5dccc}
+.portal-server .realm-connect{padding:.55rem .5rem;background:#0f1d15;border-color:#526344;border-radius:.5rem;width:100%;box-shadow:none}
+.portal-server .server-address{display:grid;gap:.3rem;text-align:center}.portal-server .server-address code{font-size:clamp(.74rem,1.15vw,.9rem);white-space:normal;overflow-wrap:anywhere}
+.portal-server .server-address button{width:100%;min-height:42px}.portal-server .status-line{justify-content:center;font-size:.7rem;gap:.25rem .35rem}.portal-server .status-line [data-game-version]{display:none}
+.portal-server .portal-server-note{margin:.55rem 0 0!important}
+.tile-stats{grid-area:stats;background:radial-gradient(ellipse at 65% 55%,#544b2f,#1b2e22 66%)}.tile-join{grid-area:join;background:linear-gradient(135deg,#6b5732,#342e20 85%);}.tile-atlas{grid-area:atlas;background:#142c22}
+.portal-chart{position:absolute;inset:30% 10% 12%;display:flex;align-items:center;justify-content:center;gap:.9rem;z-index:-1}
+.chart-medal{display:grid;place-items:center;background:#2b3927;border:1px solid #ae9860;width:5rem;height:5rem;border-radius:50%;box-shadow:0 0 0 7px #e2c48410}.chart-medal img{width:3.2rem;height:3.2rem;image-rendering:pixelated}
+.chart-bars{display:flex;align-items:flex-end;gap:.3rem;height:4.7rem}.chart-bars i{width:16px;background:linear-gradient(180deg,#e2c484,#a98643);border-radius:3px 3px 0 0}.chart-bars i:nth-child(1){height:28%}.chart-bars i:nth-child(2){height:48%}.chart-bars i:nth-child(3){height:38%}.chart-bars i:nth-child(4){height:72%}.chart-bars i:nth-child(5){height:96%}
+.chart-sprites{display:grid;gap:.25rem}.chart-sprites img{width:1.55rem;height:1.55rem;image-rendering:pixelated}
+.portal-join-art{display:grid;gap:.25rem;position:absolute;left:9%;right:9%;top:32%;padding:.7rem .8rem;background:#101510e6;border:2px solid #83906f;border-radius:.4rem;transform:rotate(-2deg);z-index:-1;box-shadow:0 10px 18px #0004;font:700 .72rem monospace;color:#f4ecdc}
+.portal-join-art>span{text-align:center;letter-spacing:.15em;color:#edca83;font-size:.68rem}
+.portal-join-art small{display:block;color:#c1ccb8;font-size:.68rem}.portal-join-art b{display:block;background:#1d2b20;border:1px solid #5e7156;font-weight:500;padding:.32rem .5rem;overflow-wrap:anywhere}
+.portal-map-art{position:absolute;inset:25% 0 0;width:100%;height:75%;object-fit:cover;z-index:-2;opacity:.84}.tile-atlas:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#13251bf2,transparent 60%,#10211890)}
+.portal-support{margin:1.25rem 0 1.6rem;padding:1.05rem 1.25rem;display:flex;gap:1rem;align-items:center;background:#1b2a21;border:1px solid #4d6145;border-radius:.75rem}
+.portal-support>div{flex:1;display:flex;align-items:center;gap:.9rem;min-width:0}.portal-support>div>.brand-icon{width:2rem;height:2rem}.portal-support h2{font-size:1.13rem;margin:0 0 .15rem}.portal-support p{font-size:.87rem;color:var(--muted);margin:0}.portal-support .button{white-space:nowrap;font-size:.85rem}
+.portal-home .realm-dispatch{margin-top:1.3rem;padding-top:1.3rem}.portal-home .realm-dispatch-head h2{font-family:system-ui,sans-serif;font-weight:750}
+@media(max-width:1050px){.portal-grid{grid-template-areas:"brand brand brand market market market market market server server server server" "stats stats stats stats join join join join atlas atlas atlas atlas";gap:.75rem}.portal-grid>*{min-height:240px}.portal-brand>img{width:min(80%,9.5rem)}.portal-tile{padding:1rem}.portal-server{padding:.75rem .55rem}.portal-server h2{font-size:1.25rem}}
+@media(max-width:760px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"brand server" "market market" "join stats" "atlas atlas"}.portal-grid>*{min-height:210px}.tile-market{min-height:230px}.tile-atlas{min-height:210px}.portal-support{flex-wrap:wrap}.portal-support>div{flex-basis:100%}}
+@media(max-width:440px){.portal-wrap{padding-top:.8rem}.portal-grid{gap:.55rem}.portal-grid>*{border-radius:.65rem;min-height:195px}.portal-brand{padding:.6rem .35rem}.portal-brand>img{width:92px}.portal-brand h1{font-size:1.32rem}.portal-brand p:not(.eyebrow){font-size:.68rem}.portal-brand .eyebrow{font-size:.53rem}.portal-beta{font-size:.55rem}.portal-server .eyebrow{font-size:.52rem}.portal-server h2{font-size:1.05rem}.portal-server-mark{display:none}.portal-server .server-address code{font-size:.68rem}.portal-server .server-address button{font-size:.73rem}.portal-server .status-line{font-size:.62rem}.portal-server .portal-server-note{font-size:.65rem!important}.tile-market{min-height:215px}.portal-tile{padding:.74rem}.portal-tile h2{font-size:1.34rem}.portal-tile p{font-size:.73rem}.tile-join,.tile-stats{min-height:195px}.tile-arrow{width:1.9rem;height:1.9rem;bottom:.5rem;right:.5rem}.tile-arrow .brand-icon{width:1rem}.tile-status{font-size:.62rem;padding:.2rem .42rem}.portal-chart{gap:.38rem;inset:36% 5% 16%}.chart-medal{width:2.8rem;height:2.8rem}.chart-medal img{width:1.9rem;height:1.9rem}.chart-bars{height:3rem;gap:.15rem}.chart-bars i{width:8px}.chart-sprites{display:none}.portal-join-art{left:5%;right:5%;top:40%;font-size:.54rem;padding:.3rem .4rem;gap:.15rem}.portal-join-art small,.portal-join-art>span{font-size:.5rem}.portal-join-art b{padding:.2rem;overflow-wrap:anywhere}.portal-support{padding:.8rem;gap:.5rem}.portal-support .button{flex:1;padding:.5rem;font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.portal-tile:hover,.portal-tile:focus-visible{transform:none}}
+.portal-brand>img{width:min(84%,12rem);filter:drop-shadow(0 8px 20px #080f0a90)}@media(max-width:1050px){.portal-brand>img{width:min(80%,10rem)}}@media(max-width:440px){.portal-brand>img{width:106px}}
+.portal-server .server-address{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+/* Four original voxel illustrations, one responsive image atlas. Each SVG viewBox
+   crops its own scene at render time, without stretching or changing the artwork. */
+.portal-scene{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2;pointer-events:none;overflow:hidden}
+.portal-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,#08140fdb 0%,#111e16a0 14%,transparent 50%),linear-gradient(0deg,#0c1712ad 0%,transparent 35%);z-index:-1;pointer-events:none}
+.portal-tile .tile-copy h2{text-shadow:0 2px 6px #06100bd9}.portal-tile .tile-copy p{color:#fff8e9;text-shadow:0 1px 4px #08110cff}
+.portal-tile{border-color:#697955;box-shadow:0 5px 18px #07100b30}.portal-tile .tile-status{background:#12261de6;color:#f9e6b8;border-color:#8b9b6b}.portal-tile .tile-arrow{background:#0b1715d9;color:#f7e7c4}
+.portal-illustration-note{font-size:.68rem;text-align:right;color:#aebcae;margin:.35rem 0 0;max-width:none}
+@media(max-width:440px){.portal-tile:after{background:linear-gradient(155deg,#08140fe9 0%,#111e16ba 18%,transparent 65%),linear-gradient(0deg,#0c1712ce 0%,transparent 35%)}.portal-illustration-note{font-size:.62rem}}
+/* Rendering-only correction for the stray opacity inside the original lettering's R.
+   The original approved source image and other letter outlines are preserved. */
+.word.nav-monogram img.nav-lettering{mask-image:url('/assets/brand/lettering-counter-mask.svg');mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-image:url('/assets/brand/lettering-counter-mask.svg');-webkit-mask-size:100% 100%;-webkit-mask-repeat:no-repeat}

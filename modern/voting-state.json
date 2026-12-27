@@ -1,0 +1,8 @@
+{
+  "mode": "GUIDE_ONLY",
+  "rewards_enabled": false,
+  "listings": [
+    {"id": "minecraftservers-org", "status": "UNPUBLISHED", "listing_id": null},
+    {"id": "minecraft-server-list-com", "status": "UNPUBLISHED", "listing_id": null}
+  ]
+}

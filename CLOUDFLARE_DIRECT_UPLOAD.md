@@ -1,3 +1,7 @@
+# Historical legacy Pages notes — NOT CURRENT
+
+Do not follow these former RPG Pages deployment steps. The established modern Worker release uses `wrangler.toml`, `modern/production-worker.mjs` and generated `dist/`. See [current operations](WEBSITE_OPERATIONS.md). No new Pages project, DNS change or live deployment is authorized by the staged release.
+
 # Asteria MC — Cloudflare Pages Direct Upload & GitHub Actions
 
 The existing Cloudflare Pages project `asteria-mc` is a **Direct Upload** project. Keep this project and its existing custom domain. Cloudflare does not allow an existing Direct Upload project to be converted to native Git integration. Instead, this repository's GitHub Actions workflow publishes the `site/` directory to the existing project using Wrangler.

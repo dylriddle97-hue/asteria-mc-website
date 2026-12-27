@@ -6,7 +6,7 @@ const {chromium}=load(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL??'http://127.0.0.1:8457';
 fs.mkdirSync('qa-output',{recursive:true});
 const actualRoutes=JSON.parse(fs.readFileSync('dist/data/page-inventory.json','utf8'));
-const urls=['/','/discover/','/archive/','/players/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/leaderboards/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/community/'];
+const urls=['/','/discover/','/archive/','/account-help/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/stats/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/community/','/vote/'];
 const summary={checks:[],layouts:[],errors:[],lcp:[],axe:[],crawled:0};
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const failures=[];
@@ -22,7 +22,7 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
   const report=await p.evaluate(()=>({width:document.documentElement.scrollWidth,page:innerWidth,h1:document.querySelectorAll('h1').length,imgs:[...document.images].map(i=>({url:i.getAttribute('src'),loaded:i.naturalWidth>0,fit:getComputedStyle(i).objectFit,container:i.closest('.card-visual')?.getBoundingClientRect().height??null,h:i.getBoundingClientRect().height,alt:i.hasAttribute('alt')})),metrics:window.__metrics}));
   check(report.width<=report.page+1,label+' '+u+' overflow '+JSON.stringify(report));check(report.h1===1,label+' '+u+' H1 count');for(const i of report.imgs){check(i.loaded,label+' '+u+' missing '+i.url);check(i.alt,label+' '+u+' missing alt '+i.url);if(i.container!==null)check(i.fit==='contain'&&i.h<=i.container+1,label+' '+u+' art frame '+JSON.stringify(i));}
   summary.layouts.push({label,u,images:report.imgs.length});if(u==='/')summary.lcp.push({label,...report.metrics});
-  if(['/','/codex/','/codex/furniture-and-decoration/','/marketplace/'].includes(u)&&(label!=='tablet'))await p.screenshot({path:'qa-output/'+label+(u==='/'?'-home':u.replaceAll('/','-'))+'.png',fullPage:u!=='/codex/furniture-and-decoration/'});
+  if(['/','/codex/','/codex/furniture-and-decoration/','/marketplace/','/vote/'].includes(u)&&(label!=='tablet'))await p.screenshot({path:'qa-output/'+label+(u==='/'?'-home':u.replaceAll('/','-'))+'.png',fullPage:u!=='/codex/furniture-and-decoration/'});
   if(process.env.AXE_PATH&&['/','/codex/','/play/','/marketplace/','/players/profile/?username=StealthKash'].includes(u)&&label!=='tablet'){
    await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
    const ax=await p.evaluate(async()=>await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
@@ -50,10 +50,11 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  check(await p.getByRole('heading',{name:'Emberbank Rush Basket',exact:true}).isVisible(),label+' recipe navigation');
  await p.goto(base+'/codex/?q=wont-match-123');await p.getByText('No matching entries.',{exact:false}).waitFor();
  await p.goto(base+'/marketplace/');
- check(await p.getByText('There are no live listings', {exact:false}).isVisible(),label+' market status missing');
+ check(await p.getByText('Live Minecraft snapshot is private.', {exact:false}).isVisible(),label+' market privacy status missing');
+ check(await p.getByRole('link',{name:'Open linked marketplace',exact:true}).getAttribute('href')==='https://atlas.asteriamc.com/market',label+' canonical private market link');
  check(await p.locator('input[type=search]').count()===0,label+' misleading marketplace search');
- await p.goto(base+'/players/');check(await p.getByRole('link',{name:'Open My Account'}).getAttribute('href')==='https://atlas.asteriamc.com/player.html',label+' wrong private account link');
- await p.goto(base+'/#rankings');await p.waitForURL('**/leaderboards/');
+ await p.goto(base+'/account-help/');check(await p.getByRole('link',{name:'Open My Account'}).getAttribute('href')==='https://atlas.asteriamc.com/?view=account',label+' wrong private account link');
+ await p.goto(base+'/#rankings');await p.waitForURL('**/stats/');
  await context.close();
 }
 await b.close();

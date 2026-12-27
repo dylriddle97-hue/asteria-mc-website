@@ -1,0 +1,250 @@
+{
+  "status": "STAGED_NOT_LIVE",
+  "earned_gameplay_only": true,
+  "paid_keys_enabled": false,
+  "opens_per_key": 1,
+  "tiers": [
+    {
+      "id": "common",
+      "crate_id": "asteria_common",
+      "title": "Asteria Common Crate",
+      "key_model": "asteria_astralite:key_common",
+      "refined_astralite_price": 250,
+      "weekly_total_key_cap": null,
+      "rewards": [
+        {
+          "id": "timber",
+          "title": "32 Spruce Logs",
+          "material": "spruce_log",
+          "quantity": 32,
+          "chance_percent": 40.0,
+          "enchantments": {}
+        },
+        {
+          "id": "iron",
+          "title": "16 Iron Ingots",
+          "material": "iron_ingot",
+          "quantity": 16,
+          "chance_percent": 30.0,
+          "enchantments": {}
+        },
+        {
+          "id": "gold",
+          "title": "12 Gold Ingots",
+          "material": "gold_ingot",
+          "quantity": 12,
+          "chance_percent": 20.0,
+          "enchantments": {}
+        },
+        {
+          "id": "diamond",
+          "title": "3 Diamonds",
+          "material": "diamond",
+          "quantity": 3,
+          "chance_percent": 10.0,
+          "enchantments": {}
+        }
+      ]
+    },
+    {
+      "id": "starlight",
+      "crate_id": "asteria_starlight",
+      "title": "Asteria Starlight Crate",
+      "key_model": "asteria_astralite:key_starlight",
+      "refined_astralite_price": 600,
+      "weekly_total_key_cap": null,
+      "rewards": [
+        {
+          "id": "quartz",
+          "title": "48 Quartz Blocks",
+          "material": "quartz_block",
+          "quantity": 48,
+          "chance_percent": 40.0,
+          "enchantments": {}
+        },
+        {
+          "id": "gold",
+          "title": "24 Gold Ingots",
+          "material": "gold_ingot",
+          "quantity": 24,
+          "chance_percent": 30.0,
+          "enchantments": {}
+        },
+        {
+          "id": "diamond",
+          "title": "6 Diamonds",
+          "material": "diamond",
+          "quantity": 6,
+          "chance_percent": 20.0,
+          "enchantments": {}
+        },
+        {
+          "id": "pathfinder",
+          "title": "Starlight Pathfinder",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "chance_percent": 10.0,
+          "enchantments": {
+            "efficiency": 3,
+            "unbreaking": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "celestial",
+      "crate_id": "asteria_celestial",
+      "title": "Asteria Celestial Crate",
+      "key_model": "asteria_astralite:key_celestial",
+      "refined_astralite_price": 1250,
+      "weekly_total_key_cap": 4,
+      "rewards": [
+        {
+          "id": "experience",
+          "title": "24 Bottles o' Enchanting",
+          "material": "experience_bottle",
+          "quantity": 24,
+          "chance_percent": 40.0,
+          "enchantments": {}
+        },
+        {
+          "id": "diamond",
+          "title": "10 Diamonds",
+          "material": "diamond",
+          "quantity": 10,
+          "chance_percent": 30.0,
+          "enchantments": {}
+        },
+        {
+          "id": "scrap",
+          "title": "2 Netherite Scrap",
+          "material": "netherite_scrap",
+          "quantity": 2,
+          "chance_percent": 20.0,
+          "enchantments": {}
+        },
+        {
+          "id": "wayfarer",
+          "title": "Celestial Wayfarer",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "chance_percent": 10.0,
+          "enchantments": {
+            "efficiency": 4,
+            "fortune": 2,
+            "unbreaking": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "astral",
+      "crate_id": "asteria_astral",
+      "title": "Asteria Astral Crate",
+      "key_model": "asteria_astralite:key_astral",
+      "refined_astralite_price": 2500,
+      "weekly_total_key_cap": 2,
+      "rewards": [
+        {
+          "id": "diamond",
+          "title": "16 Diamonds",
+          "material": "diamond",
+          "quantity": 16,
+          "chance_percent": 40.0,
+          "enchantments": {}
+        },
+        {
+          "id": "scrap",
+          "title": "4 Netherite Scrap",
+          "material": "netherite_scrap",
+          "quantity": 4,
+          "chance_percent": 30.0,
+          "enchantments": {}
+        },
+        {
+          "id": "upgrade",
+          "title": "Netherite Upgrade Template",
+          "material": "netherite_upgrade_smithing_template",
+          "quantity": 1,
+          "chance_percent": 20.0,
+          "enchantments": {}
+        },
+        {
+          "id": "prospector",
+          "title": "Astral Prospector",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "chance_percent": 10.0,
+          "enchantments": {
+            "efficiency": 4,
+            "fortune": 3,
+            "unbreaking": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "seasonal",
+      "crate_id": "asteria_seasonal",
+      "title": "Asteria Seasonal Crate",
+      "key_model": "asteria_astralite:key_seasonal",
+      "refined_astralite_price": 4000,
+      "weekly_total_key_cap": 1,
+      "rewards": [
+        {
+          "id": "lanterns",
+          "title": "32 Soul Lanterns",
+          "material": "soul_lantern",
+          "quantity": 32,
+          "chance_percent": 40.0,
+          "enchantments": {}
+        },
+        {
+          "id": "trims",
+          "title": "2 Coast Armor Trims",
+          "material": "coast_armor_trim_smithing_template",
+          "quantity": 2,
+          "chance_percent": 30.0,
+          "enchantments": {}
+        },
+        {
+          "id": "diamond",
+          "title": "20 Diamonds",
+          "material": "diamond",
+          "quantity": 20,
+          "chance_percent": 20.0,
+          "enchantments": {}
+        },
+        {
+          "id": "keepsake",
+          "title": "Winterstar Keepsake",
+          "material": "amethyst_shard",
+          "quantity": 1,
+          "chance_percent": 10.0,
+          "enchantments": {}
+        }
+      ]
+    }
+  ],
+  "bundle_offers": [
+    {
+      "id": "common-bundle-3x",
+      "quantity": 3,
+      "cost": 675,
+      "weekly_purchase_cap": 2
+    },
+    {
+      "id": "starlight-bundle-3x",
+      "quantity": 3,
+      "cost": 1600,
+      "weekly_purchase_cap": 1
+    },
+    {
+      "id": "celestial-bundle-3x",
+      "quantity": 3,
+      "cost": 3300,
+      "weekly_purchase_cap": 1,
+      "shared_tier_cap": 4
+    }
+  ]
+}

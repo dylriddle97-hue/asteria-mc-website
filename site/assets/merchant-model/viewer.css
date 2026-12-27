@@ -32,3 +32,11 @@
 .merchant-roster-note{color:#c2c8bb;font-size:.87rem;margin:.75rem 0}.merchant-ident-grid .merchant-preview{margin-bottom:.2rem}
 .merchant-gallery-nav{display:flex;gap:.55rem;flex-wrap:wrap;margin:.9rem 0 1.2rem}.merchant-gallery-nav a{font-size:.86rem;color:#e2c484;border:1px solid #52634f;border-radius:.35rem;padding:.4rem .7rem;text-decoration:none}
 @media(min-width:360px) and (max-width:490px){.merchant-ident-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.merchant-ident-grid .merchant-portrait{padding:.35rem}.merchant-ident-grid .merchant-portrait-stage{min-height:120px}.merchant-ident-grid .merchant-portrait-controls{gap:.18rem}.merchant-ident-grid .merchant-portrait-controls button.merchant-portrait-button{min-width:32px;min-height:44px;padding:.32rem;font-size:.75rem}.merchant-ident-grid .merchant-portrait-tip{font-size:.72rem}}
+
+/* Reserve the portrait stage before offscreen models are fetched. */
+.merchant-portrait-pending{display:grid;place-items:center;width:min(100%,220px);aspect-ratio:256/300}
+.merchant-portrait-pending-message{font-size:.85rem;color:#c2c8bb;text-align:center}
+.merchant-portrait-placeholder .merchant-portrait-stage:after{display:none}
+.merchant-portrait-tip{min-height:1.45em}
+@media(min-width:360px) and (max-width:490px){.merchant-ident-grid .merchant-portrait-tip{min-height:2.9em}}
+.merchant-portrait-controls button[aria-disabled=true]{cursor:progress;opacity:.75}

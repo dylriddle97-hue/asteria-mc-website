@@ -1,0 +1,17 @@
+{
+  "status": "STAGED_NOT_LIVE",
+  "checkout_enabled": false,
+  "real_paynow_product_ids": [],
+  "currency": "USD",
+  "type": "guaranteed_one_time_cosmetic_entitlement",
+  "scope": "owner_client_only_non_transferable",
+  "offers": [
+    {"slug":"starlight-steps","mapping":"STARLIGHT","title":"Starlight Steps","price_minor_proposed":299,"includes":["STARLIGHT"],"description":"A delicate gold dust ring at your own feet, visible only on your client."},
+    {"slug":"celestial-orbit","mapping":"CELESTIAL","title":"Celestial Orbit","price_minor_proposed":399,"includes":["CELESTIAL"],"description":"A soft lavender dust orbit with alternating heights, visible only to you."},
+    {"slug":"aurora-wisp","mapping":"AURORA","title":"Aurora Wisp","price_minor_proposed":499,"includes":["AURORA"],"description":"A small teal and violet dust wave, visible only on your client."},
+    {"slug":"constellation-collection","mapping":"CONSTELLATION","title":"Constellation Collection","price_minor_proposed":899,"includes":["STARLIGHT","CELESTIAL","AURORA"],"description":"All three named self-only particle effects, guaranteed. Equip one at a time."}
+  ],
+  "no_gameplay_power": true,
+  "no_random_rewards": true,
+  "no_sellable_items": true
+}

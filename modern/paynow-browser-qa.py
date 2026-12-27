@@ -1,7 +1,8 @@
-# Browser tests use a local build and explicit synthetic provider fixtures only.
-import http.server, threading, pathlib
+# Browser QA uses a local generated build; every provider call is synthetic and any non-local request is blocked.
+import http.server, threading, pathlib, os, time
 from playwright.sync_api import sync_playwright
 root=pathlib.Path('dist').resolve()
+out=pathlib.Path(os.environ.get('QA_OUT','/tmp/asteria-cosmetic-qa'));out.mkdir(parents=True,exist_ok=True)
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(root),**kwargs)
     def log_message(self,*args):pass
@@ -13,45 +14,114 @@ def check(condition):
     global checks
     assert condition
     checks+=1
-fixture={"id":"411486491630370816","name":"Example cosmetic","description":"Synthetic fixture – not a real offer.","currency":"usd","price_minor":199,"available":True}
+def fixture(id,name,price,effects,available=True):
+    return {'id':id,'name':name,'description':'Synthetic fixture only.','currency':'usd','price_minor':price,'available':available,'maxQuantity':1 if available else 0,'cosmetic_effects':effects}
+star=fixture('411486491630370816','Starlight Steps',299,['STARLIGHT'])
+celestial=fixture('411486491630370819','Celestial Orbit',399,['CELESTIAL'])
+bundle=fixture('411486491630370821','Constellation Collection',899,['STARLIGHT','CELESTIAL','AURORA'])
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
     for width in (320,390,768,1440):
-        page=browser.new_page(viewport={'width':width,'height':900})
-        page.route('**/api/store/catalog',lambda r:r.fulfill(json={'state':'setup','products':[]}))
+        browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--single-process','--no-zygote'])
+        page=browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+        sent=[];errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+        state={'state':'setup','products':[]}
+        behavior={'conflict':False,'delay':0}
+        def route(r):
+            url=r.request.url
+            if url==base+'/api/store/catalog':
+                if behavior['delay']:time.sleep(behavior['delay'])
+                r.fulfill(json=state)
+            elif url==base+'/api/store/checkout':
+                sent.append(r.request.post_data_json)
+                if behavior['conflict']:
+                    behavior['conflict']=False
+                    state.update(state='available',products=[{**bundle,'price_minor':999}])
+                    r.fulfill(status=409,json={'code':'catalog_changed','error':'Synthetic quote changed'})
+                else:r.fulfill(status=503,json={'error':'Synthetic checkout unavailable'})
+            elif url.startswith(base+'/'):r.continue_()
+            else:r.abort()
+        page.route('**/*',route)
         page.goto(base+'/store/')
-        page.get_by_text('The collection is being prepared').wait_for()
+        page.get_by_text('Cosmetic proposals above are not active offers.',exact=False).wait_for()
+        check(page.locator('.cosmetic-offer').count()==4)
+        check(page.locator('.cosmetic-offer button, .cosmetic-offer form').count()==0)
+        check(page.locator('.cosmetic-offer svg[role=img][aria-label]').count()==4)
         check(page.locator('#paynow-checkout').is_disabled())
+        check(page.locator('#store-player').is_disabled())
+        check(page.locator('#store-products-title').inner_text()=='Catalogue preview')
         check(page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
-        if width==1440:page.screenshot(path='/tmp/asteria-store-desktop.png',full_page=True)
-        if width==390:page.screenshot(path='/tmp/asteria-store-mobile.png',full_page=True)
-        page.unroute('**/api/store/catalog')
-        page.route('**/api/store/catalog',lambda r:r.fulfill(json={'state':'available','products':[fixture,{**fixture,'id':'411486491630370819','name':'Unavailable example','available':False}]}))
+        if width in (390,1440):page.screenshot(path=str(out/f'store-{width}.png'),full_page=True)
+        # Inconsistent response states or duplicate/malformed rows must not activate a UI cart.
+        for closed_state in ('review','setup','unavailable'):
+            state.update(state=closed_state,products=[star]);page.reload()
+            page.locator('#store-products h3').get_by_text('Starlight Steps',exact=True).wait_for()
+            check(page.locator('#store-products').get_by_role('button',name='Coming soon').is_disabled())
+            check(page.locator('#paynow-checkout').is_disabled());check(not sent)
+        for malformed in ([star,{**celestial,'id':star['id']}],[star,{**star,'id':'411486491630370822'}],[star,{'id':'invalid'}],[{**star,'price_minor':-1}]):
+            state.update(state='available',products=malformed);page.reload()
+            page.get_by_text('The live catalogue is temporarily unavailable.',exact=False).wait_for()
+            check(page.locator('#store-products').get_by_role('button',name='Add to cart').count()==0)
+            check(page.locator('#paynow-checkout').is_disabled());check(not sent)
+        state.update(state='available',products=[{**star,'cosmetic_effects':['CELESTIAL']},{**celestial,'currency':'eur'}])
+        page.reload();page.locator('#store-products h3').get_by_text('Starlight Steps',exact=True).wait_for()
+        check(page.locator('#store-products').get_by_role('button',name='Coming soon').count()==2)
+        check(page.locator('#paynow-checkout').is_disabled());check(not sent)
+        state.update(state='available',products=[{'id':'639572006399909888','name':'Common Crate Key','price_minor':199,'currency':'usd','available':True,'maxQuantity':1,'cosmetic_effects':['STARLIGHT']}])
+        page.reload();page.locator('#store-products .crate-buy').wait_for()
+        check(page.locator('#store-products .crate-buy').is_disabled());check(page.locator('#paynow-checkout').is_disabled());check(not sent)
+        state.update(state='available',products=[star,celestial,bundle])
         page.reload()
-        page.get_by_role('button',name='Add to cart').wait_for()
-        check(page.get_by_role('button',name='Coming soon').is_disabled())
-        check(page.get_by_text('$1.99').count()>=1)
-        page.get_by_role('button',name='Add to cart').click()
-        check(not page.locator('#paynow-checkout').is_disabled())
-        check(page.locator('#cart-total').inner_text()=='Subtotal: $1.99')
-        page.get_by_role('button',name='Add one Example cosmetic').click()
-        check(page.locator('#cart-total').inner_text()=='Subtotal: $3.98')
-        page.get_by_role('button',name='Remove one Example cosmetic').click()
-        check(page.locator('#cart-total').inner_text()=='Subtotal: $1.99')
-        sent=[]
-        def checkout(route):
-            sent.append(route.request.post_data_json)
-            route.fulfill(status=503,json={'error':'Synthetic checkout unavailable'})
-        page.route('**/api/store/checkout',checkout)
+        button=page.locator('#store-products').get_by_role('button',name='Add to cart')
+        button.first.wait_for()
+        check(button.count()==3)
+        check(page.locator('#store-products-title').inner_text()=='Verified cosmetic offers')
+        button.nth(0).click();button.nth(0).click()
+        check(page.locator('#cart-total').inner_text()=='Subtotal: $2.99')
+        check('already in your cart' in page.locator('#checkout-status').inner_text())
+        button.nth(2).click()
+        check('overlaps' in page.locator('#checkout-status').inner_text())
+        check(page.locator('#cart-total').inner_text()=='Subtotal: $2.99')
+        button.nth(1).click()
+        check(page.locator('#cart-total').inner_text()=='Subtotal: $6.98')
+        check(page.locator('#cart-lines').get_by_role('button',name='Remove Starlight Steps').is_visible())
+        check(page.locator('#cart-lines').get_by_role('button',name='Add one Starlight Steps').count()==0)
+        page.locator('#cart-lines').get_by_role('button',name='Remove Starlight Steps').click()
+        page.locator('#cart-lines').get_by_role('button',name='Remove Celestial Orbit').click()
+        check(page.locator('#paynow-checkout').is_disabled())
+        button.nth(2).click()
+        check(page.locator('#cart-total').inner_text()=='Subtotal: $8.99')
+        check(not page.locator('#store-player').is_disabled())
         page.locator('#store-player').fill('ExamplePlayer')
         page.locator('#paynow-checkout').click()
         page.get_by_text('Synthetic checkout unavailable').wait_for()
-        check(sent==[{'username':'ExamplePlayer','lines':[{'id':fixture['id'],'quantity':1}]}])
+        check(sent==[{'username':'ExamplePlayer','lines':[{'id':bundle['id'],'quantity':1,'price_minor':899,'currency':'usd'}]}])
         check(not page.locator('#paynow-checkout').is_disabled())
-        check(page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
-        page.get_by_role('button',name='Remove one Example cosmetic').click()
+        behavior['conflict']=True
+        page.locator('#paynow-checkout').click()
+        page.get_by_text('Review the refreshed catalogue and select your items again.',exact=False).wait_for()
+        check(len(sent)==2 and sent[1]['lines'][0]['price_minor']==899)
         check(page.locator('#paynow-checkout').is_disabled())
+        check(page.locator('#cart-lines').inner_text()=='Your cart is empty.')
+        check(page.locator('#cart-total').inner_text()=='')
+        check(page.locator('#store-products').get_by_role('button',name='Add to cart').count()==1)
+        page.locator('#store-products').get_by_role('button',name='Add to cart').click()
+        check(page.locator('#cart-total').inner_text()=='Subtotal: $9.99')
+        check(len(sent)==2)
+        page.locator('#paynow-checkout').click()
+        page.get_by_text('Synthetic checkout unavailable').wait_for()
+        check(len(sent)==3 and sent[2]['lines'][0]['price_minor']==999)
+        if width==390:
+            # Simulate a legitimate 8-second upstream catalog, longer than the
+            # previous client's 7-second deadline but under Worker 12 seconds.
+            behavior['delay']=8.2
+            page.reload()
+            page.locator('#store-products').get_by_role('button',name='Add to cart').wait_for(timeout=15000)
+            check(page.locator('#store-products-title').inner_text()=='Verified cosmetic offers')
+            check(len(sent)==3)
+            behavior['delay']=0
+        check(page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+        check(not errors)
         page.close()
-    browser.close()
+        browser.close()
 srv.shutdown()
-print(f'{checks} responsive browser assertions passed')
+print(f'{checks} responsive and synthetic fixture browser assertions passed')

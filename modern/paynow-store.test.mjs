@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {storeDispatch} from './paynow-store.mjs';
 const host='https://asteriamc.com';
-const product='411486491630370816',game='411486491630370817';
-const env={PAYNOW_STORE_ID:'411486491630370818',PAYNOW_CATALOG_KEY:'catalog-test-secret',PAYNOW_CHECKOUT_ENABLED:'true',PAYNOW_FULFILLED_PRODUCT_IDS:product};
-const mockProduct={id:product,name:'Example cosmetic',description:'<b>Example</b>',hidden:false,allow_one_time_purchase:true,allow_subscription:false,custom_variables:[],pricing:{price_final:199},currency:'usd',images:[{type:'image',url:'https://cdn.paynow.gg/example.png'}],gameservers:[{enabled:true,id:game}]};
-const get=(origin=host)=>new Request(origin+'/api/store/catalog');
+const product='411486491630370816',game='411486491630370817',version='411486491630370830';
+const env={PAYNOW_STORE_ID:'411486491630370818',PAYNOW_CATALOG_KEY:'catalog-test-secret',PAYNOW_CHECKOUT_ENABLED:'true',PAYNOW_FULFILLED_PRODUCT_IDS:product,PAYNOW_COSMETIC_PRODUCTS:product+':STARLIGHT',PAYNOW_COSMETIC_PRODUCT_VERSIONS:product+':'+version,PAYNOW_COSMETIC_GAMESERVER_ID:game};
+const mockProduct={id:product,version_id:version,remove_after_enabled:false,trial:{enabled:false},is_gifting_disabled:true,single_game_server_only:true,deliverable_actions:{grant_giftcard:false},store_id:env.PAYNOW_STORE_ID,name:'Starlight Steps',description:'<b>Example</b>',hidden:false,allow_one_time_purchase:true,allow_subscription:false,custom_variables:[],pricing:{price_final:199},currency:'usd',images:[{type:'image',url:'https://cdn.paynow.gg/example.png'}],gameservers:[{enabled:true,id:game}]};
+const get=(origin=host)=>new Request(origin+'/api/store/catalog',{headers:{'CF-Connecting-IP':'203.0.113.1','CF-IPCountry':'US'}});
 const post=(data,origin=host,headerOrigin=origin)=>new Request(origin+'/api/store/checkout',{method:'POST',headers:{Origin:headerOrigin,'Content-Type':'application/json','CF-Connecting-IP':'203.0.113.1','CF-IPCountry':'US'},body:JSON.stringify(data)});
-const order={username:'ExamplePlayer',lines:[{id:product,quantity:2}]};
+const order={username:'ExamplePlayer',lines:[{id:product,quantity:1,price_minor:199,currency:'usd'}]};
 const json=data=>Response.json(data);
 const sample=(p=mockProduct,calls=[])=>async(url,options)=>{calls.push([url,options]);if(url.endsWith('/products'))return json([p]);if(url.endsWith('/auth'))return json({customer_token:'test-customer-secret'});if(url.endsWith('/checkouts'))return json({id:'123',token:'checkout-token',url:'https://checkout.paynow.gg/example'});throw new Error('Unexpected endpoint');};
 test('unconfigured catalog and writes fail closed',async()=>{
@@ -17,21 +17,31 @@ test('unconfigured catalog and writes fail closed',async()=>{
 });
 test('catalog prices come from provider; credentials and game IDs not exposed',async()=>{
  const calls=[];const response=await storeDispatch(get(),env,sample(mockProduct,calls));const d=await response.json();
- assert.equal(d.state,'available');assert.equal(d.products[0].price_minor,199);assert.equal(d.products[0].available,true);assert.equal(d.products[0].game,undefined);
+ assert.equal(d.state,'available');assert.equal(d.products[0].price_minor,199);assert.equal(d.products[0].available,true);assert.equal(d.products[0].game,undefined);assert.equal(d.products[0].maxQuantity,1);assert.deepEqual(d.products[0].cosmetic_effects,['STARLIGHT']);
  assert.ok(!JSON.stringify(d).includes('secret'));assert.equal(calls[0][1].headers.Authorization,'APIKey catalog-test-secret');assert.equal(response.headers.get('cache-control'),'no-store');
 });
-test('review and preview remain read-only even with credentials',async()=>{
- for(const [request,settings] of [[get(),{...env,PAYNOW_CHECKOUT_ENABLED:'false'}],[get('https://qa.workers.dev'),env],[get(),{...env,ASTERIA_ENV:'preview'}],[get(),{...env,PAYNOW_FULFILLED_PRODUCT_IDS:''}]]){
+test('canonical review remains read-only even with credentials',async()=>{
+ for(const [request,settings] of [[get(),{...env,PAYNOW_CHECKOUT_ENABLED:'false'}],[get(),{...env,PAYNOW_FULFILLED_PRODUCT_IDS:''}]]){
   const response=await storeDispatch(request,settings,sample());
   assert.equal((await response.json()).products[0].available,false);
  }
  assert.equal((await storeDispatch(post(order,'https://qa.workers.dev'),env,sample())).status,503);
 });
+test('preview catalog never uses a provider credential or forwards visitor context',async()=>{
+ const calls=[];const f=sample(mockProduct,calls);
+ for(const [request,settings] of [[get('https://qa.workers.dev'),env],[get('http://asteriamc.com'),env],[get('https://asteriamc.com:8443'),env],[get(),{...env,ASTERIA_ENV:'preview'}]]){
+  const response=await storeDispatch(request,settings,f);
+  assert.deepEqual(await response.json(),{state:'setup',products:[]});
+  assert.equal(response.headers.get('Cache-Control'),'no-store');
+ }
+ assert.equal(calls.length,0);
+});
 test('hidden, recurring, custom-variable and malformed products excluded; unapproved and wrong-game unavailable',async()=>{
  for(const p of [{...mockProduct,hidden:true},{...mockProduct,allow_subscription:true},{...mockProduct,custom_variables:[{id:'var'}]},{...mockProduct,pricing:{price_final:-1}},{...mockProduct,id:123}]){
   assert.equal((await (await storeDispatch(get(),env,sample(p))).json()).products.length,0);
  }
- for(const p of [{...mockProduct,id:'411486491630370819'},{...mockProduct,gameservers:[]},{...mockProduct,gameservers:[{enabled:true,id:game},{enabled:true,id:'411486491630370820'}]}]){
+ assert.deepEqual((await (await storeDispatch(get(),env,sample({...mockProduct,id:'411486491630370819'}))).json()).products,[]);
+ for(const p of [{...mockProduct,gameservers:[]},{...mockProduct,gameservers:[{enabled:true,id:game},{enabled:true,id:'411486491630370820'}]}]){
   assert.equal((await (await storeDispatch(get(),env,sample(p))).json()).products[0].available,false);
  }
 });
@@ -50,10 +60,10 @@ test('checkout refuses goods that are not individually verified',async()=>{
 test('checkout uses provider current catalog, transient token, actual product id and fixed return URLs',async()=>{
  const calls=[];const response=await storeDispatch(post({...order,price:1,return_url:'https://evil.example'}),env,sample(mockProduct,calls));const d=await response.json();
  assert.deepEqual(d,{url:'https://checkout.paynow.gg/example'});
- assert.equal(calls.length,3);assert.equal(calls[1][1].headers.Authorization,undefined);assert.deepEqual(JSON.parse(calls[1][1].body),{platform:'minecraft',id:'ExamplePlayer'});
- assert.equal(calls[2][1].headers.Authorization,'Customer test-customer-secret');
- assert.equal(calls[2][1].headers['x-paynow-customer-ip'],'203.0.113.1');
- assert.deepEqual(JSON.parse(calls[2][1].body),{lines:[{product_id:product,quantity:2,subscription:false,selected_gameserver_id:game}],return_url:host+'/store/?checkout=returned',cancel_url:host+'/store/?checkout=cancelled',auto_redirect:true});
+ assert.equal(calls.length,4);assert.equal(calls[1][1].headers.Authorization,undefined);assert.deepEqual(JSON.parse(calls[1][1].body),{platform:'minecraft',id:'ExamplePlayer'});
+ assert.equal(calls[2][0],'https://api.paynow.gg/v1/store/products');assert.equal(calls[2][1].headers.Authorization,'Customer test-customer-secret');
+ assert.equal(calls[3][1].headers.Authorization,'Customer test-customer-secret');assert.equal(calls[3][1].headers['x-paynow-customer-ip'],'203.0.113.1');
+ assert.deepEqual(JSON.parse(calls[3][1].body),{lines:[{product_id:product,quantity:1,subscription:false,trial:false,selected_gameserver_id:game}],return_url:host+'/store/?checkout=returned',cancel_url:host+'/store/?checkout=cancelled',auto_redirect:true});
 });
 test('third party checkout URLs and upstream failures are sanitized',async()=>{
  const f=sample();const fake=async(url,options)=>url.endsWith('/checkouts')?json({url:'https://evil.example/pay',token:'sensitive'}):f(url,options);
@@ -66,5 +76,59 @@ test('provider diagnostic exposes only safe HTTP category, never provider body',
  const denied=await storeDispatch(get(),env,async()=>new Response('private response material',{status:403}));
  assert.deepEqual(await denied.json(),{state:'unavailable',products:[],diagnostic:'paynow_http_403'});
  const unreachable=await storeDispatch(get(),env,async()=>{throw Error('private network error');});
- assert.deepEqual(await unreachable.json(),{state:'unavailable',products:[],diagnostic:'provider_connection_or_response'});
+ assert.deepEqual(await unreachable.json(),{state:'unavailable',products:[],diagnostic:'provider_fetch_failed'});
+});
+
+test('provider failure phases remain sanitized and fail closed',async()=>{
+ const privateValue='do-not-leak-catalog-secret';
+ const cases=[
+  [async()=>{throw new DOMException(privateValue,'TimeoutError')},'provider_timeout'],
+  [async()=>new Response(null,{status:302,headers:{Location:'https://evil.example/'+privateValue}}),'provider_redirect'],
+  [async()=>new Response('<html>'+privateValue+'</html>',{headers:{'Content-Type':'text/html'}}),'provider_non_json'],
+  [async()=>new Response(privateValue,{headers:{'Content-Type':'application/json'}}),'provider_invalid_json'],
+  [async()=>json({products:[mockProduct],privateValue}),'provider_invalid_catalog'],
+  [async()=>json([mockProduct,mockProduct]),'provider_duplicate_product'],
+  [async()=>new Response('[]',{headers:{'Content-Type':'application/json','Content-Length':'2097153'}}),'provider_response_too_large'],
+  [async()=>new Response(new Uint8Array(2097153),{headers:{'Content-Type':'application/json'}}),'provider_response_too_large'],
+  [async()=>new Response(new ReadableStream({start(c){c.error(Error(privateValue));}}),{headers:{'Content-Type':'application/json'}}),'provider_body_read_failed']
+ ];
+ for(const [f,diagnostic] of cases){
+  const r=await storeDispatch(get(),env,f);
+  assert.equal(r.status,503);
+  const d=await r.json();assert.deepEqual(d,{state:'unavailable',products:[],diagnostic});assert.ok(!JSON.stringify(d).includes(privateValue));
+ }
+ const calls=[];const f=sample(mockProduct,calls);
+ const r=await storeDispatch(new Request(host+'/api/store/catalog'),env,f);
+ assert.deepEqual(await r.json(),{state:'unavailable',products:[],diagnostic:'provider_customer_context_missing'});assert.equal(calls.length,0);
+});
+test('backend request uses actual Cloudflare client context, refuses redirect and never forwards unrelated headers',async()=>{
+ const calls=[];const req=new Request(host+'/api/store/catalog',{headers:{'CF-Connecting-IP':'2001:db8::1','CF-IPCountry':'XX','X-Forwarded-For':'10.0.0.1','Cookie':'private-session'}});
+ await storeDispatch(req,env,sample(mockProduct,calls));
+ assert.equal(calls[0][1].redirect,'manual');assert.equal(calls[0][1].headers['x-paynow-customer-ip'],'2001:db8::1');assert.equal(calls[0][1].headers['x-paynow-customer-countrycode'],undefined);assert.equal(calls[0][1].headers.Cookie,undefined);assert.equal(calls[0][1].headers['X-Forwarded-For'],undefined);
+});
+test('catalog excludes another store and requires stock and active time windows when supplied',async()=>{
+ const wrong={...mockProduct,store_id:'411486491630370819'};
+ assert.deepEqual((await (await storeDispatch(get(),env,sample(wrong))).json()).products,[]);
+ for(const p of [{...mockProduct,stock:{available_to_purchase:false,customer_available:0}},{...mockProduct,stock:{available_to_purchase:true,customer_available:0}},{...mockProduct,stock:{available_to_purchase:true,customer_available:'bad'}},{...mockProduct,enabled_at:'2099-01-01T00:00:00Z'},{...mockProduct,enabled_until:'2020-01-01T00:00:00Z'},{...mockProduct,enabled_until:'bad'}]){
+  const d=await(await storeDispatch(get(),env,sample(p))).json();assert.equal(d.products[0].available,false);
+  assert.equal((await storeDispatch(post(order),env,sample(p))).status,409);
+ }
+ const available={...mockProduct,stock:{available_to_purchase:true,customer_available:5},images:{malformed:true},gameservers:[null,{enabled:true,id:game}]};
+ const d=await(await storeDispatch(get(),env,sample(available))).json();assert.equal(d.products[0].available,true);assert.equal(d.products[0].image,null);
+});
+
+test('known stock limit rejects quantities before customer authentication or checkout',async()=>{
+ const calls=[];const limited={...mockProduct,stock:{available_to_purchase:true,customer_available:1}};
+ const r=await storeDispatch(post({...order,lines:[{id:product,quantity:2}]}),env,sample(limited,calls));assert.equal(r.status,409);assert.equal(calls.length,0);
+});
+
+test('four legacy random gameplay key SKUs cannot become sellable even if allowlisted',async()=>{
+ for(const id of ['639572006399909888','639572301653741568','639572418024701952','639572516926394368']){
+  const settings={...env,PAYNOW_FULFILLED_PRODUCT_IDS:id};
+  const p={...mockProduct,id,name:'Common Crate Key'};
+  const d=await (await storeDispatch(get(),settings,sample(p))).json();
+  assert.equal(d.products[0].available,false);assert.equal(d.products[0].ready,false);
+  const calls=[];const r=await storeDispatch(post({username:'ExamplePlayer',lines:[{id,quantity:1}]}),settings,sample(p,calls));
+  assert.equal(r.status,409);assert.equal(calls.length,0);assert.match((await r.json()).error,/not for real-money purchase/);
+ }
 });

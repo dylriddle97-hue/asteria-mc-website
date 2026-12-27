@@ -20,7 +20,7 @@ export const topics = [
 ];
 export const guides = {
  'getting-started':['Closed beta','Asteria runs on Minecraft Java Edition. Only whitelisted accounts can connect during closed testing. Find the address and pack instructions in the join guide.',null,'/play/','Read the join guide'],
- 'character-record':['Web sync unavailable','The in-game character record tracks overall level, standing, skills, and unlocks. Public profiles will only show data a player chooses to share. Web syncing is not available yet.','/assets/gui/07-wayfarer-hub.jpg','/players/','View public profile status'],
+ 'character-record':['Web sync unavailable','The in-game character record tracks overall level, standing, skills, and unlocks. Public profiles will only show data a player chooses to share. Web syncing is not available yet.','/assets/gui/07-wayfarer-hub.jpg','/account-help/','View public profile status'],
  'prayer':['Tested in staging','The Wayfarer altar accepts a bone with right-click. An eligible offering grants Prayer experience and shows a short progress notification. The Prayer interface displays the player’s current points and blessings.','/assets/gui/10-sacred-prayer.jpg'],
  'magika':['Tested in staging','Magika uses mana and, for eligible spells, the required runes. The spellbook shows one connected tree. The Magika Workbench provides recipes for components and gear.','/assets/gui/03-magika-spellbook.jpg'],
  'equipment':['Tested in staging','Equipment and accessory slots show what they accept. The test build checks the item and slot before equipping, and avoids losing items when the inventory is full.','/assets/gui/09-arcane-equipment.jpg'],

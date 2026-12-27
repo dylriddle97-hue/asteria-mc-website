@@ -1,26 +1,84 @@
 import './stats-browser.js';
+import {setupNavigation} from './navigation.mjs';
+import {setupSnowfall} from './snowfall.mjs';
 const by=(s)=>document.querySelector(s);
-const set=(s,t)=>{for(const e of document.querySelectorAll(s))e.textContent=t;};
-const nav=by('.nav-toggle');
-if(nav){nav.hidden=false;nav.addEventListener('click',()=>{const on=nav.getAttribute('aria-expanded')==='true';nav.setAttribute('aria-expanded',String(!on));nav.textContent=on?'Menu':'Close';}); document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.getAttribute('aria-expanded')==='true'){nav.click();nav.focus();}});}
+const set=(s,t)=>{for(const e of document.querySelectorAll(s))if(e.textContent!==t)e.textContent=t;};
+setupNavigation(document,window);
+setupSnowfall(document,window);
 const copy=[...document.querySelectorAll('[data-copy]')];
-for(const button of copy)button.addEventListener('click',async()=>{
- const text=button.dataset.copy, feedback=button.closest('[data-copy-scope]')?.querySelector('.copy-feedback');
- try{await navigator.clipboard.writeText(text);button.textContent='Copied';if(feedback)feedback.textContent='Server address copied.';}
- catch{const range=new Range();range.selectNodeContents(button.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);if(feedback)feedback.textContent='Select Copy from your device menu.';}
-});
-async function getJSON(url){
- try{const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5500)});if(!r.headers.get('content-type')?.includes('application/json'))return null;return await r.json();}
+for(const button of copy){
+ const scope=button.closest('[data-copy-scope]'),feedback=scope?.querySelector('.copy-feedback');
+ if(!scope||!feedback)continue;
+ let current=0,manual=null;
+ button.addEventListener('click',async()=>{
+  const text=button.dataset.copy,id=++current,origin=document.activeElement;
+  button.textContent='Copy address';
+  feedback.textContent='';
+  try{
+   await navigator.clipboard.writeText(text);
+   if(id!==current||!button.isConnected)return;
+   if(manual){const hadFocus=document.activeElement===manual;manual.remove();manual=null;if(hadFocus)button.focus();}
+   button.textContent='Copied';feedback.textContent='Server address copied.';
+  }catch{
+   if(id!==current||!button.isConnected)return;
+   button.textContent='Copy address';
+   feedback.textContent='Copy the address from the field below using your device’s copy command.';
+   if(!manual){
+    manual=document.createElement('input');manual.type='text';manual.readOnly=true;
+    manual.className='copy-manual';manual.dataset.copyManual='';
+    manual.setAttribute('aria-label','Server address to copy');
+    manual.setAttribute('autocapitalize','none');manual.spellcheck=false;
+    feedback.after(manual);
+   }
+   manual.value=text;
+   // A delayed permission response must not interrupt someone using another control.
+   if(document.activeElement===button||(origin===document.body&&document.activeElement===origin)){
+    manual.focus();manual.select();
+   }
+  }
+ });
+}
+async function getJSON(url,requireOK=false){
+ try{const r=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(5500)});if((requireOK&&!r.ok)||!r.headers.get('content-type')?.includes('application/json'))return null;return await r.json();}
  catch{return null;}
 }
-if(by('[data-realm-state]'))getJSON('/api/v1/status').then(res=>{
- if(res?.status!=='available'||typeof res.online!=='boolean')return;
- set('[data-realm-state]',res.online?'Server online':'Server offline');
- if(res.online&&Number.isSafeInteger(res.players))set('[data-player-count]',res.players+(res.players===1?' player online':' players online'));
- if(res.online&&res.version)set('[data-game-version]','Java · '+res.version);
- for(const e of document.querySelectorAll('.status-mark'))e.classList.add(res.online?'online':'offline');
-});
-const oldRoutes={home:'/',world:'/discover/',play:'/play/',codex:'/codex/',rankings:'/leaderboards/',systems:'/codex/crafting/',armory:'/codex/weapons-and-armor/',interfaces:'/interfaces/',updates:'/updates/',treasury:'/store/',account:'/players/',rules:'/rules/',privacy:'/privacy/'};
+if(by('[data-realm-state]')){
+ const interval=60000;let timer,active=false,queued=false,generation=0;
+ function renderStatus(res){
+  const available=res?.status==='available'&&typeof res.online==='boolean';
+  const online=available&&res.online===true,offline=available&&res.online===false;
+  set('[data-realm-state]',online?'Server online':offline?'Server offline':'Server status unavailable');
+  const count=online&&Number.isSafeInteger(res.players)&&res.players>=0?res.players:null;
+  set('[data-player-count]',count===null?'':count+(count===1?' player online':' players online'));
+  const version=online&&typeof res.version==='string'?res.version.trim().slice(0,80):'';
+  set('[data-game-version]',version?'Java · '+version:'Java Edition');
+  for(const e of document.querySelectorAll('.status-mark')){
+   e.classList.toggle('online',online);e.classList.toggle('offline',offline);
+  }
+ }
+ function refreshStatus(){
+  clearTimeout(timer);
+  if(document.hidden)return;
+  if(active){queued=true;return;}
+  active=true;queued=false;
+  const id=++generation;
+  getJSON('/api/v1/status',true).then(res=>{
+   if(!document.hidden&&id===generation)renderStatus(res);
+  }).finally(()=>{
+   active=false;
+   if(document.hidden)return;
+   if(queued)refreshStatus();
+   else timer=setTimeout(refreshStatus,interval);
+  });
+ }
+ document.addEventListener('visibilitychange',()=>{
+  clearTimeout(timer);
+  if(document.hidden){generation++;queued=false;renderStatus(null);}
+  else refreshStatus();
+ });
+ refreshStatus();
+}
+const oldRoutes={home:'/',world:'/discover/',play:'/play/',codex:'/codex/',rankings:'/stats/',systems:'/codex/crafting/',armory:'/codex/weapons-and-armor/',interfaces:'/interfaces/',updates:'/updates/',treasury:'/store/',account:'/account-help/',rules:'/rules/',privacy:'/privacy/'};
 if(location.pathname==='/'&&Object.hasOwn(oldRoutes,location.hash.slice(1)))location.replace(oldRoutes[location.hash.slice(1)]);
 const form=by('#codex-search');
 if(form){

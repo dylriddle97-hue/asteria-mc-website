@@ -1,14 +1,16 @@
-# Website and store operations
+# Current Asteria SMP website operations (staged)
+The existing production public host is https://asteriamc.com/ served by Worker `dark-mouse-d344`. The source entry is `modern/production-worker.mjs`; build output is `dist/`. `site/` contains legacy RPG data and some shared source assets; it is NOT a current deployable root. Do not upload it to legacy Pages. No DNS change or new project.
 
-The public site is served by the existing Cloudflare Worker `dark-mouse-d344` at asteriamc.com. The repository's Wrangler configuration currently serves the static `site/` folder. Its `/api/` routes are not active on that production host as of December 16, 2026. The legacy Pages workflow is separate. Do not create another project, alter DNS or enable the backend solely to add a store link.
+## Local release gate — no production deployment
+From the main repository root with Node 24 and Python 3.12:
+```sh
+bash modern/release-build.sh
+```
+The pinned Pillow 13.0.0 build generates production assets, discovers and runs all modern top-level test files, checks generated JavaScript and local links. Missing suites fail the gate. The main-branch packaging workflow publishes only modern `dist/` as a **static review** artifact. It does not bundle a deployable Worker or execute a deployment; no Cloudflare secrets are used. It is not authorization to publish. Existing preview config and separate preview-version workflow are unchanged; do not use them for production.
 
-## Connect the official store
+## Actual release approval
+The paired Atlas candidate must be validated and promoted first, including legacy/new merchant assets and consent-generation privacy; verify exact remote D1 schema and service binding, keep forum and trading closed. Main second. Preserve existing runtime secrets and feature gates, current version / rollback record and real authorization. Wrangler config is `wrangler.toml`; a static review ZIP alone cannot deploy service bindings or the Worker. Do not substitute `wrangler.preview.toml` for the production configuration. Never apply the legacy Pages SQL or change DNS to deploy the SMP site.
 
-1. In Tebex, complete project review and confirm that the store is approved and published. Use the exact hosted store homepage shown in the dashboard. Do not guess from the server name.
-2. In a signed-out browser, confirm the hosted homepage belongs to Asteria and shows only the intended published packages. No purchase is needed to verify the link.
-3. Set `tebexStoreUrl` in `site/config.js` to that confirmed HTTPS `*.tebex.io` homepage. Bump the config asset version in `site/index.html`, commit to main and verify the production deployment. Do not put a Tebex secret, checkout URL, or game server credential in this file.
-4. Open https://asteriamc.com/#treasury on desktop and mobile. The heading and link should both switch to the open state. The link should take you to the official hosted store. If the store is suspended or unpublished, clear the config to hide the purchase path again.
+The current public statistics feed is authoritative from Atlas; account, marketplace and forum routes stay private as configured. Checkout remains closed, no paid competitive or chance rewards. PayNow 1.0.7 is linked on the server but actual provider receipt/refund and catalog must be verified and approved before enabling checkout. Never put encrypted credentials in Git, static assets or QA logs. No account, payment, voting or listing activity is part of the local build.
 
-The site does not create baskets, handle payments or change package delivery. Tebex handles hosted checkout. The existing Minecraft plugin and package delivery need their own acceptance check before a paid launch. A custom storefront domain or embedded catalog would need separate verification and a reviewed code change.
-
-Official reference: https://docs.tebex.io/creators/initial-setup-guide/project-review-process
+See the canonical private Drive Release Register and operator checklist for exact paired artifacts and approved rollout sequence. Staged results are not claims that these changes are already live.

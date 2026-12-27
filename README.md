@@ -1,4 +1,6 @@
-# Asteria MC — Website v0.4
+# Asteria MC — public SMP website
+
+**Current release path:** the production Worker uses `modern/production-worker.mjs` and generated `dist/`; the separate legacy RPG Pages source `site/` is not the current deployment. [Current operations](WEBSITE_OPERATIONS.md). Historical v0.4 notes below are archived context, not instructions to deploy.
 
 A World Beyond the Stars. Public-facing website source for Asteria's medieval fantasy Minecraft server.
 
@@ -19,7 +21,7 @@ A World Beyond the Stars. Public-facing website source for Asteria's medieval fa
 - Expanded the Worker skill allowlist to 17 disciplines and the mastery sync cap to 165 records.
 - Added the latest Compass furniture references and item status notes.
 
-## Deployment
+## Historical v0.4 deployment (do not follow)
 
 - Production site: `https://asteriamc.com/`
 - Cloudflare Pages project: `asteria-mc` (Direct Upload)
@@ -42,7 +44,7 @@ After each push, verify that the latest GitHub Actions run contains a successful
 
 A registry record, offline Paper test, generated resource pack, or browser prototype does not by itself prove a feature is live. Public pages separate production-audit facts, staging verification, and planned work. Connected-client testing and release approval are required before a feature is described as available to players.
 
-## Player database and live game-data bridge
+## Historical RPG player database and game-data bridge
 
 The Worker contains authenticated endpoints for account linking and player synchronization. The production D1 database and Paper exporter are separate release gates; a schema file in Git is not proof that a live database is connected.
 

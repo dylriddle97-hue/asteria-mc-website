@@ -83,6 +83,14 @@ test('generated marketplace has offers for 8 merchants, 13 models and working se
  for(const id of ['live-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
  for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block'])assert.equal(html.split('id="'+id+'"').length,2,id);
  assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-player-balance|three daily/);
- const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/See what is for sale in the Auction House, without signing in/);
+ const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/href="\/marketplace\/"/);assert.match(html,/No sign-in is needed/);
  assert.doesNotMatch(home,/Eligible linked accounts can browse/);
+});
+test('the three Crown types show their in-game icon and value range',()=>{
+ const html=fs.readFileSync('dist/marketplace/index.html','utf8'),section=html.slice(html.indexOf('id="crowns"'),html.indexOf('id="bounties"'));
+ for(const [id,name,value] of [['coin','Celestial Coin','1 to 99 Crowns'],['stack','Minted Stack','100 to 999 Crowns'],['imperial','Imperial Crown','1,000 to 10,000 Crowns']]){
+  assert.ok(section.includes('/assets/crowns/'+id+'.png'),id);assert.ok(fs.existsSync('dist/assets/crowns/'+id+'.png'),id);
+  assert.ok(section.includes('<h3>'+name+'</h3><p class="crown-type-value">'+value+'</p>'),name);
+ }
+ assert.match(section,/may lose carried Crowns if you die/);
 });

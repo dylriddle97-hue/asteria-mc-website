@@ -32,16 +32,14 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  await p.goto(base+'/');
  if(label==='mobile'){
   await p.getByRole('button',{name:'Menu',exact:true}).click();
-  await p.locator('#main-nav').getByRole('link',{name:'Codex archive',exact:true}).waitFor();
+  await p.locator('#main-nav').getByRole('link',{name:'Store',exact:true}).waitFor();
   await p.keyboard.press('Escape');
   check(await p.locator('.nav-toggle').getAttribute('aria-expanded')==='false','Mobile menu does not close on Escape');
  }
- await p.locator('.hero').getByRole('button',{name:'Copy address'}).click();
+ await p.locator('.portal-server').getByRole('button',{name:'Copy address'}).click();
  const copied=await p.evaluate(()=>navigator.clipboard.readText());check(copied==='play.asteriamc.com',label+' copy address');
- await p.getByRole('region',{name:'Enter Asteria'}).getByRole('button',{name:'Copy address'}).click();
- check(await p.evaluate(()=>navigator.clipboard.readText())==='play.asteriamc.com',label+' second copy address');
  check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/?view=account"]').count()===1,label+' Player Hub link');
- check(await p.locator('main .realm-feature-grid > li').count()===7,label+' SMP feature list');
+ check(await p.locator('main .portal-tile').count()===7,label+' home boxes');
  await p.goto(base+'/codex/');
  await p.getByRole('searchbox').fill('Rush Basket');await p.getByRole('button',{name:'Search',exact:true}).click();
  await p.locator('#codex-results').getByRole('link',{name:'Emberbank Rush Basket'}).waitFor();

@@ -15,4 +15,3 @@ export const previousReleaseNotes=Object.freeze([
  Object.freeze({id:'smp-economy-update',status:'Operator testing',title:'A safer Crown economy',summary:'The merchant, Astralite and bounty systems have been updated for more reliable transactions. Existing Crown balances are preserved. Trading and banking remain under closed-beta staff guidance.',href:'/marketplace/',cta:'Explore the Crown economy'}),
  Object.freeze({id:'smp-store-status',status:'Checkout closed',title:'Store preview',summary:'The store is being prepared for guaranteed cosmetic offers. Purchases and delivery are not enabled; paid crate keys are not offered.',href:'/store/',cta:'View the store preview'})
 ]);
-export const homeReleaseNotes=Object.freeze(currentReleaseNotes.slice(0,3));

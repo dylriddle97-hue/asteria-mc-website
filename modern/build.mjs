@@ -3,7 +3,7 @@ import {contentSecurityPolicy} from './response-policy.mjs';
 import {ACCOUNT_URL,ATLAS_URL,LEGACY_REDIRECTS,archiveDetail,indexablePage} from './site-routes.mjs';
 import {storePage} from './store-page.mjs';
 import {earnedCratesPage,earnedCrateTeaser,verifyKeyAssets} from './earned-crates-page.mjs';
-import {marketplaceAccessHero,marketplaceTradingSection,merchantsSection,crownTypes} from './marketplace-access-page.mjs';
+import {bountiesSection,crownTypes,liveMarketSection,marketplaceAccessHero,marketplaceTradingSection,merchantsSection,townServicesSection} from './marketplace-access-page.mjs';
 import {statsPage} from './stats-page.mjs';
 import {votingGuide,votingTeaser} from './voting-page.mjs';
 import {communityPage,joinPage,rulesPage,discoverPage,accountSteps,discordUrl} from './community-pages.mjs';
@@ -270,7 +270,7 @@ for(const c of catalog.values()){
 }
 emit('/account-help/','Open your Player Hub','Learn how to open your private Asteria Player Hub after joining the server and control public statistics.',`<div class="wrap narrow">${title('PRIVATE PLAYER RECORD','Open your Player Hub','Join the server, then click your personal link to open your private Player Hub. Your public gameplay rankings are separate from your private account.')}${accountSteps}<div class="actions">${button(ACCOUNT_URL,'Open My Account','primary')}${button(ATLAS_URL,'Open World Atlas')}</div><p class="notice">Your private bank and map location stay private. All trading happens in the game.</p>${button('/privacy/','Read our privacy information')}</div>`);
 emit('/stats/','Server Statistics','Live public SMP gameplay statistics, rankings and player records.',statsPage,{listing:true});
-emit('/marketplace/','Asteria Marketplace','See live Auction House listings and what each village merchant is buying right now on the Asteria Minecraft server.',`<div class="wrap marketplace-shell">${marketplaceAccessHero}${merchantsSection(badge('OP beta'))}<section class="section" id="crowns"><h2>Physical Crowns &amp; banking</h2>${badge('OP beta')}${crownTypes}</section><section class="section" id="bounties"><h2>Player bounties</h2>${badge('OP beta')}<p>Use <code>/bounty</code> in game to explore the board. Eligible bounties are funded with carried Crowns, not bank balances. Unclaimed payments and refunds remain in escrow.</p></section>${marketplaceTradingSection}</div>`);
+emit('/marketplace/','Asteria Marketplace','Learn how Crowns, merchants, the Auction House and bounties work on the Asteria Minecraft server, and see live listings and offers.',`<div class="wrap marketplace-shell">${marketplaceAccessHero}<section class="section" id="crowns"><h2>Physical Crowns &amp; banking</h2>${badge('OP beta')}${crownTypes}</section>${merchantsSection(badge('OP beta'))}${marketplaceTradingSection(badge('OP beta'))}${liveMarketSection}${bountiesSection(badge('OP beta'))}${townServicesSection}</div>`);
 emit('/store/','Asteria Store','See the five Asteria crate keys, their prices and the chance of every reward.',storePage);
 emit('/vote/','Asteria Voting Guide','Current voting availability and how to support the realm once official voting opens.',votingGuide,{listing:false,trail:[['/community/','Community']],banner:'Voting guide'});
 emit('/crates/','Earned Crates Preview','Preview five staged earned Astralite crate tiers and their rewards. Crate openings are not live yet.',earnedCratesPage,{listing:false,trail:[['/discover/','Discover']],banner:'Earned crates'});

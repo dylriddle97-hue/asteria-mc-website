@@ -17,7 +17,7 @@ test('store page opens with the five crate keys, their dollar prices and closed 
  assert.equal((storePage.match(/class="key-card /g)||[]).length,5);
  for(const t of catalog.tiers){
   assert.ok(storePage.includes('/assets/asteria-'+t.id+'-crate-key.png'));
-  for(const r of t.rewards)assert.ok(storePage.includes('<span>'+r.title.replaceAll("'",'&#39;')+'</span><span>'+r.weight/2+'%</span>'));
+  for(const r of t.rewards)assert.ok(storePage.includes('aria-label="'+r.title.replaceAll("'",'&#39;')+', '+r.weight/2+'% chance"'));
   for(const count of [1,5,10])assert.ok(storePage.includes('data-tier="'+t.id+'" data-count="'+count+'"'));
  }
  assert.ok(storePage.indexOf('id="keys-title"')<storePage.indexOf('id="store-offers"'));

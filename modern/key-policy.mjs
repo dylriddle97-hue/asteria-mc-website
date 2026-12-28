@@ -3,11 +3,11 @@
 // before the live catalogue loads; the price in PayNow is the one that is charged.
 // A pack without a PayNow product ID is shown on the page but cannot be bought.
 const packs={
- common:{1:[199,'639572006399909888'],5:[949,'639572301653741568'],10:[1799,'639572418024701952']},
- starlight:{1:[299,null],5:[1399,null],10:[2699,null]},
- celestial:{1:[499,null],5:[2349,null],10:[4499,null]},
- astral:{1:[799,null],5:[3799,null],10:[7199,null]},
- seasonal:{1:[999,null],5:[4749,null],10:[8999,null]}
+ common:{1:[99,'639572006399909888'],5:[469,'639572301653741568'],10:[899,'639572418024701952']},
+ starlight:{1:[199,null],5:[949,null],10:[1799,null]},
+ celestial:{1:[299,null],5:[1399,null],10:[2699,null]},
+ astral:{1:[399,null],5:[1899,null],10:[3599,null]},
+ seasonal:{1:[499,null],5:[2349,null],10:[4499,null]}
 };
 export const keyName=(tier,count)=>tier[0].toUpperCase()+tier.slice(1)+' Crate Key'+(count===1?'':' ×'+count);
 export const keyOffers=Object.freeze(Object.entries(packs).flatMap(([tier,sizes])=>Object.entries(sizes).map(([size,[price_minor,product_id]])=>

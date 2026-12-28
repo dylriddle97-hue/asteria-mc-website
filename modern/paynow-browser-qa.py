@@ -80,7 +80,15 @@ with sync_playwright() as p:
         check(page.locator('#key-price-astral').inner_text()=='$12.00' and page.locator('#key-each-astral').inner_text()=='for 10 keys')
         page.locator('#key-buy-astral').click();page.locator('#key-buy-astral').click();page.locator('#key-buy-common').click()
         check(page.locator('#cart-total').inner_text()=='Subtotal: $13.00')
-        page.locator('#key-common summary').click();check(page.locator('#key-common .key-rewards li').count()==13 and page.locator('#key-common .key-rewards').is_visible())
+        # Reward preview: every key opens its own window with all 13 rewards and their chances.
+        for tier in ('common','starlight','celestial','astral','seasonal'):
+            box=page.locator('#crate-preview-'+tier);check(not box.is_visible())
+            page.locator('#key-'+tier+' .crate-strip').click();check(box.is_visible());check(box.locator('.crate-slot').count()==13);check(box.locator('.crate-item:visible').count()==1)
+            check(all(n>0 for n in box.locator('img').evaluate_all('async a=>{for(const i of a){i.loading="eager";await i.decode()}return a.map(i=>i.naturalWidth)}')))
+            slot=box.locator('.crate-slot').nth(6);slot.click();check(box.locator('.crate-item').nth(6).is_visible() and slot.get_attribute('aria-pressed')=='true')
+            check(box.evaluate('e=>e.scrollWidth<=e.clientWidth'));check(all(h>=44 for h in box.locator('.crate-slot').evaluate_all('a=>a.map(e=>e.getBoundingClientRect().height)')))
+            page.keyboard.press('Escape');check(not box.is_visible())
+        page.locator('#key-common .key-art').click();check(page.locator('#crate-preview-common').is_visible());page.locator('#crate-preview-common .crate-close').click();check(not page.locator('#crate-preview-common').is_visible())
         page.locator('#store-player').fill('ExamplePlayer')
         check(page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
         if width in (390,1440):page.screenshot(path=str(out/f'store-open-{width}.png'),full_page=True)

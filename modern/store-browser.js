@@ -76,6 +76,22 @@ function showKeys(){
 }
 for(const button of packButtons())button.addEventListener('click',()=>{chosen.set(button.dataset.tier,Number(button.dataset.count));showKeys();});
 for(const tier of keyTiers)by('key-buy-'+tier).addEventListener('click',()=>{const p=keyPack(tier,chosen.get(tier));if(p)add(p);});
+// Reward previews: a key picture or its row of items opens that crate's window.
+for(const link of document.querySelectorAll('[data-preview]')){
+ const dialog=by('crate-preview-'+link.dataset.preview);
+ if(!dialog?.showModal)continue;
+ if(link.classList.contains('crate-strip')){link.setAttribute('role','button');link.setAttribute('aria-haspopup','dialog');}
+ link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();dialog.showModal();});
+ link.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();dialog.showModal();}});
+}
+for(const dialog of document.querySelectorAll('.crate-preview')){
+ const slots=[...dialog.querySelectorAll('.crate-slot')];
+ const show=slot=>{for(const s of slots){const on=s===slot;s.setAttribute('aria-pressed',String(on));by(s.dataset.item).hidden=!on;}};
+ for(const slot of slots){slot.addEventListener('click',()=>show(slot));slot.addEventListener('focus',()=>show(slot));slot.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(slot);});}
+ dialog.querySelector('.crate-close').addEventListener('click',()=>dialog.close());
+ // The dialog has no padding of its own, so a click on it directly is a click beside the window.
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+}
 function showProducts(products){
  grid.replaceChildren();items.clear();selected.clear();showCart();
  for(const p of products){items.set(p.id,p);if(!p.key)addCard(p);}

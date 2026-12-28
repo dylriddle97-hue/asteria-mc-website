@@ -29,3 +29,8 @@ test('Player Hub links open My Account and World Atlas links name the map view',
  }
  for(const page of ['discover/index.html','account-help/index.html'])assert.match(fs.readFileSync('dist/'+page,'utf8'),/href="https:\/\/atlas\.asteriamc\.com\/\?view=map"[^>]*>Open World Atlas</,page);
 });
+test('no page tells a player to type a command to sign in',()=>{
+ const pages=fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>f.endsWith('.html'));
+ assert.ok(pages.length>400);
+ for(const page of pages)assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/\/atlas link/,page);
+});

@@ -11,24 +11,24 @@ const offerEffects=new Map([
 ]);
 const goodId=id=>typeof id==='string'&&/^\d{10,25}$/.test(id);
 const exactEffects=p=>{const expected=offerEffects.get(p.name);return !!expected&&Array.isArray(p.cosmetic_effects)&&p.cosmetic_effects.length===expected.length&&new Set(p.cosmetic_effects).size===expected.length&&expected.every(e=>p.cosmetic_effects.includes(e));};
-const canAdd=p=>!retiredKeyIds.has(p.id)&&p.available===true&&p.currency==='usd'&&Number.isSafeInteger(p.price_minor)&&p.price_minor>0&&p.maxQuantity===1&&exactEffects(p);
+const keyTiers=['common','starlight','celestial','astral','seasonal'],keyCounts=[1,5,10];
+const isKey=p=>!!p.key&&keyTiers.includes(p.key.tier)&&keyCounts.includes(p.key.count);
+const canAdd=p=>p.available===true&&p.currency==='usd'&&Number.isSafeInteger(p.price_minor)&&p.price_minor>0&&p.maxQuantity===1&&(p.key?isKey(p):exactEffects(p));
 function reviewedCatalog(d){
- if(!d||!['available','review','setup','unavailable'].includes(d.state)||!Array.isArray(d.products)||d.products.length>8)throw Error('Invalid catalogue');
+ if(!d||!['available','review','setup','unavailable'].includes(d.state)||!Array.isArray(d.products)||d.products.length>20)throw Error('Invalid catalogue');
  const result=[],ids=new Set(),names=new Set();
  // Validate all rows before rendering anything: no partly-enabled cart if
  // a later row is malformed or repeats an ID or a guaranteed entitlement.
  for(const raw of d.products){
   if(!raw||!goodId(raw.id)||ids.has(raw.id)||typeof raw.name!=='string'||raw.name.length>140||typeof raw.currency!=='string'||!(/^[a-z]{3}$/).test(raw.currency)||!Number.isSafeInteger(raw.price_minor)||raw.price_minor<0)throw Error('Invalid catalogue');
   ids.add(raw.id);
-  if(retiredKeyIds.has(raw.id)||!offerEffects.has(raw.name))continue;
+  if(!isKey(raw)&&(raw.key||!offerEffects.has(raw.name)))continue;
   if(names.has(raw.name))throw Error('Ambiguous catalogue');names.add(raw.name);
   result.push({...raw,description:typeof raw.description==='string'?raw.description.slice(0,1400):'',available:d.state==='available'&&canAdd(raw)});
  }
  return result;
 }
-const conflicts=p=>[...selected.keys()].some(id=>id!==p.id&&items.get(id)?.cosmetic_effects?.some(x=>p.cosmetic_effects.includes(x)));
-// Retired paid key products. They are never listed and can never enter a cart.
-const retiredKeyIds=new Set(['639572006399909888','639572301653741568','639572418024701952','639572516926394368']);
+const conflicts=p=>[...selected.keys()].some(id=>id!==p.id&&items.get(id)?.cosmetic_effects?.some(x=>p.cosmetic_effects?.includes(x)));
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const currency=(amount,code)=>{try{const formatter=new Intl.NumberFormat(undefined,{style:'currency',currency:code.toUpperCase()});return formatter.format(amount/10**formatter.resolvedOptions().maximumFractionDigits);}catch{return 'Price unavailable';}};
 let busy=false;
@@ -38,7 +38,7 @@ function showCart(){
   const p=items.get(id),line=el('div',null,'store-cart-line');
   line.append(el('strong',p.name),el('span',currency(p.price_minor*q,p.currency)));
   const controls=el('div',null,'store-quantity');
-  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);showCart();};controls.append(el('span','One permanent entitlement'),remove);
+  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);showCart();};controls.append(el('span',p.key?(p.key.count===1?'1 key':p.key.count+' keys'):'One permanent entitlement'),remove);
   line.append(controls);cart.append(line);sums.set(p.currency,(sums.get(p.currency)||0)+p.price_minor*q);
  }
  if(!selected.size)cart.append(el('p','Your cart is empty.'));
@@ -50,13 +50,44 @@ function addCard(p){
  const picture=el('div',null,'store-product-image'),img=el('img');img.src=p.image||'/assets/sprites/ui-vault_chest.png';img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{img.onerror=null;img.src='/assets/sprites/ui-vault_chest.png';};picture.append(img);
  const body=el('div',null,'store-product-body');body.append(el('div',canAdd(p)?'Available':'Not yet available','status'),el('h3',p.name),el('p',p.description));
  const bottom=el('div',null,'store-product-bottom');bottom.append(el('strong',currency(p.price_minor,p.currency),'store-price'));
- const btn=el('button',canAdd(p)?'Add to cart':'Coming soon','button primary');btn.type='button';btn.disabled=!canAdd(p);btn.onclick=()=>{if(busy||!canAdd(p))return;if(conflicts(p)){feedback.textContent='This offer overlaps with another cosmetic in your cart. Remove the overlapping offer first.';return;}if(selected.has(p.id)){feedback.textContent='This permanent cosmetic is already in your cart.';return;}selected.set(p.id,1);feedback.textContent=p.name+' added to cart.';showCart();};bottom.append(btn);body.append(bottom);card.append(picture,body);grid.append(card);
+ const btn=el('button',canAdd(p)?'Add to cart':'Coming soon','button primary');btn.type='button';btn.disabled=!canAdd(p);btn.onclick=()=>add(p);bottom.append(btn);body.append(bottom);card.append(picture,body);grid.append(card);
 }
-function showProducts(products){grid.replaceChildren();items.clear();selected.clear();showCart();for(const p of products){items.set(p.id,p);addCard(p);}}
+// The key cards are already on the page. This fills in live prices and turns on what can be bought.
+const chosen=new Map(keyTiers.map(t=>[t,1]));
+const keyPack=(tier,count)=>[...items.values()].find(p=>p.key?.tier===tier&&p.key.count===count);
+const packButtons=()=>[...document.querySelectorAll('.key-pack')];
+function add(p){
+ if(busy||!canAdd(p))return;
+ if(conflicts(p)){feedback.textContent='This offer overlaps with another cosmetic in your cart. Remove the overlapping offer first.';return;}
+ if(selected.has(p.id)){feedback.textContent=p.name+' is already in your cart.';return;}
+ selected.set(p.id,1);feedback.textContent=p.name+' added to cart.';showCart();
+}
+function showKeys(){
+ for(const button of packButtons()){
+  const {tier,count}=button.dataset,p=keyPack(tier,Number(count)),live=!!p&&canAdd(p);
+  button.disabled=!live;button.setAttribute('aria-pressed',String(chosen.get(tier)===Number(count)));
+  if(live)button.querySelector('small').textContent=currency(p.price_minor,p.currency);
+ }
+ for(const tier of keyTiers){
+  const buy=by('key-buy-'+tier),count=chosen.get(tier),p=keyPack(tier,count),live=!!p&&canAdd(p);
+  buy.disabled=!live;buy.textContent=live?'Add to cart':'Not open yet';
+  if(live){by('key-price-'+tier).textContent=currency(p.price_minor,p.currency);by('key-each-'+tier).textContent=count===1?'for 1 key':'for '+count+' keys';}
+ }
+}
+for(const button of packButtons())button.addEventListener('click',()=>{chosen.set(button.dataset.tier,Number(button.dataset.count));showKeys();});
+for(const tier of keyTiers)by('key-buy-'+tier).addEventListener('click',()=>{const p=keyPack(tier,chosen.get(tier));if(p)add(p);});
+function showProducts(products){
+ grid.replaceChildren();items.clear();selected.clear();showCart();
+ for(const p of products){items.set(p.id,p);if(!p.key)addCard(p);}
+ // Start each card on the smallest pack that is for sale.
+ for(const tier of keyTiers)chosen.set(tier,keyCounts.find(n=>{const p=keyPack(tier,n);return p&&canAdd(p);})??1);
+ showKeys();by('store-extras').hidden=!products.some(p=>!p.key);
+ const open=products.some(p=>p.key&&canAdd(p));by('store-state').hidden=open;
+}
 async function load(){try{
  const r=await fetch('/api/store/catalog',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();
  const products=reviewedCatalog(await r.json()),ready=products.some(canAdd);
- status.textContent=ready?'One unit per offer. Overlapping collections cannot be combined.':'Checkout is not open.';
+ status.textContent=ready?'Add keys to your cart, then enter your Minecraft name. One of each pack per order.':'Checkout is not open.';
  showProducts(products);offers.hidden=!ready&&!returned;
  }catch{status.textContent='The store is temporarily unavailable. No payment can be taken here.';showProducts([]);offers.hidden=!returned;}
 }

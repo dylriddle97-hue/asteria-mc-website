@@ -1,22 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {catalog,validateCatalog,verifyKeyAssets,earnedCratesPage,exactKeyDigests} from './earned-crates-page.mjs';
+import {catalog,chance,validateCatalog,verifyKeyAssets,earnedCratesPage,exactKeyDigests} from './earned-crates-page.mjs';
 import {parseBalance,estimate,initPlanner,renderEstimate} from './earned-crates-browser.mjs';
 const clone=()=>structuredClone(catalog);
-test('five exact real keys, staged only, twenty ordered native outcomes',()=>{
+test('five exact real keys, staged only, thirteen rewards each that add up to 100%',()=>{
  verifyKeyAssets();assert.deepEqual(catalog.tiers.map(t=>t.refined_astralite_price),[250,600,1250,2500,4000]);
  assert.deepEqual(catalog.tiers.map(t=>t.weekly_total_key_cap),[null,null,4,2,1]);
  for(const t of catalog.tiers){
-  assert.deepEqual(t.rewards.map(r=>r.chance_percent),[40,30,20,10]);
-  assert.equal(t.rewards.reduce((a,r)=>a+r.chance_percent,0),100);
+  assert.deepEqual(t.rewards.map(r=>r.weight),[20,20,20,20,18,15,15,15,15,14,10,10,8]);
+  assert.equal(t.rewards.reduce((a,r)=>a+chance(r),0),100);
   assert.match(exactKeyDigests[t.id],/^[a-f0-9]{64}$/);
   assert.ok(earnedCratesPage.includes('/assets/asteria-'+t.id+'-crate-key.png'));
   for(const r of t.rewards)assert.ok(earnedCratesPage.includes(r.title.replaceAll("'",'&#39;')));
  }
 });
-test('catalog rejects undocumented live/paid state, wrong price and cap, duplicates and invalid rewards',()=>{
- for(const mutate of [c=>c.status='LIVE',c=>c.paid_keys_enabled=true,c=>c.earned_gameplay_only=false,c=>c.opens_per_key=2,c=>c.tiers.pop(),c=>c.tiers[0].refined_astralite_price=1,c=>c.tiers[2].weekly_total_key_cap=100,c=>c.tiers[0].key_model='bad',c=>c.tiers[0].rewards[1].id=c.tiers[0].rewards[0].id,c=>c.tiers[0].rewards[0].chance_percent=99,c=>c.tiers[1].rewards[3].enchantments={efficiency:99},c=>c.bundle_offers[2].shared_tier_cap=7]){let c=clone();mutate(c);assert.throws(()=>validateCatalog(c));}
+test('catalog rejects undocumented live state, wrong price and cap, duplicates and invalid rewards',()=>{
+ for(const mutate of [c=>c.status='LIVE',c=>c.opens_per_key=2,c=>c.tiers.pop(),c=>c.tiers[0].refined_astralite_price=1,c=>c.tiers[2].weekly_total_key_cap=100,c=>c.tiers[0].key_model='bad',c=>c.tiers[0].rewards[1].id=c.tiers[0].rewards[0].id,c=>c.tiers[0].rewards[0].weight=99,c=>c.tiers[0].rewards[0].weight=18,c=>c.bundle_offers[2].shared_tier_cap=7]){let c=clone();mutate(c);assert.throws(()=>validateCatalog(c));}
 });
 test('calculator input strict integer, no rounding or negative values',()=>{
  for(const [x,y] of [['0',0],['250',250],['2147483647',2147483647],['000001',1],['',null],['-1',null],['1.5',null],['1e3',null],[' 10',null],['2147483648',null],['12345678901',null],['NaN',null],['Infinity',null]])assert.equal(parseBalance(x),y);
@@ -64,21 +64,21 @@ test('progressive planner reads only one static GET; tracks changes, validates i
  doc.nodes['earned-balance'].value='-2';doc.nodes['earned-balance'].events.input();assert.match(doc.nodes['earned-results'].children[0].textContent,/valid whole/);
  assert.equal(calls.length,1);
  const unavailable=dom();await initPlanner(unavailable,async()=>({ok:false}));assert.equal(unavailable.nodes['earned-planner'].hidden,true);
- const changed=dom();await initPlanner(changed,async()=>({ok:true,json:async()=>({...catalog,paid_keys_enabled:true})}));assert.equal(changed.nodes['earned-planner'].hidden,true);
+ const changed=dom();await initPlanner(changed,async()=>({ok:true,json:async()=>({...catalog,status:'LIVE'})}));assert.equal(changed.nodes['earned-planner'].hidden,true);
 });
-test('generated production route is internally linked, noindex, unsellable and omitted from sitemap',()=>{
+test('generated production route is internally linked, noindex, without checkout and omitted from sitemap',()=>{
  const html=fs.readFileSync('dist/crates/index.html','utf8');
  assert.match(html,/<meta name="robots" content="noindex, follow">/);
- assert.match(html,/Installed · redemption closed/);assert.match(html,/Keys and rewards cannot be purchased or claimed/);
+ assert.match(html,/Installed · redemption closed/);assert.match(html,/crate openings and merchant key redemption are disabled/);
  assert.match(html,/\/earned-crates-browser\.mjs/);
  assert.equal((html.match(/class="earned-tier earned-/g)||[]).length,5);
- assert.equal((html.match(/class="earned-reward"/g)||[]).length,20);
- // PayNow’s shared legal-only footer is required sitewide; the earned-crate content remains entirely noncommercial.
+ assert.equal((html.match(/class="earned-reward"/g)||[]).length,65);
+ // PayNow’s shared legal-only footer is required sitewide; the crate guide itself has no prices in dollars and no checkout.
  const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
  assert.doesNotMatch(main,/<form|checkout-status|api\/store|paynow|\$\d/i);
  assert.doesNotMatch(html,/<form|checkout-status|api\/store|\$\d/i);
  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/https:\/\/asteriamc\.com\/crates\//);
  assert.match(fs.readFileSync('dist/discover/index.html','utf8'),/href="\/crates\/">Explore earned crates/);
- for(const t of catalog.tiers){assert.ok(html.includes('id="crate-'+t.id+'"'));assert.ok(fs.readFileSync('dist/store/index.html','utf8').includes('href="/crates/#crate-'+t.id+'"'));}
+ for(const t of catalog.tiers){assert.ok(html.includes('id="crate-'+t.id+'"'));assert.ok(fs.readFileSync('dist/store/index.html','utf8').includes('id="key-'+t.id+'"'));}
  assert.equal(JSON.stringify(JSON.parse(fs.readFileSync('dist/earned-crates.json','utf8'))),JSON.stringify(catalog));
 });

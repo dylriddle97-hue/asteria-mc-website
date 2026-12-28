@@ -1,11 +1,23 @@
 # Asteria PayNow storefront
+
+## Crate keys (Dylan, 2026-12-28)
+Dylan decided on 2026-12-28 to sell all five crate keys for real money, with the crate rewards as they are. This replaces every older statement in this file that keys are earned only or that chance rewards are never sold.
+
+- `modern/key-policy.mjs` lists the 15 packs (1, 5 and 10 keys of each tier) with their PayNow product IDs. A pack with no ID is shown but cannot be bought.
+- A pack can be bought when all of this is true: `PAYNOW_CHECKOUT_ENABLED` is `true`, the PayNow product is enabled, its name is exactly the pack name (such as `Starlight Crate Key ×5`), its price is in USD, it is a one-time purchase and it has exactly one enabled game server. The cosmetic settings below do not apply to keys.
+- PayNow's price is the one charged. The prices in `key-policy.mjs` are shown until the live catalogue loads, so change both together.
+- Delivery is a command on each PayNow product, run when the player is online: `cratekey give {customer.minecraft.name} <tier> <count>`. It has not been tested on the server yet.
+- Rewards and chances come from `modern/earned-crates.json`. It must match the reward table on the server (`RewardPlan.java` in asteria-plugins).
+
+Keep checkout off until crates can be opened by ordinary players, a test purchase has delivered a key that opens a crate, and PayNow has approved the store and live mode is on. While the store is in test mode, open checkout would hand out keys for test payments.
+
 Canonical: https://asteriamc.com/store/. The existing Worker handles the Storefront API; no new DNS, website, database, payment form, or plugin is needed.
 
 ## Configuration (owner, Cloudflare)
 1. PayNow Dashboard → Store settings → Integration type **Headless API**, Website URL **https://asteriamc.com/store/**. Copy the non-secret Store ID.
 2. Create a dedicated minimum-permission API key for read-only product catalog. Do not use server-link tokens or management-wide tokens. Add encrypted Worker secret `PAYNOW_CATALOG_KEY` and variable `PAYNOW_STORE_ID`.
 3. Deploy a checked candidate to the canonical Worker. It defaults to catalogue-only mode. Confirm priced products and image URLs render on mobile and desktop, with PayNow legal links. Clearly marked development concepts are independent of the live provider catalogue and cannot enter a cart.
-4. Verify each actual product's Minecraft fulfillment command, exact server and permissions, including a no-charge test/controlled test mode and restart/retry behavior. Asteria crate keys remain earned gameplay only and not for real-money purchase. Do not add unverified product IDs.
+4. Verify each actual product's Minecraft fulfillment command, exact server and permissions, including a no-charge test/controlled test mode and restart/retry behavior. Do not add unverified product IDs.
 5. In Worker variables set `PAYNOW_FULFILLED_PRODUCT_IDS` to the exact comma-separated PayNow product IDs whose delivery is proven. In this candidate also set exact `PAYNOW_COSMETIC_GAMESERVER_ID` and `PAYNOW_COSMETIC_PRODUCTS` only after approved individual fulfillment verification. Leave all three mappings and `PAYNOW_CHECKOUT_ENABLED` unset during reviews; enable test-mode checkout only when delivery is ready. Complete PayNow's official review and live-mode process before accepting real payments; explicitly approve the production sales toggle separately.
 6. Add Cloudflare rate-limit rules for POST /api/store/checkout and GET /api/store/catalog before enabling checkout. This integration intentionally has no custom card processing, persistent customer tokens or order/account access. Validate checkout origin from an actual test-mode checkout URL before allowing sales. The current redirect allowlist is limited to explicit PayNow checkout hosts.
 7. Confirm supplier review and exact account fulfillment. PayNow handles receipts/taxes and command dispatch; neither provider dispatch acknowledgment nor the return URL is proof the server committed delivery. Verify the local order-line receipt separately.

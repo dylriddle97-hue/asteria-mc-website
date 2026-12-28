@@ -14,17 +14,16 @@ test('verified release dates and eight distinct player-facing entries',()=>{
  assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Installed · closed','Operator testing','Checkout closed']);
  assert.ok(allNotes.every(n=>Object.isFrozen(n)&&/^\/[a-z-]+\/$/.test(n.href)));
 });
-test('no availability or paid crate claim is introduced',()=>{
+test('no feature is called open before it is',()=>{
  assert.match(note('smp-earned-crates').summary,/Redemption and crate openings remain disabled/);
- assert.match(note('smp-earned-crates').summary,/not real-money purchases/);
- assert.match(note('smp-store-status').summary,/Purchases and delivery are not enabled/);
- assert.match(note('smp-store-status').summary,/paid crate keys are not offered/);
+ assert.match(note('smp-earned-crates').summary,/earned with Refined Astralite/);
+ assert.match(note('smp-store-status').summary,/Buying is not open yet/);
  assert.match(note('smp-player-hub-update').summary,/web buying remains disabled/);
  assert.match(note('smp-live-marketplace').summary,/still made in the game, by operators only/);
  assert.match(note('smp-voting-update').summary,/votes and rewards remain disabled/);
  assert.match(note('smp-first-join').summary,/still testing/);
  assert.match(note('smp-community-forum').summary,/not available yet/);
- assert.equal(catalog.status,'STAGED_NOT_LIVE');assert.equal(catalog.paid_keys_enabled,false);
+ assert.equal(catalog.status,'STAGED_NOT_LIVE');
  assert.match(earnedCrateTeaser,/opening and key redemption remain disabled/);
  assert.match(earnedCratesPage,/merchant key redemption are disabled/);
 });

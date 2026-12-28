@@ -15,18 +15,14 @@ test('each key opens a preview with every reward and its chance',()=>{
   assert.ok(storePage.includes('href="/crates/#crate-'+t.id+'"'));
  }
 });
-test('preview art exists and unknown art falls back to a letter',()=>{
- const missing=[];
- for(const r of catalog.tiers.flatMap(t=>t.rewards)){
-  const src=rewardArt(r);
-  if(src)assert.ok(fs.existsSync('site'+src),src);else missing.push(r.material);
- }
- assert.deepEqual([...new Set(missing)].sort(),['coast_armor_trim_smithing_template','netherite_scrap','netherite_upgrade_smithing_template','quartz_block']);
+test('every reward has a picture',()=>{
+ for(const r of catalog.tiers.flatMap(t=>t.rewards)){const src=rewardArt(r);assert.ok(src,r.title);assert.ok(fs.existsSync('site'+src),src);}
+ assert.equal(rewardArt({id:'unknown',material:'unknown'}),null);
 });
 test('the crate page shows a picture and the item text for every reward',()=>{
  const rows=earnedCratesPage.match(/<li class="earned-reward">.*?<\/li>/gs);
  assert.equal(rows.length,65);
- for(const row of rows)assert.match(row,/<img src="\/assets\/(crate|market)-items\/|class="crate-letter"/);
+ for(const row of rows)assert.match(row,/<img src="\/assets\/(crate|market)-items\//);
  assert.ok(earnedCratesPage.includes('Efficiency III · Unbreaking II'));
 });
 test('every special item is a crate reward and has its in-game text',()=>{

@@ -16,3 +16,16 @@ export const rewardPicture=r=>{
  const src=rewardArt(r);
  return src?'<img src="'+src+'" width="16" height="16" alt="" loading="lazy" decoding="async">':'<span class="crate-letter" aria-hidden="true">'+esc(r.title.replace(/^\d+ /,'')[0])+'</span>';
 };
+// Asteria's own enchantments. What each one does comes from its SuperEnchants file on the server
+// (asteria-plugins, crateguard/server-files/SuperEnchants/enchants/custom).
+const roman=['','I','II','III','IV','V'],times=(n,l)=>String(Math.round(n*l*10)/10);
+const customEnchants={
+ 'Asteria Ward':l=>'Monster melee hits do '+times(.5,l)+'% less damage for each piece you wear',
+ 'Celestial Aura':()=>'Sometimes flashes a star burst when a monster hits you',
+ 'Radiant Strike':l=>'+'+times(.2,l)+' damage to monsters',
+ 'Artisan Spark':()=>'Blocks you break sometimes give off sparks',
+ 'Starbolt':l=>times(1,5+2*l)+'% chance to slow a monster you hit',
+ 'Moonwater':l=>'+'+times(5,l)+'% fishing experience',
+ 'Starwoven':l=>times(2,l)+'% chance not to wear down in flight'
+};
+export const customLines=item=>item.custom.map(([name,level])=>({name:name+' '+roman[level],text:customEnchants[name](level)}));

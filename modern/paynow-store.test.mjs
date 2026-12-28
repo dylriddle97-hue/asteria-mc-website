@@ -157,3 +157,11 @@ test('keys stay closed without the checkout switch, and when the PayNow product 
   const calls=[];assert.equal((await storeDispatch(post({...keyOrder,lines}),env,sample(keyProduct,calls))).status,409);assert.ok(!calls.some(([u])=>u.endsWith('/checkouts')));
  }
 });
+test('one address gets a limited number of checkout requests',async()=>{
+ const keys=[],limited=success=>({...env,STORE_CHECKOUT_LIMIT:{limit:async({key})=>{keys.push(key);return {success};}}});
+ let calls=[];const blocked=await storeDispatch(post(keyOrder),limited(false),sample(keyProduct,calls));
+ assert.equal(blocked.status,429);assert.equal(calls.length,0);
+ calls=[];assert.equal((await storeDispatch(post(keyOrder),limited(true),sample(keyProduct,calls))).status,200);
+ assert.equal(keys.length,2);assert.ok(keys.every(k=>typeof k==='string'&&k.length>0));
+ assert.equal((await storeDispatch(get(),limited(false),sample(keyProduct))).status,200);
+});

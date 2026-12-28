@@ -9,6 +9,11 @@ const id=v=>typeof v==='string'&&/^\d{10,25}$/.test(v);
 const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 function approvedIds(env){return new Set(String(env.PAYNOW_FULFILLED_PRODUCT_IDS||'').split(',').map(s=>s.trim()).filter(id));}
 function configured(env){return id(env.PAYNOW_STORE_ID)&&typeof env.PAYNOW_CATALOG_KEY==='string'&&!!env.PAYNOW_CATALOG_KEY;}
+// Each accepted checkout request makes several PayNow calls, so one address gets a few tries a minute.
+async function overLimit(env,req){
+ const key=req.headers.get('CF-Connecting-IP');
+ return !!env.STORE_CHECKOUT_LIMIT&&!!key&&!(await env.STORE_CHECKOUT_LIMIT.limit({key})).success;
+}
 function enabled(env,req){return !isPreview(req,env)&&env.PAYNOW_CHECKOUT_ENABLED==='true';}
 // Limit all provider responses and distinguish phases without returning or logging provider content.
 const maxProviderBytes=2*1024*1024;
@@ -102,6 +107,7 @@ export async function storeDispatch(req,env,fetcher=fetch){
  if(path!=='/api/store/checkout'||req.method!=='POST')return reply({error:'Not found'},404);
  if(!configured(env)||!enabled(env,req))return reply({error:'Checkout is not open yet.'},503);
  if(req.headers.get('Origin')!==url.origin||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply({error:'Invalid request'},403);
+ if(await overLimit(env,req))return reply({error:'Too many tries. Wait a minute, then try again.'},429);
  let data;const inputBudget=deadline(5000);
  try{data=await readJson(req,inputBudget,4096);}
  catch(e){

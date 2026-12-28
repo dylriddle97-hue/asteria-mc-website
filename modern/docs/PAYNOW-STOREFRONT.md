@@ -6,12 +6,14 @@ Dylan decided on 2026-12-28 to sell all five crate keys for real money, with the
 - `modern/key-policy.mjs` lists the 15 packs (1, 5 and 10 keys of each tier) with their PayNow product IDs. A pack with no ID is shown but cannot be bought.
 - A pack can be bought when all of this is true: `PAYNOW_CHECKOUT_ENABLED` is `true`, the PayNow product is enabled, its name is exactly the pack name (such as `Starlight Crate Key ×5`), its price is in USD, it is a one-time purchase and it has exactly one enabled game server. The cosmetic settings below do not apply to keys.
 - PayNow's price is the one charged. The prices in `key-policy.mjs` are shown until the live catalogue loads, so change both together.
-- Delivery is a command on each PayNow product, run when the player is online: `asteriakeys give {customer.minecraft.uuid} <tier> <count>` (AsteriaCrateGuard 0.5.1 or later). It keeps a key that does not fit until the player has room. Do not use `cratekey give`: it loses the key when the inventory is full. A real PayNow delivery has not been tested yet.
+- Delivery is a command on each PayNow product, run when the player is online: `asteriakeys give {customer.minecraft.uuid} <tier> <count>` (AsteriaCrateGuard 0.5.1 or later). It keeps a key that does not fit until the player has room. Do not use `cratekey give`: it loses the key when the inventory is full. A key assigned in PayNow arrived in the game on 2026-12-28.
 - Rewards and chances come from `modern/earned-crates.json`. It must match the reward table on the server (`RewardPlan.java` in asteria-plugins).
 
 Crate openings are a separate step on the server.
 
-Keep checkout off until crates can be opened by ordinary players, a test purchase has delivered a key that opens a crate, and PayNow has approved the store and live mode is on. While the store is in test mode, open checkout would hand out keys for test payments.
+Checkout is switched on in `wrangler.toml` (`PAYNOW_CHECKOUT_ENABLED`), because PayNow's review needs a checkout that works. Dylan approved this on 2026-12-28, knowing that a test payment gives real keys while PayNow is in test mode. Only whitelisted players can use them. One address can send 10 checkout requests a minute.
+
+Do not switch on live mode in PayNow until an ordinary player has opened a crate with a key from PayNow.
 
 Canonical: https://asteriamc.com/store/. The existing Worker handles the Storefront API; no new DNS, website, database, payment form, or plugin is needed.
 

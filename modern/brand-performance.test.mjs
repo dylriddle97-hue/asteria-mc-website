@@ -32,7 +32,7 @@ print('BRAND_ASSET_PASS 7 lossless variants, 3 unchanged original masters')
  assert(bytes(['asteria-nav-monogram-128','asteria-nav-lettering-288','asteria-store-emblem-512'])<=200000);
 
 });
-test('all real pages use responsive header masters and preserve canonical social card; hidden store logo is lazy',()=>{
+test('all real pages use responsive header masters and preserve canonical social card',()=>{
  const inventory=JSON.parse(fs.readFileSync('dist/data/page-inventory.json','utf8'));
  const paths=inventory.map(x=>x.url).concat(['/404.html','/vote/','/crates/']);
  let count=0;
@@ -43,7 +43,6 @@ test('all real pages use responsive header masters and preserve canonical social
   assert.match(html,/<img class="nav-lettering" src="\/assets\/asteria-nav-lettering\.webp" srcset="\/assets\/web\/asteria-nav-lettering-144\.webp 144w, \/assets\/web\/asteria-nav-lettering-288\.webp 288w, \/assets\/asteria-nav-lettering\.webp 480w" sizes="[^"]+" width="480" height="100" alt="">/);
   assert.match(html,/<meta property="og:image" content="https:\/\/asteriamc\.com\/assets\/asteria-square\.png">/);
   assert.match(html,/<meta name="twitter:image" content="https:\/\/asteriamc\.com\/assets\/asteria-square\.png">/);
-  if(url==='/store/')assert.match(html,/<img src="\/assets\/asteria-square\.png" srcset="\/assets\/web\/asteria-store-emblem-256\.webp 256w, \/assets\/web\/asteria-store-emblem-512\.webp 512w, \/assets\/web\/asteria-store-emblem-768\.webp 768w, \/assets\/asteria-square\.png 1024w" sizes="[^"]+" loading="lazy" width="210" height="210" alt="Asteria compass emblem">/);
   ++count;
  }
  assert(count>=494);console.log('BRAND_LAYOUT_PASS',count,'authored pages, original metadata retained');

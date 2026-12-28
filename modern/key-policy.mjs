@@ -1,0 +1,20 @@
+// Crate keys sold through PayNow. Each pack is its own PayNow product, so the pack size
+// never depends on a quantity sent by the browser. The prices here are what the page shows
+// before the live catalogue loads; the price in PayNow is the one that is charged.
+// A pack without a PayNow product ID is shown on the page but cannot be bought.
+const packs={
+ common:{1:[99,'639572006399909888'],5:[469,'639572301653741568'],10:[899,'639572418024701952']},
+ starlight:{1:[199,'641330334050287616'],5:[949,'641330579765198848'],10:[1799,'641330846283862016']},
+ celestial:{1:[299,'641331002014171136'],5:[1399,'641331064924536832'],10:[2699,'641331129223221248']},
+ astral:{1:[399,'641331331170570240'],5:[1899,'641331394026405888'],10:[3599,'641331462594895872']},
+ seasonal:{1:[499,'641331671739662336'],5:[2349,'641331735568588800'],10:[4499,'641331805227585536']}
+};
+export const keyName=(tier,count)=>tier[0].toUpperCase()+tier.slice(1)+' Crate Key'+(count===1?'':' ×'+count);
+export const keyOffers=Object.freeze(Object.entries(packs).flatMap(([tier,sizes])=>Object.entries(sizes).map(([size,[price_minor,product_id]])=>
+ Object.freeze({tier,count:Number(size),name:keyName(tier,Number(size)),price_minor,product_id}))));
+export const keyProducts=new Map(keyOffers.filter(o=>o.product_id).map(o=>[o.product_id,o]));
+// A key product must be a plain one-time purchase under the exact name of its pack.
+export function sellableKey(p,offer){
+ return !!offer&&p.name===offer.name&&p.currency==='usd'&&p.pricing.price_final>0&&
+  p.remove_after_enabled===false&&p.trial?.enabled===false&&p.tier_group_id==null&&p.deliverable_actions?.grant_giftcard!==true;
+}

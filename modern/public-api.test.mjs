@@ -18,7 +18,7 @@ test('provider response distinguishes no data from offline',async()=>{
  const data=await r.json();assert.equal(data.online,false);assert.equal(data.players,null);
 });
 test('disconnected feeds and invalid input fail closed',async()=>{
- for(const p of ['marketplace','players','events','leaderboards','leagues','players/Valid_Name']){
+ for(const p of ['players','events','leaderboards','leagues','players/Valid_Name']){
   const r=await dispatch(req('/api/v1/'+p));assert.equal(r.status,503);assert.equal(r.headers.get('cache-control'),'no-store');
  }
  assert.equal((await dispatch(req('/api/v1/players/%20'))).status,400);

@@ -81,7 +81,7 @@ function mount(root){
    if(box.dataset.shown===id)continue;
    box.dataset.shown=id;
    if(next)box.replaceChildren(make('p',next,'trade-detail'));
-   else{const list=make('ul',null,'merchant-offer-list');list.append(...offers.map(offerRow));box.replaceChildren(make('p','Buying now','merchant-offer-title'),list);}
+   else{const list=make('ul',null,'merchant-offer-list');list.append(...offers.map(offerRow));const head=make('div',null,'merchant-offer-head');head.append(make('p','Buying now','merchant-offer-title'),make('p',null,'merchant-time-left'));box.replaceChildren(head,list);}
    // A merchant that starts trading in the game moves to the active group by itself.
    if(planned&&offers){
     const status=card.querySelector('.merchant-status');status.textContent='Live · OP beta';status.classList.remove('planned');
@@ -90,6 +90,9 @@ function mount(root){
     $('planned-block').hidden=!$('planned-block').querySelector('article');
    }
   }
+  // Time left for the offers on show. Text changes in place, so the offer list is not rebuilt.
+  if(merchants){const left='New items in '+timeLeft(merchants.changesAt-now());
+   for(const e of document.querySelectorAll('.merchant-time-left'))if(e.textContent!==left)e.textContent=left;}
   const line=$('merchant-change');line.hidden=!merchants;
   if(merchants)line.textContent='New offers at '+clock.format(new Date(merchants.changesAt*1000))+' your time (in '+timeLeft(merchants.changesAt-now())+'). Each player can earn up to '+crowns(merchants.cap)+' a day from all merchants together.';
  }

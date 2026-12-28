@@ -1,7 +1,7 @@
 // Progressive disclosure: keep actual DOM and visual focus order identical.
-// No JavaScript means the navigation remains visible, with Play Now following it.
+// No JavaScript means the navigation remains visible, with Join Discord following it.
 export function setupNavigation(doc,win){
- const toggle=doc.querySelector('.nav-toggle'), nav=doc.querySelector('#main-nav'), play=doc.querySelector('.nav-play'), header=doc.querySelector('.navwrap');
+ const toggle=doc.querySelector('.nav-toggle'), nav=doc.querySelector('#main-nav'), play=doc.querySelector('.nav-discord'), header=doc.querySelector('.navwrap');
  if(!toggle||!nav||!play||!header)return;
  const small=win.matchMedia('(max-width: 1080px)');
  let moving=false, lastFocus=null;

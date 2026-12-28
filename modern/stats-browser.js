@@ -136,7 +136,7 @@ function showPlayer(row,{open=true,origin=null}={}){
  }
  const combat=make('div',null,'stats-profile-metric stats-profile-derived');
  combat.append(icon('player_kills'),make('dt','Player kills / deaths'),make('dd',row.deaths>0?(row.player_kills/row.deaths).toFixed(2):(row.player_kills?'No deaths':'—')));dl.append(combat);
- $('stats-player-note').textContent='All-time public gameplay record. No private account information is shown.';
+ $('stats-player-note').textContent='All-time public gameplay record from Plan Player Analytics. No private account information is shown.';
  if(open){writeURL('replace',activePlayer);if(!modal.open){profileOrigin=recordToken(origin);modal.showModal();}$('stats-copy-feedback').textContent='';}
 }
 $('stats-close').onclick=()=>clearProfile();
@@ -161,7 +161,7 @@ function podium(data){
 function render(data){
  const previous=document.activeElement;
  result=data;for(const[k,v]of cards)if(k!=='online')v.textContent=format(k,data.totals[k]);
- $('stats-status').textContent=data.totals.players?'Live gameplay records':'Connected · no public records';$('stats-status').dataset.state='available';
+ $('stats-status').textContent=data.totals.players?'Plan statistics connected':'Connected · no public records';$('stats-status').dataset.state='available';
  $('stats-stamp').textContent=data.totals.updated?'Last sync: '+new Date(data.totals.updated*1000).toLocaleString():'No public records yet';
  chart(data.history);podium(data);const table=$('stats-table'),body=table.tBodies[0];body.replaceChildren();
  for(const row of data.rows){

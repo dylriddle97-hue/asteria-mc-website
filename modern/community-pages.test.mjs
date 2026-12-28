@@ -47,13 +47,13 @@ test('nine charter sections with exact unique anchors, adult eligibility not adu
  const ids=[...rulesPage.matchAll(/<section class="community-rule" id="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(ids.length,9);assert.equal(new Set(ids).size,9);
  assert.deepEqual(links(rulesPage).filter(x=>x.startsWith('#')),['#eligibility',...ids.map(x=>'#'+x)]);
- for(const phrase of ['aged 18 or older','does not make explicit sexual content','No harassment','hidden coordinates','No hacked clients','during the closed beta','counterfeit currency','store is currently closed to checkout','contact staff privately','request a review'])assert.ok(rulesPage.includes(phrase),phrase);
+ for(const phrase of ['aged 18 or older','does not make explicit sexual content','No harassment','hidden coordinates','No hacked clients','during the closed beta','counterfeit currency','Buy only in the store on this website','contact staff privately','request a review'])assert.ok(rulesPage.includes(phrase),phrase);
  assert.ok(links(rulesPage).includes('https://www.minecraft.net/en-us/usage-guidelines'));
 });
 test('six SMP activity cards, accurate feature state and archived RPG boundary',()=>{
  const html=pages[3];
  assert.equal((html.match(/class="community-way-top"/g)||[]).length,6);
- for(const phrase of ['Live · closed beta','Live · private','Operator testing','web buying is not enabled','Live statistics','More ways to play','not active SMP features'])assert.ok(html.includes(phrase));
+ for(const phrase of ['Live · closed beta','Live · private','Operator testing','the website does not sell marketplace items','Live statistics','More ways to play','not active SMP features'])assert.ok(html.includes(phrase));
  assert.doesNotMatch(html,/market-plaza|home-feature-/);
  assert.ok(links(html).includes('/archive/'));
 });

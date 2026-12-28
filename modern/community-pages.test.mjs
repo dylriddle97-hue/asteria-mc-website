@@ -6,13 +6,12 @@ import {votingTeaser} from './voting-page.mjs';
 import {earnedCrateTeaser} from './earned-crates-page.mjs';
 const pages=[communityPage(votingTeaser),joinPage('<div data-test-status>Current server status</div>'),rulesPage,discoverPage(earnedCrateTeaser)];
 const links=s=>[...s.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-test('Discord exact named server link, no fabricated invite or silent data forwarding',()=>{
- assert.equal(discordUrl,'https://discord.com/channels/1581830417487495301');
+test('Discord uses only the owner’s permanent invite, no other link or silent data forwarding',()=>{
+ assert.equal(discordUrl,'https://discord.gg/7rNe927YH5');
  for(const html of pages.slice(0,2)){
   assert.equal(links(html).filter(x=>x===discordUrl).length,2);
-  assert.match(html,/direct server link opens Discord; it is not an invitation/);
-  assert.match(html,/access depends on the server’s settings/);
-  assert.doesNotMatch(html,/discord\.gg|discord\.com\/invite|discord\.com\/channels\/[^"]+[?#]|<iframe|<form|<script/i);
+  assert.match(html,/Joining Discord does not add you to the Minecraft whitelist/);
+  assert.doesNotMatch(html,/discord\.gg\/(?!7rNe927YH5")|discord\.com\/(?:invite|channels)|<iframe|<form|<script/i);
   assert.match(html,/referrerpolicy="no-referrer" rel="noreferrer"/);
  }
 });

@@ -48,7 +48,7 @@ Deployment process: review the patch on top of the current main release; deploy 
 Contract: https://docs.paynow.gg/storefront-api/products/ and https://docs.paynow.gg/self-hosted-webstores/building-a-storefront/.
 
 ## Dec 25 cosmetic catalogue staging
-The four proposed cosmetic cards were removed from the store page on 2026-12-28 at the owner's request. The Worker still knows the four guaranteed cosmetics (`cosmetic-policy.mjs`), and the store page keeps the cart and checkout hidden until the provider catalogue returns an offer that can really be bought.
+The four proposed cosmetic cards were removed from the store page on 2026-12-28 at the owner's request. The Worker still knows the four guaranteed cosmetics (`cosmetic-policy.mjs`), and the store page keeps the cart and checkout hidden until the provider catalogue returns an offer that can really be bought. The cart opens from a button in the header of the store page, which shows the number of items and the total. No other page has the button.
 
 Additional mandatory independent storefront configuration after approval and verified actual test receipts:
 - `PAYNOW_COSMETIC_GAMESERVER_ID`: exact verified Asteria Minecraft gameserver ID; never publish it as an API response.
@@ -80,4 +80,4 @@ PayNow’s self-hosted storefront guidance requires its terms, user agreement, p
 
 ## Reward preview on the key cards
 
-Each key card shows seven of its rewards. The row of items and the key picture open a window with all 13 rewards, their chances, and the text players see on the item. `crate-preview.mjs` builds it from `earned-crates.json` (rewards and chances) and `crate-items.json` (item text, copied from the relic definitions in asteria-plugins `crateguard`). The pictures in `site/assets/crate-items` come from the same package. When crate rewards change on the server, update both JSON files and the pictures. Netherite Scrap, the Netherite Upgrade Template, the Coast Armor Trim and Quartz Blocks have simple pictures drawn for this website, not the game's own art. An item without a picture shows its first letter.
+Each key card shows seven of its rewards. The row of items and the key picture open a window with all 13 rewards, their chances, and the text players see on the item. `crate-preview.mjs` builds it from `earned-crates.json` (rewards and chances) and `crate-items.json` (item text and enchantments, copied from the reward files in asteria-plugins `crateguard/server-files/ExcellentCrates`; the text for Asteria's own enchantments is in `crate-items.mjs`). The pictures in `site/assets/crate-items` come from the same package. When crate rewards change on the server, update both JSON files and the pictures. Netherite Scrap, the Netherite Upgrade Template, the Coast Armor Trim and Quartz Blocks have simple pictures drawn for this website, not the game's own art. An item without a picture shows its first letter.

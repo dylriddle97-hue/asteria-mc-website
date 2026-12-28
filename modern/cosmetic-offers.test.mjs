@@ -21,6 +21,7 @@ test('store page opens with the five crate keys, their dollar prices and closed 
   for(const count of [1,5,10])assert.ok(storePage.includes('data-tier="'+t.id+'" data-count="'+count+'"'));
  }
  assert.ok(storePage.indexOf('id="keys-title"')<storePage.indexOf('id="store-offers"'));
+ assert.match(storePage,/<h1>Asteria Store<\/h1><p class="store-thanks">/);
  assert.match(storePage,/Not open yet/);
  assert.match(storePage,/<div id="store-offers" hidden>/);
  assert.equal((crateKeys.match(/<button\b/g)||[]).length,20);

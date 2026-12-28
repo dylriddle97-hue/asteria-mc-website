@@ -1,5 +1,5 @@
 import {chance} from './earned-crates-page.mjs';
-import {crateItems,rewardPicture} from './crate-items.mjs';
+import {crateItems,customLines,rewardPicture} from './crate-items.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const SHOWN=7;
@@ -16,7 +16,7 @@ export const previewKey=t=>'<a class="key-art" href="'+href(t)+'" data-preview="
 function details(t,r,i){
  const item=crateItems[r.id],lines=(list,cls)=>list.map(x=>'<li class="'+cls+'">'+esc(x)+'</li>').join('');
  return '<div class="crate-item" id="crate-item-'+t.id+'-'+i+'"'+(i?' hidden':'')+'><h3>'+esc(r.title)+'</h3>'+
-  (item?'<ul>'+lines(item.enchantments,'crate-enchant')+lines([item.set],'crate-set')+lines([item.flavor],'crate-flavor')+lines(item.effects,'crate-effect')+'</ul>':'')+
+  (item?'<ul>'+lines(item.enchantments,'crate-enchant')+customLines(item).map(e=>'<li class="crate-custom"><strong>'+esc(e.name)+'</strong> <span>'+esc(e.text)+'</span></li>').join('')+lines([item.set],'crate-set')+lines([item.flavor],'crate-flavor')+lines(item.effects,'crate-effect')+'</ul>':'')+
   '<p class="crate-chance"><strong>'+chance(r)+'%</strong> chance</p></div>';
 }
 export const previewDialog=t=>'<dialog class="crate-preview key-'+t.id+'" id="crate-preview-'+t.id+'" aria-labelledby="crate-preview-title-'+t.id+'">'+

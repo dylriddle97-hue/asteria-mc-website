@@ -24,8 +24,8 @@ test('no feature is called open before it is',()=>{
  assert.match(note('smp-first-join').summary,/still testing/);
  assert.match(note('smp-community-forum').summary,/not available yet/);
  assert.equal(catalog.status,'STAGED_NOT_LIVE');
- assert.match(earnedCrateTeaser,/opening and key redemption remain disabled/);
- assert.match(earnedCratesPage,/merchant key redemption are disabled/);
+ assert.match(earnedCrateTeaser,/Merchant key redemption remains disabled/);
+ assert.match(earnedCratesPage,/Merchant key redemption remains disabled/);
 });
 test('home page has only the info boxes, with How to join first and in the large box',()=>{
  const h=home(),main=h.slice(h.indexOf('<main'),h.indexOf('</main>'));

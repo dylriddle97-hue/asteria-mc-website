@@ -9,6 +9,11 @@ const id=v=>typeof v==='string'&&/^\d{10,25}$/.test(v);
 const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
 function approvedIds(env){return new Set(String(env.PAYNOW_FULFILLED_PRODUCT_IDS||'').split(',').map(s=>s.trim()).filter(id));}
 function configured(env){return id(env.PAYNOW_STORE_ID)&&typeof env.PAYNOW_CATALOG_KEY==='string'&&!!env.PAYNOW_CATALOG_KEY;}
+// Each accepted checkout request makes several PayNow calls, so one address gets a few tries a minute.
+async function overLimit(env,req){
+ const key=req.headers.get('CF-Connecting-IP');
+ return !!env.STORE_CHECKOUT_LIMIT&&!!key&&!(await env.STORE_CHECKOUT_LIMIT.limit({key})).success;
+}
 function enabled(env,req){return !isPreview(req,env)&&env.PAYNOW_CHECKOUT_ENABLED==='true';}
 // Limit all provider responses and distinguish phases without returning or logging provider content.
 const maxProviderBytes=2*1024*1024;
@@ -76,7 +81,8 @@ function products(raw,env,req){
  for(const p of raw)if(id(p?.id)){if(seen.has(p.id))throw new ProviderFailure('provider_duplicate_product');seen.add(p.id);}
  return raw.filter(p=>id(p?.id)&&p.store_id===env.PAYNOW_STORE_ID&&p.hidden===false&&typeof p.name==='string'&&p.allow_one_time_purchase===true&&p.allow_subscription===false&&Array.isArray(p.custom_variables)&&p.custom_variables.length===0&&Number.isSafeInteger(p.pricing?.price_final)&&p.pricing.price_final>=0&&typeof p.currency==='string'&&/^[a-z]{3}$/.test(p.currency)).map(p=>{
    const games=Array.isArray(p.gameservers)?p.gameservers.filter(g=>g?.enabled===true&&id(g.id)):[];
-   const stockReady=p.stock==null||(p.stock.available_to_purchase===true&&Number.isSafeInteger(p.stock.customer_available)&&p.stock.customer_available>0);
+   // A signed-in customer's catalogue has customer_available -1 when the product has no stock limit.
+   const stockReady=p.stock==null||(p.stock.available_to_purchase===true&&Number.isSafeInteger(p.stock.customer_available)&&(p.stock.customer_available>0||p.stock.customer_available===-1));
    const offer=cosmeticOffers[mapping.get(p.id)];
    const key=keyProducts.get(p.id);
    const ready=key?sellableKey(p,key)&&games.length===1&&stockReady&&withinSaleWindow(p,now):!!offer&&allowed.has(p.id)&&id(p.version_id)&&versions.get(p.id)===p.version_id&&permanentCosmetic(p)&&p.name===offer.name&&p.currency==='usd'&&p.pricing.price_final>0&&id(env.PAYNOW_COSMETIC_GAMESERVER_ID)&&games.length===1&&games[0].id===env.PAYNOW_COSMETIC_GAMESERVER_ID&&stockReady&&withinSaleWindow(p,now);
@@ -102,6 +108,7 @@ export async function storeDispatch(req,env,fetcher=fetch){
  if(path!=='/api/store/checkout'||req.method!=='POST')return reply({error:'Not found'},404);
  if(!configured(env)||!enabled(env,req))return reply({error:'Checkout is not open yet.'},503);
  if(req.headers.get('Origin')!==url.origin||!/^application\/json(?:\s*;|$)/i.test(req.headers.get('Content-Type')||''))return reply({error:'Invalid request'},403);
+ if(await overLimit(env,req))return reply({error:'Too many tries. Wait a minute, then try again.'},429);
  let data;const inputBudget=deadline(5000);
  try{data=await readJson(req,inputBudget,4096);}
  catch(e){

@@ -22,7 +22,7 @@ export const crateKeys='<section class="key-shop" aria-labelledby="keys-title"><
 export const storePage=`<div class="wrap store-shell">
 <header class="store-title"><h1>Store</h1><p class="store-state" id="store-state"><strong>Not open yet</strong> <span>You can look at the keys and prices. Buying starts soon.</span></p></header>
 ${crateKeys}
-<p>Open a crate preview and select an item to see its odds and proposed enchantments. The enchantment update is not live.</p>
+<p>The reward previews show the installed in-game crate catalogue, including enchantments and odds. Merchant key redemption is still closed. Displayed prices are not confirmation of checkout availability.</p>
 ${catalog.tiers.map(previewDialog).join('')}
 <div id="store-offers" hidden><div class="store-notice notice" role="status" id="store-status"></div>
 <div class="store-layout"><section id="store-extras" aria-labelledby="store-products-title" hidden><h2 id="store-products-title">Official offers</h2><div class="store-products" id="store-products"></div></section>

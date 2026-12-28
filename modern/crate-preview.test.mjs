@@ -23,7 +23,8 @@ test('the crate page shows a picture and the item text for every reward',()=>{
  const rows=earnedCratesPage.match(/<li class="earned-reward">.*?<\/li>/gs);
  assert.equal(rows.length,65);
  for(const row of rows)assert.match(row,/<img src="\/assets\/(crate|market)-items\//);
- assert.ok(earnedCratesPage.includes('Efficiency III · Unbreaking II'));
+ assert.ok(earnedCratesPage.includes('Asteria Ward I'));
+ assert.ok(earnedCratesPage.includes('Protection II'));
 });
 test('every special item is a crate reward and has its in-game text',()=>{
  const ids=new Set(catalog.tiers.flatMap(t=>t.rewards.map(r=>r.id)));
@@ -33,20 +34,15 @@ test('every special item is a crate reward and has its in-game text',()=>{
   assert.doesNotMatch(JSON.stringify(item),/[&§]/);
  }
 });
-test('candidate enchantments are explicitly separated from current crate stats',()=>{
- const snapshot=JSON.parse(fs.readFileSync(new URL('./enchant-preview.json',import.meta.url)));
- assert.equal(Object.keys(snapshot.items).length,50);
- assert.ok(Object.values(snapshot.items).every(row=>!('mending' in row.vanilla)));
- for(const kind of ['custom','vanilla']){
-  const count=Object.values(snapshot.items).reduce((n,x)=>n+Object.keys(x[kind]).length,0);
-  assert.equal(count,kind==='custom'?60:126);
- }
+
+test('installed reward catalogue has exact verified assignment totals and quantities',()=>{
+ const items=Object.values(crateItems);
+ assert.equal(items.length,50);
+ assert.equal(items.reduce((n,x)=>n+x.enchantments.length,0),126);
+ assert.equal(items.reduce((n,x)=>n+x.customEnchantments.length,0),60);
+ assert.equal(items.filter(x=>x.customEnchantments.length===0).length,9);
+ assert.ok(items.every(x=>x.enchantments.every(e=>!e.includes('Mending'))));
  assert.equal((storePage.match(/Reward quantity:/g)||[]).length,65);
- assert.equal((storePage.match(/Enchantment preview \(not live\)/g)||[]).length,50);
- assert.equal((storePage.match(/No new custom enchantments/g)||[]).length,9);
- for(const tier of catalog.tiers){
-  assert.equal(tier.rewards.length,13);
-  assert.equal(tier.rewards.reduce((n,r)=>n+r.weight,0),200);
-  for(const r of tier.rewards.filter(x=>crateItems[x.id]))assert.ok(snapshot.items[r.id]);
- }
+ assert.ok(storePage.includes('Merchant key redemption is still closed'));
+ assert.ok(earnedCratesPage.includes('normal-player testing is pending'));
 });

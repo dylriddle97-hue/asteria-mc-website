@@ -157,3 +157,16 @@ test('keys stay closed without the checkout switch, and when the PayNow product 
   const calls=[];assert.equal((await storeDispatch(post({...keyOrder,lines}),env,sample(keyProduct,calls))).status,409);assert.ok(!calls.some(([u])=>u.endsWith('/checkouts')));
  }
 });
+test('one address gets a limited number of checkout requests',async()=>{
+ const keys=[],limited=success=>({...env,STORE_CHECKOUT_LIMIT:{limit:async({key})=>{keys.push(key);return {success};}}});
+ let calls=[];const blocked=await storeDispatch(post(keyOrder),limited(false),sample(keyProduct,calls));
+ assert.equal(blocked.status,429);assert.equal(calls.length,0);
+ calls=[];assert.equal((await storeDispatch(post(keyOrder),limited(true),sample(keyProduct,calls))).status,200);
+ assert.equal(keys.length,2);assert.ok(keys.every(k=>typeof k==='string'&&k.length>0));
+ assert.equal((await storeDispatch(get(),limited(false),sample(keyProduct))).status,200);
+});
+test('a pack without a stock limit can be bought: PayNow answers -1 for a signed-in customer',async()=>{
+ const unlimited={...keyProduct,stock:{available_to_purchase:true,customer_available:-1}};
+ assert.equal((await storeDispatch(post(keyOrder),env,sample(unlimited))).status,200);
+ for(const stock of [{available_to_purchase:false,customer_available:-1},{available_to_purchase:true,customer_available:-2}])assert.equal((await storeDispatch(post(keyOrder),env,sample({...keyProduct,stock}))).status,409);
+});

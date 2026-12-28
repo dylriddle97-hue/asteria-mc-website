@@ -38,6 +38,11 @@ test('join and account instructions accurately separate whitelist, private profi
  assert.match(accountSteps,/bank balance and map location stay private/);
  assert.match(html,/data-test-status/);
 });
+test('the join guide explains every sidebar line and how to hide it',()=>{
+ const html=pages[1].slice(pages[1].indexOf('id="stats-sidebar"'));
+ for(const line of ['Crowns','Astralite','Kills','Deaths','Playtime','Location'])assert.ok(html.includes('<strong>'+line+'</strong>'),line);
+ assert.ok(html.includes('<code>/sidebar</code>'));
+});
 test('nine charter sections with exact unique anchors, adult eligibility not adult content, fair trade and private reports',()=>{
  const ids=[...rulesPage.matchAll(/<section class="community-rule" id="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(ids.length,9);assert.equal(new Set(ids).size,9);

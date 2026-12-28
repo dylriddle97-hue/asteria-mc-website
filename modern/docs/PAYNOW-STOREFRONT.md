@@ -9,6 +9,8 @@ Dylan decided on 2026-12-28 to sell all five crate keys for real money, with the
 - Delivery is a command on each PayNow product, run when the player is online: `cratekey give {customer.minecraft.name} <tier> <count>`. It has not been tested on the server yet.
 - Rewards and chances come from `modern/earned-crates.json`. It must match the reward table on the server (`RewardPlan.java` in asteria-plugins).
 
+The new in-game key text (asteria-plugins PR 6) must be installed before the first key is sold or given out, because a key with the old text does not open a crate afterwards. Crate openings are a separate step.
+
 Keep checkout off until crates can be opened by ordinary players, a test purchase has delivered a key that opens a crate, and PayNow has approved the store and live mode is on. While the store is in test mode, open checkout would hand out keys for test payments.
 
 Canonical: https://asteriamc.com/store/. The existing Worker handles the Storefront API; no new DNS, website, database, payment form, or plugin is needed.

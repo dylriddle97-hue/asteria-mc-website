@@ -26,11 +26,11 @@ test('four static accessible concept cards have no transactional controls, claim
  for(const o of src.offers){assert.ok(cosmeticCollection.includes(o.title));assert.ok(cosmeticCollection.includes(o.description));assert.ok(cosmeticCollection.includes('$'+(o.price_minor_proposed/100).toFixed(2)));}
  assert.equal((cosmeticCollection.match(/Development preview · Not for sale/g)||[]).length,4);
  assert.equal((cosmeticCollection.match(/<svg /g)||[]).length,4);
- assert.equal((cosmeticCollection.match(/<circle /g)||[]).length,34);
+ assert.equal((cosmeticCollection.match(/<rect /g)||[]).length,34);
  assert.doesNotMatch(cosmeticCollection,/<(?:button|form|input|iframe|script)\b|https?:\/\//);
  assert.ok(cosmeticCollection.includes('These commands are staged, not currently live.'));
- assert.match(renderParticlePattern('STARLIGHT'),/#eac67a/);assert.equal((renderParticlePattern('STARLIGHT').match(/<circle/g)||[]).length,5);
- assert.equal((renderParticlePattern('CELESTIAL').match(/<circle/g)||[]).length,6);
+ assert.match(renderParticlePattern('STARLIGHT'),/#eac67a/);assert.equal((renderParticlePattern('STARLIGHT').match(/<rect/g)||[]).length,5);
+ assert.equal((renderParticlePattern('CELESTIAL').match(/<rect/g)||[]).length,6);
  assert.match(renderParticlePattern('AURORA'),/#8ee2bd/);assert.match(renderParticlePattern('AURORA'),/#c1a5ef/);
 });
 test('strict mapping denies empty/malformed/duplicate/prototype/legacy chance IDs as a whole',()=>{

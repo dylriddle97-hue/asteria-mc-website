@@ -81,7 +81,8 @@ function products(raw,env,req){
  for(const p of raw)if(id(p?.id)){if(seen.has(p.id))throw new ProviderFailure('provider_duplicate_product');seen.add(p.id);}
  return raw.filter(p=>id(p?.id)&&p.store_id===env.PAYNOW_STORE_ID&&p.hidden===false&&typeof p.name==='string'&&p.allow_one_time_purchase===true&&p.allow_subscription===false&&Array.isArray(p.custom_variables)&&p.custom_variables.length===0&&Number.isSafeInteger(p.pricing?.price_final)&&p.pricing.price_final>=0&&typeof p.currency==='string'&&/^[a-z]{3}$/.test(p.currency)).map(p=>{
    const games=Array.isArray(p.gameservers)?p.gameservers.filter(g=>g?.enabled===true&&id(g.id)):[];
-   const stockReady=p.stock==null||(p.stock.available_to_purchase===true&&Number.isSafeInteger(p.stock.customer_available)&&p.stock.customer_available>0);
+   // A signed-in customer's catalogue has customer_available -1 when the product has no stock limit.
+   const stockReady=p.stock==null||(p.stock.available_to_purchase===true&&Number.isSafeInteger(p.stock.customer_available)&&(p.stock.customer_available>0||p.stock.customer_available===-1));
    const offer=cosmeticOffers[mapping.get(p.id)];
    const key=keyProducts.get(p.id);
    const ready=key?sellableKey(p,key)&&games.length===1&&stockReady&&withinSaleWindow(p,now):!!offer&&allowed.has(p.id)&&id(p.version_id)&&versions.get(p.id)===p.version_id&&permanentCosmetic(p)&&p.name===offer.name&&p.currency==='usd'&&p.pricing.price_final>0&&id(env.PAYNOW_COSMETIC_GAMESERVER_ID)&&games.length===1&&games[0].id===env.PAYNOW_COSMETIC_GAMESERVER_ID&&stockReady&&withinSaleWindow(p,now);

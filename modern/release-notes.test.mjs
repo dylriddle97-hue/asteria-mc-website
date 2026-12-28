@@ -10,22 +10,21 @@ const note=id=>allNotes.find(n=>n.id===id);
 test('verified release dates and eight distinct player-facing entries',()=>{
  assert.equal(currentReleaseDate,'2026-12-28');assert.match(currentReleaseLabel,/December 28, 2026/);assert.equal(previousReleaseDate,'2026-12-26');
  assert.equal(allNotes.length,8);assert.equal(new Set(allNotes.map(n=>n.id)).size,8);
- assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live · private','Operator testing','Closed beta','Installed · closed','In development']);
- assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Installed · closed','Operator testing','Checkout closed']);
+ assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live','Live · private','Operator testing','Closed beta','Installed · closed','In development']);
+ assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Closed beta','Operator testing']);
  assert.ok(allNotes.every(n=>Object.isFrozen(n)&&/^\/[a-z-]+\/$/.test(n.href)));
 });
 test('no feature is called open before it is',()=>{
- assert.match(note('smp-earned-crates').summary,/Redemption and crate openings remain disabled/);
- assert.match(note('smp-earned-crates').summary,/earned with Refined Astralite/);
- assert.match(note('smp-store-status').summary,/Buying is not open yet/);
- assert.match(note('smp-player-hub-update').summary,/web buying remains disabled/);
+ assert.match(note('smp-earned-crates').summary,/Exchanging Refined Astralite for keys remains disabled/);
+ assert.match(note('smp-store-status').summary,/PayNow handles the payment/);
+ assert.match(note('smp-player-hub-update').summary,/trades are made in the game, not on the website/);
  assert.match(note('smp-live-marketplace').summary,/still made in the game, by operators only/);
  assert.match(note('smp-voting-update').summary,/votes and rewards remain disabled/);
  assert.match(note('smp-first-join').summary,/still testing/);
  assert.match(note('smp-community-forum').summary,/not available yet/);
  assert.equal(catalog.status,'STAGED_NOT_LIVE');
- assert.match(earnedCrateTeaser,/opening and key redemption remain disabled/);
- assert.match(earnedCratesPage,/merchant key redemption are disabled/);
+ assert.match(earnedCrateTeaser,/Exchanging Astralite for keys is not open yet/);
+ assert.match(earnedCratesPage,/Exchanging Refined Astralite for keys at the merchant is not open yet/);
 });
 test('home page has only the info boxes, with How to join first and in the large box',()=>{
  const h=home(),main=h.slice(h.indexOf('<main'),h.indexOf('</main>'));

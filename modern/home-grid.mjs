@@ -17,7 +17,7 @@ tile('/play/','join','How to join','Make the most of your experience with these 
 tile('/stats/','stats','Stats','Explore public player rankings.',chartArt,'Live records')+
 tile('/marketplace/','market','Marketplace','Earn Crowns. Meet the merchants.',illustration(0,0),'OP beta')+
 tile(ACCOUNT_URL,'atlas','Player Hub','Your private account &amp; map.',mapArt,'Private')+
-tile('/store/','store','Store','Support Asteria and see the collection.',storeArt,'Checkout closed')+
+tile('/store/','store','Store','Support Asteria and pick up crate keys.',storeArt,'Open')+
 tile('/community/','community','Community','Find friends, news and help.',scene('community','60% center'),'Discord')+
 tile('/discover/','discover','Discover','See what you can do in Asteria.',scene('discover','40% center'),'Survival')+
 '</div><p class="portal-illustration-note">Illustrative survival scenes · Not live server screenshots</p>'+'</div>'+winterBackdrop+'</div>';

@@ -69,7 +69,7 @@ test('progressive planner reads only one static GET; tracks changes, validates i
 test('generated production route is internally linked, noindex, without checkout and omitted from sitemap',()=>{
  const html=fs.readFileSync('dist/crates/index.html','utf8');
  assert.match(html,/<meta name="robots" content="noindex, follow">/);
- assert.match(html,/Installed · redemption closed/);assert.match(html,/crate openings and merchant key redemption are disabled/);
+ assert.match(html,/Closed beta · redemption closed/);assert.match(html,/Exchanging Refined Astralite for keys at the merchant is not open yet/);
  assert.match(html,/\/earned-crates-browser\.mjs/);
  assert.equal((html.match(/class="earned-tier earned-/g)||[]).length,5);
  assert.equal((html.match(/class="earned-reward"/g)||[]).length,65);

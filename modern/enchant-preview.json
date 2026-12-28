@@ -1,0 +1,504 @@
+{
+  "effects": {
+    "asteria_angling": "Increases fishing experience modestly, no additional catches.",
+    "asteria_artisan": "Some successful block breaks release a tier-scaled spark; no additional drops.",
+    "asteria_aura": "When struck by a monster, chance to emit a brief star burst.",
+    "asteria_radiance": "Bonus damage against hostile monsters only; 0.2 per level.",
+    "asteria_volley": "Hostile monster hits have a chance to slow; no player target.",
+    "asteria_ward": "Reduces hostile monster melee damage by 0.5% per level per worn piece.",
+    "asteria_wind": "Small chance to avoid normal elytra durability loss; not infinite flight."
+  },
+  "items": {
+    "hearthkeeper_helmet": {
+      "vanilla": {
+        "protection": 2,
+        "respiration": 1,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_ward": 1
+      }
+    },
+    "hearthkeeper_chestplate": {
+      "vanilla": {
+        "protection": 2,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_ward": 1
+      }
+    },
+    "hearthkeeper_leggings": {
+      "vanilla": {
+        "protection": 2,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_ward": 1
+      }
+    },
+    "hearthkeeper_boots": {
+      "vanilla": {
+        "feather_falling": 2,
+        "protection": 2,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_ward": 1
+      }
+    },
+    "squires_hatchet": {
+      "vanilla": {
+        "efficiency": 3,
+        "sharpness": 1,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_artisan": 1,
+        "asteria_radiance": 1
+      }
+    },
+    "hearthlight_lantern": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "woodsmans_oath": {
+      "vanilla": {
+        "efficiency": 3,
+        "sharpness": 1,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_artisan": 1,
+        "asteria_radiance": 1
+      }
+    },
+    "kindling_crossbow": {
+      "vanilla": {
+        "piercing": 1,
+        "quick_charge": 1,
+        "unbreaking": 1
+      },
+      "custom": {
+        "asteria_volley": 1
+      }
+    },
+    "orchard_hoe": {
+      "vanilla": {
+        "efficiency": 2,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_artisan": 1
+      }
+    },
+    "travelers_loaf": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "stargazer_helmet": {
+      "vanilla": {
+        "aqua_affinity": 1,
+        "protection": 3,
+        "respiration": 2,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_aura": 2,
+        "asteria_ward": 2
+      }
+    },
+    "stargazer_chestplate": {
+      "vanilla": {
+        "protection": 3,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_aura": 2,
+        "asteria_ward": 2
+      }
+    },
+    "stargazer_leggings": {
+      "vanilla": {
+        "protection": 3,
+        "swift_sneak": 1,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_aura": 2,
+        "asteria_ward": 2
+      }
+    },
+    "stargazer_boots": {
+      "vanilla": {
+        "depth_strider": 1,
+        "feather_falling": 3,
+        "protection": 3,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_aura": 2,
+        "asteria_ward": 2
+      }
+    },
+    "starlight_pathfinder": {
+      "vanilla": {
+        "efficiency": 4,
+        "mending": 1,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_artisan": 2
+      }
+    },
+    "moondust_pouch": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "comet_bow": {
+      "vanilla": {
+        "power": 3,
+        "punch": 1,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_volley": 2
+      }
+    },
+    "meteor_shard_blade": {
+      "vanilla": {
+        "looting": 1,
+        "sharpness": 3,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_radiance": 2
+      }
+    },
+    "moonlit_angler": {
+      "vanilla": {
+        "luck_of_the_sea": 2,
+        "lure": 2,
+        "unbreaking": 2
+      },
+      "custom": {
+        "asteria_angling": 2
+      }
+    },
+    "stargazers_spyglass": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "dawnwarden_helmet": {
+      "vanilla": {
+        "aqua_affinity": 1,
+        "protection": 4,
+        "respiration": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 3,
+        "asteria_ward": 3
+      }
+    },
+    "dawnwarden_chestplate": {
+      "vanilla": {
+        "mending": 1,
+        "protection": 4,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 3,
+        "asteria_ward": 3
+      }
+    },
+    "dawnwarden_leggings": {
+      "vanilla": {
+        "protection": 4,
+        "swift_sneak": 2,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 3,
+        "asteria_ward": 3
+      }
+    },
+    "dawnwarden_boots": {
+      "vanilla": {
+        "depth_strider": 2,
+        "feather_falling": 4,
+        "protection": 4,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 3,
+        "asteria_ward": 3
+      }
+    },
+    "celestial_wayfarer": {
+      "vanilla": {
+        "efficiency": 4,
+        "fortune": 2,
+        "mending": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 3
+      }
+    },
+    "cloudfeather_charm": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "dawnbreaker": {
+      "vanilla": {
+        "looting": 2,
+        "mending": 1,
+        "sharpness": 4,
+        "sweeping_edge": 2,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_radiance": 3
+      }
+    },
+    "sunlance": {
+      "vanilla": {
+        "impaling": 4,
+        "loyalty": 3,
+        "mending": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_radiance": 3
+      }
+    },
+    "daybreak_spade": {
+      "vanilla": {
+        "efficiency": 4,
+        "mending": 1,
+        "silk_touch": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 3
+      }
+    },
+    "sunrise_horn": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "voidwalker_helmet": {
+      "vanilla": {
+        "aqua_affinity": 1,
+        "mending": 1,
+        "protection": 4,
+        "respiration": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 4,
+        "asteria_ward": 4
+      }
+    },
+    "voidwalker_chestplate": {
+      "vanilla": {
+        "mending": 1,
+        "protection": 4,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 4,
+        "asteria_ward": 4
+      }
+    },
+    "voidwalker_leggings": {
+      "vanilla": {
+        "mending": 1,
+        "protection": 4,
+        "swift_sneak": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 4,
+        "asteria_ward": 4
+      }
+    },
+    "voidwalker_boots": {
+      "vanilla": {
+        "depth_strider": 3,
+        "feather_falling": 4,
+        "mending": 1,
+        "protection": 4,
+        "soul_speed": 2,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 4,
+        "asteria_ward": 4
+      }
+    },
+    "astral_prospector": {
+      "vanilla": {
+        "efficiency": 5,
+        "fortune": 3,
+        "mending": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 4
+      }
+    },
+    "voidwing": {
+      "vanilla": {
+        "mending": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_wind": 4
+      }
+    },
+    "meteorfall_maul": {
+      "vanilla": {
+        "density": 5,
+        "mending": 1,
+        "unbreaking": 3,
+        "wind_burst": 2
+      },
+      "custom": {
+        "asteria_radiance": 4
+      }
+    },
+    "rift_crossbow": {
+      "vanilla": {
+        "mending": 1,
+        "piercing": 4,
+        "quick_charge": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_volley": 4
+      }
+    },
+    "nebula_cleaver": {
+      "vanilla": {
+        "efficiency": 5,
+        "mending": 1,
+        "sharpness": 4,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 4,
+        "asteria_radiance": 4
+      }
+    },
+    "rift_pearl": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "winterstar_helmet": {
+      "vanilla": {
+        "aqua_affinity": 1,
+        "mending": 1,
+        "protection": 4,
+        "respiration": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 5,
+        "asteria_ward": 5
+      }
+    },
+    "winterstar_chestplate": {
+      "vanilla": {
+        "mending": 1,
+        "protection": 4,
+        "thorns": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 5,
+        "asteria_ward": 5
+      }
+    },
+    "winterstar_leggings": {
+      "vanilla": {
+        "mending": 1,
+        "protection": 4,
+        "swift_sneak": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 5,
+        "asteria_ward": 5
+      }
+    },
+    "winterstar_boots": {
+      "vanilla": {
+        "depth_strider": 3,
+        "feather_falling": 4,
+        "mending": 1,
+        "protection": 4,
+        "soul_speed": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_aura": 5,
+        "asteria_ward": 5
+      }
+    },
+    "frostfall_pick": {
+      "vanilla": {
+        "efficiency": 5,
+        "mending": 1,
+        "silk_touch": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 5
+      }
+    },
+    "winterstar_keepsake": {
+      "vanilla": {},
+      "custom": {}
+    },
+    "frostfall_greatblade": {
+      "vanilla": {
+        "looting": 3,
+        "mending": 1,
+        "sharpness": 5,
+        "sweeping_edge": 3,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_radiance": 5
+      }
+    },
+    "aurora_longbow": {
+      "vanilla": {
+        "mending": 1,
+        "power": 5,
+        "punch": 2,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_volley": 5
+      }
+    },
+    "snowdrift_shovel": {
+      "vanilla": {
+        "efficiency": 5,
+        "fortune": 3,
+        "mending": 1,
+        "unbreaking": 3
+      },
+      "custom": {
+        "asteria_artisan": 5
+      }
+    },
+    "winter_starbell": {
+      "vanilla": {},
+      "custom": {}
+    }
+  }
+}

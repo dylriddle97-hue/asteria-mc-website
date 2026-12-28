@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {catalog,chance} from './earned-crates-page.mjs';
-import {crateItems,rewardArt} from './crate-preview.mjs';
+import {catalog,chance,earnedCratesPage} from './earned-crates-page.mjs';
+import {crateItems,rewardArt} from './crate-items.mjs';
 import {storePage} from './store-page.mjs';
 
 test('each key opens a preview with every reward and its chance',()=>{
@@ -22,6 +22,12 @@ test('preview art exists and unknown art falls back to a letter',()=>{
   if(src)assert.ok(fs.existsSync('site'+src),src);else missing.push(r.material);
  }
  assert.deepEqual([...new Set(missing)].sort(),['coast_armor_trim_smithing_template','netherite_scrap','netherite_upgrade_smithing_template','quartz_block']);
+});
+test('the crate page shows a picture and the item text for every reward',()=>{
+ const rows=earnedCratesPage.match(/<li class="earned-reward">.*?<\/li>/gs);
+ assert.equal(rows.length,65);
+ for(const row of rows)assert.match(row,/<img src="\/assets\/(crate|market)-items\/|class="crate-letter"/);
+ assert.ok(earnedCratesPage.includes('Efficiency III · Unbreaking II'));
 });
 test('every special item is a crate reward and has its in-game text',()=>{
  const ids=new Set(catalog.tiers.flatMap(t=>t.rewards.map(r=>r.id)));

@@ -278,7 +278,7 @@
 .earned-odds-heading{color:var(--tier);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.075em;margin-bottom:.42rem}
 .earned-rewards{list-style:none;padding:0;margin:0 0 1rem;flex:1}
 .earned-reward{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.7rem 0;border-top:1px solid var(--line-soft)}
-.earned-reward div{min-width:0}
+.earned-reward div{min-width:0;flex:1}.earned-icon{display:grid;place-items:center;flex:0 0 2.75rem;height:2.75rem;border:1px solid var(--line-soft);border-radius:.4rem;background:#101d16}.earned-icon img{width:32px;height:32px;image-rendering:pixelated}
 .earned-reward strong{font-size:.91rem;font-weight:650;line-height:1.35}
 .earned-reward small,.earned-bundle small{display:block;color:var(--muted);font-size:.77rem;line-height:1.45;margin-top:.2rem}
 .earned-odds{display:grid;gap:.2rem;min-width:3.6rem;text-align:right;color:var(--tier);font-weight:700;font-variant-numeric:tabular-nums;font-size:.83rem}

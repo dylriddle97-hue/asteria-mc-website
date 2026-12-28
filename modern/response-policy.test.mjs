@@ -35,7 +35,7 @@ test('all generated and static responses receive policy; preview variants cannot
  }
 });
 test('private legacy redirects strip query and suppress referrer; asset caching untouched',async()=>{
- for(const [path,destination] of [['/account/','https://atlas.asteriamc.com/?view=account'],['/world/','https://atlas.asteriamc.com/'],['/armory/','https://asteriamc.com/codex/weapons-and-armor/']]){
+ for(const [path,destination] of [['/account/','https://atlas.asteriamc.com/?view=account'],['/world/','https://atlas.asteriamc.com/?view=map'],['/armory/','https://asteriamc.com/codex/weapons-and-armor/']]){
   const r=await prod.fetch(new Request(host+path+'?private=fixture'),env);
   common(r,false);assert.equal(r.status,308);assert.equal(r.headers.get('Referrer-Policy'),'no-referrer');assert.equal(r.headers.get('Location'),destination);
  }

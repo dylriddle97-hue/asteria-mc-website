@@ -21,3 +21,11 @@ test('only an initialized mobile disclosure hides nav, no CSS order mismatch',()
  assert.match(build,/copyFileSync\('modern\/navigation\.mjs',out\+'\/navigation\.mjs'\)/);
  assert.match(simulator,/'\.mjs':'text\/javascript; charset=utf-8'/);
 });
+test('Player Hub links open My Account and World Atlas links name the map view',()=>{
+ for(const page of ['index.html','discover/index.html','play/index.html','marketplace/index.html','account-help/index.html','stats/index.html']){
+  const html=fs.readFileSync('dist/'+page,'utf8');
+  assert.match(html,/<a href="https:\/\/atlas\.asteriamc\.com\/\?view=account">Player Hub<\/a>/,page);
+  assert.doesNotMatch(html,/href="https:\/\/atlas\.asteriamc\.com\/"/,page);
+ }
+ for(const page of ['discover/index.html','account-help/index.html'])assert.match(fs.readFileSync('dist/'+page,'utf8'),/href="https:\/\/atlas\.asteriamc\.com\/\?view=map"[^>]*>Open World Atlas</,page);
+});

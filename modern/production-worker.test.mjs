@@ -14,7 +14,7 @@ test('legacy paths redirect on their own host; writes and unavailable feeds stay
 });
 
 test('legacy Atlas and private account routes consolidate without forwarding query or credentials',async()=>{
-  for(const [path,destination] of [['/world/','https://atlas.asteriamc.com/'],['/account','https://atlas.asteriamc.com/?view=account'],['/players/','https://atlas.asteriamc.com/?view=account'],['/players/profile','https://atlas.asteriamc.com/?view=account']]){const r=await worker.fetch(new Request('https://asteriamc.com'+path+'?unexpected=private'),env);assert.equal(r.status,308);assert.equal(r.headers.get('Location'),destination);}
+  for(const [path,destination] of [['/world/','https://atlas.asteriamc.com/?view=map'],['/account','https://atlas.asteriamc.com/?view=account'],['/players/','https://atlas.asteriamc.com/?view=account'],['/players/profile','https://atlas.asteriamc.com/?view=account']]){const r=await worker.fetch(new Request('https://asteriamc.com'+path+'?unexpected=private'),env);assert.equal(r.status,308);assert.equal(r.headers.get('Location'),destination);}
 });
 
 test('public merchant artwork reads an exact Atlas skin without credentials; wrong data fails closed',async()=>{

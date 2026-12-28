@@ -14,7 +14,7 @@ test('main market links to the canonical private Atlas pages without forwarding 
  assert.equal(MARKET_URL,'https://atlas.asteriamc.com/market');
  assert.equal(MERCHANTS_URL,'https://atlas.asteriamc.com/merchants');
  const h=marketplaceAccessHero+marketplaceTradingSection;
- for(const u of [MARKET_URL,MERCHANTS_URL,'https://atlas.asteriamc.com/']){
+ for(const u of [MARKET_URL,MERCHANTS_URL,'https://atlas.asteriamc.com/?view=account']){
   const matching=[...h.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].filter(m=>m[1]===u);
   assert.ok(matching.length);for(const m of matching)assert.match(m[0],/rel="noreferrer"/);
  }

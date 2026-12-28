@@ -40,8 +40,7 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  const copied=await p.evaluate(()=>navigator.clipboard.readText());check(copied==='play.asteriamc.com',label+' copy address');
  await p.getByRole('region',{name:'Enter Asteria'}).getByRole('button',{name:'Copy address'}).click();
  check(await p.evaluate(()=>navigator.clipboard.readText())==='play.asteriamc.com',label+' second copy address');
- check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/"]').count()===1,label+' Atlas link');
- check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/player.html"]').count()===1,label+' My Account link');
+ check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/?view=account"]').count()===1,label+' Player Hub link');
  check(await p.locator('main .realm-feature-grid > li').count()===7,label+' SMP feature list');
  await p.goto(base+'/codex/');
  await p.getByRole('searchbox').fill('Rush Basket');await p.getByRole('button',{name:'Search',exact:true}).click();

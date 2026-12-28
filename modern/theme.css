@@ -465,3 +465,9 @@
 @media(max-width:700px){.crown-steps{grid-template-columns:minmax(0,1fr);gap:.75rem}}
 .marketplace-shell>.section>.status{margin-bottom:.6rem}
 @media(max-width:700px){.market-access-hero{padding:1.4rem 0 .4rem}.market-access-hero .lede{font-size:1rem;margin-bottom:.8rem}.market-page-nav{margin:.8rem 0 1.4rem}.market-page-nav a{padding-inline:.6rem}}
+
+/* The Banker and the bank menu in the Crowns section. */
+.bank-guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14rem);grid-template-areas:"text npc" "menu npc";align-items:start;gap:1.2rem 1.5rem;margin:1.6rem 0;padding:1.2rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);scroll-margin-top:1rem}
+.bank-guide-text{grid-area:text}.bank-guide>article{grid-area:npc;min-width:0;text-align:center}.bank-guide>article h4{margin:0 0 .3rem;font-size:1.13rem}.bank-guide .merchant-preview{margin:0}
+.bank-menu{grid-area:menu;margin:0}.bank-menu img{width:min(100%,704px);height:auto;image-rendering:pixelated;border-radius:.3rem}.bank-menu figcaption{margin-top:.55rem;font-size:.84rem;line-height:1.45;color:var(--muted)}
+@media(max-width:700px){.bank-guide{grid-template-columns:minmax(0,1fr);grid-template-areas:"npc" "text" "menu";padding:1rem}.bank-guide>article{width:min(100%,14rem);justify-self:center}}

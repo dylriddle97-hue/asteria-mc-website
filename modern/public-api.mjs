@@ -34,6 +34,65 @@ function cleanStats(data,metric,page){
  return json({status:'available',totals:{players:data.totals.players,updated:data.totals.updated,...totals},rows,history,hasMore:data.hasMore,metric,page});
 }
 
+// The Atlas publishes what the Auction House and the merchants show in the game. Every field is copied
+// by name, so a seller, item name or anything else private can never pass through, even by mistake.
+const tradeTarget='https://atlas.asteriamc.com/api/public/trade';
+const merchantTrades=['farmer','fisher','miner','florist','dyer','baker','blacksmith','alchemist'];
+const between=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const itemId=v=>typeof v==='string'&&/^[a-z0-9_]{1,96}$/.test(v);
+function cleanListing(row){
+ if(!itemId(row?.material)||!between(row.quantity,1,99)||typeof row.custom!=='boolean'||!between(row.expires,1,1e11))return null;
+ const item={material:row.material,quantity:row.quantity,custom:row.custom,expires:row.expires};
+ if(row.mode===undefined)return between(row.price,1,2147483647)?{...item,price:row.price}:null;
+ return row.mode==='timed'&&between(row.start,1,360000)&&between(row.highBid,0,360000)&&(row.nextMinimum===null||between(row.nextMinimum,1,360000))?
+  {...item,mode:'timed',start:row.start,highBid:row.highBid,nextMinimum:row.nextMinimum}:null;
+}
+function cleanOffer(offer){
+ return itemId(offer?.material)&&between(offer.quantity,1,2304)&&between(offer.payout,1,10000)&&between(offer.maxLots,1,20)?
+  {material:offer.material,quantity:offer.quantity,payout:offer.payout,maxLots:offer.maxLots}:null;
+}
+function cleanTrade(data){
+ if(data?.status!=='available'||!between(data.sampled,1,1e11)||data.market===undefined||data.merchants===undefined)return null;
+ let market=null,merchants=null;
+ if(data.market!==null){
+  if(!Array.isArray(data.market.listings)||data.market.listings.length>100||typeof data.market.truncated!=='boolean')return null;
+  market={listings:data.market.listings.map(cleanListing),truncated:data.market.truncated};
+  if(market.listings.includes(null))return null;
+ }
+ if(data.merchants!==null){
+  const {changesAt,cap,trades}=data.merchants;
+  if(!between(changesAt,1,1e11)||!between(cap,1,10000)||!Array.isArray(trades)||new Set(trades.map(t=>t?.trade)).size!==trades.length)return null;
+  merchants={changesAt,cap,trades:[]};
+  for(const t of trades){
+   if(!merchantTrades.includes(t?.trade)||!Array.isArray(t.offers)||t.offers.length>3)return null;
+   const offers=t.offers.map(cleanOffer);if(offers.includes(null))return null;
+   merchants.trades.push({trade:t.trade,offers});
+  }
+ }
+ return {status:'available',sampled:data.sampled,market,merchants};
+}
+const tradeDown='The live marketplace feed is not connected right now.';
+async function readTrade(env,fetcher){
+ const budget=deadline(5000);
+ try{
+  const options={headers:{accept:'application/json'},signal:budget.signal,redirect:'manual'};
+  const upstream=await budget.fetch(()=>env.ATLAS_STATS?env.ATLAS_STATS.fetch(new Request(tradeTarget,options)):fetcher(tradeTarget,options));
+  if(!upstream.ok){discardBody(upstream);return null;}
+  return cleanTrade(await readJson(upstream,budget,publicMaxBytes));
+ }catch{return null;}
+ finally{budget.close();}
+}
+// All visitors share one short-lived answer, so a busy page does not multiply requests to the Atlas.
+const tradeMemo=new WeakMap();
+async function sharedTrade(env,fetcher){
+ if(!env.ATLAS_STATS)return readTrade(env,fetcher);
+ const kept=tradeMemo.get(env.ATLAS_STATS);
+ if(kept&&Date.now()<kept.until)return kept.value;
+ const value=await readTrade(env,fetcher);
+ tradeMemo.set(env.ATLAS_STATS,{value,until:Date.now()+(value?15000:5000)});
+ return value;
+}
+
 export async function dispatch(request, env={}, fetcher=fetch){
  const u=new URL(request.url); const path=u.pathname.replace(/\/$/,'');
  if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD','Cache-Control':'no-store'}});
@@ -57,12 +116,16 @@ export async function dispatch(request, env={}, fetcher=fetch){
    finally{budget.close();}
   }
  }
- else if(path==='/api/v1/health')r=json({status:'available',publicPlayerFeed:false,marketplaceFeed:false,storeConfigured:false});
+ else if(path==='/api/v1/marketplace'){
+  const trade=await sharedTrade(env,fetcher);
+  r=trade?json(trade):unavailable(tradeDown);
+ }
+ else if(path==='/api/v1/health')r=json({status:'available',publicPlayerFeed:false,marketplaceFeed:true,storeConfigured:false});
  else if(/^\/api\/v1\/(skills|items|dungeons)$/.test(path)&&env.ASSETS)r=await env.ASSETS.fetch(new Request(new URL('/data/'+path.split('/').at(-1)+'.json',u),{method:request.method}));
  else if(path.startsWith('/api/v1/players/')){
   const id=path.split('/').at(-1);
   r=/^[A-Za-z0-9_]{3,16}$/.test(id)?unavailable('The public character feed is not connected.'):bad('Enter a valid Minecraft Java username.');
- }else if(['/api/v1/players','/api/v1/leaderboards','/api/v1/marketplace','/api/v1/events','/api/v1/leagues'].includes(path))r=unavailable('This live data feed is not connected.');
+ }else if(['/api/v1/players','/api/v1/leaderboards','/api/v1/events','/api/v1/leagues'].includes(path))r=unavailable('This live data feed is not connected.');
  else r=json({status:'not_found',message:'Unknown public endpoint.'},404);
  if(request.method==='HEAD')return new Response(null,{status:r.status,headers:r.headers});
  return r;

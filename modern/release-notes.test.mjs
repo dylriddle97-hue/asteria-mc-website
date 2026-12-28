@@ -7,10 +7,10 @@ const home=()=>fs.readFileSync('dist/index.html','utf8');
 const updates=()=>fs.readFileSync('dist/updates/index.html','utf8');
 const allNotes=[...currentReleaseNotes,...previousReleaseNotes];
 const note=id=>allNotes.find(n=>n.id===id);
-test('verified release dates and seven distinct player-facing entries',()=>{
+test('verified release dates and eight distinct player-facing entries',()=>{
  assert.equal(currentReleaseDate,'2026-12-28');assert.match(currentReleaseLabel,/December 28, 2026/);assert.equal(previousReleaseDate,'2026-12-26');
- assert.equal(allNotes.length,7);assert.equal(new Set(allNotes.map(n=>n.id)).size,7);
- assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live · private','Closed beta','Installed · closed','In development']);
+ assert.equal(allNotes.length,8);assert.equal(new Set(allNotes.map(n=>n.id)).size,8);
+ assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live · private','Operator testing','Closed beta','Installed · closed','In development']);
  assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Installed · closed','Operator testing','Checkout closed']);
  assert.deepEqual(homeReleaseNotes,currentReleaseNotes.slice(0,3));
  assert.ok(allNotes.every(n=>Object.isFrozen(n)&&/^\/[a-z-]+\/$/.test(n.href)));
@@ -21,6 +21,7 @@ test('no availability or paid crate claim is introduced',()=>{
  assert.match(note('smp-store-status').summary,/Purchases and delivery are not enabled/);
  assert.match(note('smp-store-status').summary,/paid crate keys are not offered/);
  assert.match(note('smp-player-hub-update').summary,/web buying remains disabled/);
+ assert.match(note('smp-live-marketplace').summary,/still made in the game, by operators only/);
  assert.match(note('smp-voting-update').summary,/votes and rewards remain disabled/);
  assert.match(note('smp-first-join').summary,/still testing/);
  assert.match(note('smp-community-forum').summary,/not available yet/);

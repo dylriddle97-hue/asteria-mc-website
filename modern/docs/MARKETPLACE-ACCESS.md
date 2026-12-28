@@ -1,4 +1,24 @@
-# Main-site marketplace access
-Canonical authenticated marketplace: https://atlas.asteriamc.com/market and merchant order view https://atlas.asteriamc.com/merchants (legacy .html redirects 307). Unauthenticated GET on both actual pages returns HTML 200, private/no-store; market data and marketplace actions routes return 401/no-store. This redesign connects the main public marketplace landing to those canonical linked pages using normal noreferrer links. It does not embed, proxy, copy or reveal private listing data, player balances, identities, inventories, map positions or tokens. No public market feed is introduced. Website trading stays disabled and live server/app settings are untouched.
+# Marketplace page
 
-The existing live deployment is a private live Minecraft snapshot, not a public catalog. The updated page explains the personal sign-in link given on joining, required operator/eligible market access, and separate optional market-only offline consent. It preserves all 13 existing interactive merchant preview containers, Crown banking and bounties. Four category illustrations are exact selected vanilla 26.4 material/item sprites from the authorized live Atlas market V7 archive (client SHA1 4c2bf9e253762186ec9d85a4583ace96caa2a82e); not purported stock, current listing photos or prices. No duplicate custom sprite/pack.
+The page shows two things from the live server, without sign-in: every Auction House listing (the first 100) and the current offers of each merchant that is placed in the game.
+
+## Data flow
+
+1. AsteriaEconomy (`webPublicTrade`) builds the snapshot. AsteriaAtlas sends it to the Atlas Worker when it changes and at least once a minute.
+2. The Atlas Worker checks and stores it, and serves `GET https://atlas.asteriamc.com/api/public/trade`. After 3 minutes without a report the answer is 503.
+3. This Worker serves `/api/v1/marketplace` (`public-api.mjs`). It copies each allowed field by name.
+4. `marketplace-browser.mjs` loads it every 30 seconds while the page is visible.
+
+## Rules
+
+- Never public: seller and bidder names, listing ids, item names or lore, balances, reserves, locations. A custom item shows only as "custom".
+- No sample or old listings. The page says when the server has not reported, when the Auction House or the merchants are closed, and when there are no listings.
+- Nothing is bought or sold on the website.
+- Merchants buy from players. The page must not say that they sell items.
+- A merchant under "Upcoming" moves to "Active" by itself when the server reports its offers.
+
+The signed-in pages https://atlas.asteriamc.com/market and /merchants stay private. The page explains them under "Your own trades".
+
+## Item pictures
+
+`site/assets/market-items` holds 16 x 16 item and block art from the Minecraft 26.4 client (SHA-1 4c2bf9e253762186ec9d85a4583ace96caa2a82e), the same source as the art in the Atlas. Animated art keeps its first frame; vines and lily pads have the game's green applied. `market-items.mjs` lists the pictures and the names. An item without a picture gets a tile with its first letter.

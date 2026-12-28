@@ -6,7 +6,8 @@
 | /api/v1/health | Website surface only. Reports whether optional feeds are installed, not server health. |
 | /api/v1/skills, /api/v1/items, /api/v1/dungeons | Reference data from the audited build inputs. Not live inventory or rewards. |
 | /api/v1/players, /api/v1/players/{username} | 503 until explicitly connected; rejects invalid Java usernames. A future public snapshot must require opt-in and strip UUID, Discord identity, counts or inventories not approved by the owner, private coordinates, auth data, and administrative fields. |
-| /api/v1/leaderboards, /api/v1/marketplace, /api/v1/events, /api/v1/leagues | 503 until a trustworthy read-only feed is connected. No synthetic listings or rankings. User-selected filters are preserved in the link. No public POST or purchase route. |
+| /api/v1/marketplace | Read-only copy of `https://atlas.asteriamc.com/api/public/trade` through the `ATLAS_STATS` binding. Fields are copied by name; 503 when the server has not reported for 3 minutes or the data is wrong. One answer is shared for 15 seconds. See MARKETPLACE-ACCESS.md. |
+| /api/v1/leaderboards, /api/v1/events, /api/v1/leagues | 503 until a trustworthy read-only feed is connected. No synthetic listings or rankings. User-selected filters are preserved in the link. No public POST or purchase route. |
 
 Only GET and HEAD are enabled. Requests have bounded query size, same-origin use, no credentials, and no sensitive telemetry. The optional game-data integration must authenticate a dedicated game-side publisher using an HTTPS secret not stored in client JS, validate and sanitize every allowlisted field, minimize records, restrict database credentials, serve cached immutable read models, and apply Cloudflare rate limiting to public routes plus timeouts and redacted request monitoring. Exact limits and privacy rules need to be reviewed on the target account before enabling feeds. Never direct the Worker to the public Minecraft database port.
 

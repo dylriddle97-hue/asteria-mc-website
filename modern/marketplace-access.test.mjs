@@ -1,56 +1,89 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createHash} from 'node:crypto';
-import {MARKET_URL,MERCHANTS_URL,marketplaceAccessHero,marketplaceTradingSection} from './marketplace-access-page.mjs';
+import {MARKET_URL,MERCHANTS_URL,marketplaceAccessHero,marketplaceAccessGuide,marketplaceTradingSection} from './marketplace-access-page.mjs';
 import {dispatch} from './public-api.mjs';
-const expected={
- bread:'eba8a9967e4dd84247f01f630b9817efcf25f7b203a6b81a1b4bf42164a06f7a',
- diamond_pickaxe:'dfec8e1467b335133521a42c8fde0f124ba7b5c45c0a84fba789736df4f92325',
- iron_ingot:'ca67b14f685bfe1972addf6b44692dab601fe8d27464a30aa8e65f16f716cab2',
- spruce_log:'a87a55ec454cb682934666bdf864dbd7fab4a561415f76834f3c53bb75bf0ba9'
-};
-test('main market links to the canonical private Atlas pages without forwarding account data',()=>{
+import {crowns,isFresh,priceOf,timeLeft,visibleListings} from './marketplace-browser.mjs';
+import {icons,itemName} from './market-items.mjs';
+const fixed={material:'iron_ingot',quantity:32,custom:false,expires:2000000500,price:40};
+const timed={material:'diamond_pickaxe',quantity:1,custom:true,expires:2000000100,mode:'timed',start:50,highBid:0,nextMinimum:50};
+const feed={status:'available',sampled:2000000000,market:{listings:[fixed,timed],truncated:false},
+ merchants:{changesAt:2000003000,cap:30,trades:[{trade:'farmer',offers:[{material:'wheat',quantity:32,payout:2,maxLots:3}]}]}};
+const ask=(body,init)=>dispatch(new Request('https://asteriamc.com/api/v1/marketplace',init),{ATLAS_STATS:{fetch:async()=>body instanceof Response?body:Response.json(body)}},()=>{throw Error('no other source')});
+
+test('page needs no sign-in, sends no account data and links to the private Atlas pages',()=>{
  assert.equal(MARKET_URL,'https://atlas.asteriamc.com/market');
  assert.equal(MERCHANTS_URL,'https://atlas.asteriamc.com/merchants');
- const h=marketplaceAccessHero+marketplaceTradingSection;
+ const h=marketplaceAccessHero+marketplaceTradingSection+marketplaceAccessGuide;
  for(const u of [MARKET_URL,MERCHANTS_URL,'https://atlas.asteriamc.com/?view=account']){
   const matching=[...h.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].filter(m=>m[1]===u);
   assert.ok(matching.length);for(const m of matching)assert.match(m[0],/rel="noreferrer"/);
  }
  assert.doesNotMatch(h,/<iframe|<form|\/api\/admin|Authorization|sessionStorage|localStorage|[?&](token|code)=/i);
- assert.match(h,/Website trading disabled/);
- assert.match(h,/not listings, prices, or stock/i);
- assert.match(h,/No public|public page does not load listings/i);
+ assert.match(h,/Website trading disabled/);assert.match(h,/No sign-in is needed, and seller names are not shown/);
  assert.doesNotMatch(h,/\/atlas link/);assert.match(h,/\/atlas admin/);assert.match(h,/\/atlas marketon/);assert.match(h,/\/atlas marketoff/);
 });
-test('four exact existing native category sprites, not representative listings',()=>{
- for(const [id,digest] of Object.entries(expected)){
-  const f=fs.readFileSync('site/assets/market-preview/'+id+'.png');
-  assert.equal(createHash('sha256').update(f).digest('hex'),digest);
-  assert.equal(f.readUInt32BE(16),16);assert.equal(f.readUInt32BE(20),16);
-  assert.match(marketplaceAccessHero,new RegExp('/assets/market-preview/'+id+'\\.png'));
+test('marketplace API reads only the public Atlas feed, without credentials, and shares one answer',async()=>{
+ let calls=0;const env={ATLAS_STATS:{fetch:async r=>{calls++;
+  assert.equal(r.url,'https://atlas.asteriamc.com/api/public/trade');assert.equal(r.method,'GET');
+  assert.equal(r.headers.get('cookie'),null);assert.equal(r.headers.get('authorization'),null);
+  return Response.json(feed);}}};
+ for(let i=0;i<3;i++){
+  const r=await dispatch(new Request('https://asteriamc.com/api/v1/marketplace?x=1',{headers:{Cookie:'private=secret',Authorization:'Bearer secret'}}),env,()=>{throw Error('no other source')});
+  assert.equal(r.status,200);assert.equal(r.headers.get('cache-control'),'no-store');assert.deepEqual(await r.json(),feed);
  }
+ assert.equal(calls,1);
+ assert.equal((await dispatch(new Request('https://asteriamc.com/api/v1/marketplace',{method:'POST'}),env)).status,405);
+ const head=await dispatch(new Request('https://asteriamc.com/api/v1/marketplace',{method:'HEAD'}),env);assert.equal(head.status,200);assert.equal(await head.text(),'');
+ assert.equal((await dispatch(new Request('https://asteriamc.com/api/admin/market'),env)).status,404);
+ assert.equal(calls,1);
 });
-test('public API cannot proxy private market snapshot, even with session headers',async()=>{
- let calls=0;const forbid=()=>{calls++;throw Error('No private market calls allowed')};
- const env={ATLAS_STATS:{fetch:forbid}};
- for(const method of ['GET','HEAD','POST']){
-  const req=new Request('https://asteriamc.com/api/v1/marketplace',{method,headers:{Cookie:'private=secret',Authorization:'Bearer secret'}});
-  const r=await dispatch(req,env,forbid);
-  assert.equal(r.status,method==='POST'?405:503);assert.equal(r.headers.get('cache-control'),'no-store');
-  assert.doesNotMatch(await r.text(),/secret|balance|listings":[[]/i);
- }
- assert.equal(calls,0);
- const denied=await dispatch(new Request('https://asteriamc.com/api/admin/market'),env,forbid);assert.equal(denied.status,404);assert.equal(calls,0);
+test('marketplace API drops every field that is not named, such as sellers and item names',async()=>{
+ const leak={seller:'SecretPlayer',id:'SecretId',name:'SecretName',x:123456};
+ const r=await ask({...feed,...leak,market:{...feed.market,...leak,listings:[{...fixed,...leak},{...timed,...leak}]},
+  merchants:{...feed.merchants,...leak,trades:[{...feed.merchants.trades[0],...leak,offers:[{...feed.merchants.trades[0].offers[0],...leak}]}]}});
+ assert.equal(r.status,200);assert.deepEqual(await r.json(),feed);
 });
-test('generated marketplace preserves 13 merchant model containers and section links, embeds no private views',()=>{
+test('marketplace API fails closed on wrong or missing data; switched-off parts stay null',async()=>{
+ const m=feed.merchants,offer=m.trades[0].offers[0];
+ for(const wrong of [new Response('',{status:503}),new Response('<html>'),{status:'unavailable'},{status:'available',sampled:1},
+  {...feed,market:{listings:[{...fixed,price:0}],truncated:false}},{...feed,market:{listings:[{...fixed,material:'<img>'}],truncated:false}},
+  {...feed,market:{listings:Array(101).fill(fixed),truncated:true}},{...feed,market:{listings:[{...timed,mode:'other'}],truncated:false}},
+  {...feed,merchants:{...m,trades:[{trade:'stranger',offers:[]}]}},{...feed,merchants:{...m,trades:[m.trades[0],m.trades[0]]}},
+  {...feed,merchants:{...m,trades:[{trade:'farmer',offers:[offer,offer,offer,offer]}]}},{...feed,merchants:{...m,trades:[null]}}
+ ]){const r=await ask(wrong);assert.equal(r.status,503,JSON.stringify(wrong));assert.equal((await r.json()).status,'unavailable');}
+ const off=await ask({...feed,market:null,merchants:null});assert.equal(off.status,200);assert.deepEqual(await off.json(),{...feed,market:null,merchants:null});
+});
+test('listings filter, sort and drop ended ones',()=>{
+ const now=2000000000,list=[fixed,timed,{...fixed,material:'bread',price:4,quantity:1,expires:now}];
+ assert.deepEqual(visibleListings(list,{},now),[timed,fixed]);
+ assert.deepEqual(visibleListings(list,{type:'timed'},now),[timed]);
+ assert.deepEqual(visibleListings(list,{type:'fixed'},now),[fixed]);
+ assert.deepEqual(visibleListings(list,{query:' INGOT iron '},now),[fixed]);
+ assert.deepEqual(visibleListings(list,{query:'bread'},now),[]);
+ assert.deepEqual(visibleListings(list,{sort:'low'},now),[fixed,timed]);
+ assert.deepEqual(visibleListings(list,{sort:'high'},now),[timed,fixed]);
+ assert.deepEqual(visibleListings(list,{sort:'each'},now),[fixed,timed]);
+ assert.equal(priceOf({...timed,highBid:75}),75);
+ assert.equal(isFresh(feed,now+179),true);assert.equal(isFresh(feed,now+180),false);assert.equal(isFresh(null,now),false);
+ assert.equal(crowns(1),'1 Crown');assert.equal(crowns(1200),'1,200 Crowns');
+ assert.deepEqual([0,30,3600,5400,90000].map(timeLeft),['less than a minute','1 min','1 h','1 h 30 min','1 d 1 h']);
+});
+test('every item picture exists and is a small game texture; names are the ones in the game',()=>{
+ const files=fs.readdirSync('site/assets/market-items').map(f=>f.replace(/\.png$/,''));
+ assert.deepEqual(files.sort(),[...icons].sort());
+ for(const id of icons){const f=fs.readFileSync('dist/assets/market-items/'+id+'.png');assert.equal(f.readUInt32BE(16),16);assert.equal(f.readUInt32BE(20),16);}
+ assert.equal(itemName('beef'),'Raw Beef');assert.equal(itemName('sweet_berries'),'Sweet Berries');assert.equal(itemName('oak_log'),'Oak Log');
+});
+test('generated marketplace has offers for 8 merchants, 13 models and working section links',()=>{
  const html=fs.readFileSync('dist/marketplace/index.html','utf8');
- assert.match(html,/Trade with the realm\./);
- assert.match(html,/href="https:\/\/atlas\.asteriamc\.com\/market" rel="noreferrer"/);
- assert.match(html,/href="https:\/\/atlas\.asteriamc\.com\/merchants" rel="noreferrer"/);
+ assert.match(html,/Trade with the realm\./);assert.match(html,/src="\/marketplace-browser\.mjs"/);
  assert.equal((html.match(/data-merchant-model="/g)||[]).length,13);
- for(const id of ['access-market','crowns','merchants','bounties','player-trades']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
- assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-market-listing|data-player-balance/);
- const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/Linked beta preview/);assert.match(home,/Eligible linked accounts can browse the live server snapshot/);
+ assert.deepEqual([...html.matchAll(/data-merchant-offers="([a-z]+)"( data-planned)?/g)].map(m=>m[1]+(m[2]?'*':'')),
+  ['farmer','fisher','miner','florist*','dyer*','baker*','blacksmith*','alchemist*']);
+ for(const id of ['live-market','access-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
+ for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block'])assert.equal(html.split('id="'+id+'"').length,2,id);
+ assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-player-balance|three daily/);
+ const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/See what is for sale in the Auction House, without signing in/);
+ assert.doesNotMatch(home,/Eligible linked accounts can browse/);
 });

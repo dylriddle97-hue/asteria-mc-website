@@ -49,7 +49,7 @@ test('nine charter sections with exact unique anchors, adult eligibility not adu
 test('six SMP activity cards, accurate feature state and archived RPG boundary',()=>{
  const html=pages[3];
  assert.equal((html.match(/class="community-way-top"/g)||[]).length,6);
- for(const phrase of ['Live · closed beta','Live · private','Operator testing','Linked beta preview','web buying is not enabled','Live statistics','More ways to play','not active SMP features'])assert.ok(html.includes(phrase));
+ for(const phrase of ['Live · closed beta','Live · private','Operator testing','web buying is not enabled','Live statistics','More ways to play','not active SMP features'])assert.ok(html.includes(phrase));
  assert.doesNotMatch(html,/market-plaza|home-feature-/);
  assert.ok(links(html).includes('/archive/'));
 });

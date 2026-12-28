@@ -2,7 +2,7 @@
 export const currentReleaseDate='2026-12-28';
 export const currentReleaseLabel='December 28, 2026';
 export const currentReleaseNotes=Object.freeze([
- Object.freeze({id:'smp-player-hub-update',status:'Live · private',title:'Your account comes first',summary:'Player Hub now opens My Account, with your exploration and activity. Your World Atlas is one tab away. Marketplace browsing is a linked beta preview; web buying remains disabled.',href:'/account-help/',cta:'Learn how to link'}),
+ Object.freeze({id:'smp-player-hub-update',status:'Live · private',title:'Join the server and you are set',summary:'Your account is now set up when you join. Click the personal link in chat or the pause menu to open Player Hub, which starts on My Account. Marketplace browsing is a linked beta preview; web buying remains disabled.',href:'/account-help/',cta:'Learn how to sign in'}),
  Object.freeze({id:'smp-first-join',status:'Closed beta',title:'A new start for new players',summary:'New players now start out in the survival world, away from the central hub, with a starter kit and a handbook. We are still testing this with new accounts.',href:'/play/',cta:'Read the join guide'}),
  Object.freeze({id:'smp-voting-update',status:'Installed · closed',title:'A new voting system',summary:'The server has a new voting system. Voting is not open yet: no server listing is published, and votes and rewards remain disabled.',href:'/vote/',cta:'Check voting status'}),
  Object.freeze({id:'smp-community-forum',status:'In development',title:'More ways to connect',summary:'The linked-member forum is still in development. It is not available yet. The community page has the current ways to connect with Asteria.',href:'/community/',cta:'Visit the community'})

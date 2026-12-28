@@ -22,7 +22,7 @@ test('main market links to the canonical private Atlas pages without forwarding 
  assert.match(h,/Website trading disabled/);
  assert.match(h,/not listings, prices, or stock/i);
  assert.match(h,/No public|public page does not load listings/i);
- assert.match(h,/\/atlas link/);assert.match(h,/\/atlas admin/);assert.match(h,/\/atlas marketon/);assert.match(h,/\/atlas marketoff/);
+ assert.doesNotMatch(h,/\/atlas link/);assert.match(h,/\/atlas admin/);assert.match(h,/\/atlas marketon/);assert.match(h,/\/atlas marketoff/);
 });
 test('four exact existing native category sprites, not representative listings',()=>{
  for(const [id,digest] of Object.entries(expected)){

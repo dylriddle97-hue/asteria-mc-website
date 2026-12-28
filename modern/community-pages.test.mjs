@@ -52,9 +52,9 @@ test('six SMP activity cards, accurate feature state and archived RPG boundary',
  assert.doesNotMatch(html,/market-plaza|home-feature-/);
  assert.ok(links(html).includes('/archive/'));
 });
-test('four unique first-party decorative vector artworks, no duplicate hero assets or active embeds, one heading each',()=>{
- const artwork=pages.map(h=>h.match(/<svg viewBox="0 0 240 192"[\s\S]+?<\/svg>/)?.[0]);
- assert.equal(new Set(artwork).size,4);assert.ok(artwork.every(x=>x.includes('aria-hidden="true" focusable="false"')));
+test('four unique first-party decorative scenes, no duplicate hero assets or active embeds, one heading each',()=>{
+ const artwork=pages.map(h=>h.match(/<img class="scene-art" src="(\/assets\/scenes\/[a-z]+-1200\.webp)"[^>]*alt=""/)?.[1]);
+ assert.equal(new Set(artwork).size,4);assert.ok(artwork.every(x=>x&&fs.existsSync(new URL('../site'+x,import.meta.url))));
  for(const page of pages){assert.equal((page.match(/<h1>/g)||[]).length,1);assert.doesNotMatch(page,/<iframe|<object|<script|<form|<input/i);assert.doesNotMatch(page,/href="javascript:/i)}
  const css=fs.readFileSync(new URL('./theme.css',import.meta.url),'utf8');
  assert.match(css,/@media\(max-width:650px\)\{\.community-hero,\.community-grid,\.discover-ways\{grid-template-columns:minmax\(0,1fr\)\}/);

@@ -14,11 +14,13 @@ const proposal=validateCosmeticProposal(JSON.parse(fs.readFileSync(new URL('./co
 const effects={STARLIGHT:{count:5,radius:.65,color:i=>'#eac67a',height:()=>.08},CELESTIAL:{count:6,radius:.75,color:i=>'#baa0f0',height:i=>.12+i%2*.12},AURORA:{count:6,radius:.7,color:i=>i%2?'#c1a5ef':'#8ee2bd',height:(i,a)=>.18+.10*Math.sin(a)}};
 export function renderParticlePattern(name,cx=100,cy=65,scale=75){
  const e=effects[name];if(!e)throw Error('Unknown effect');
- return Array.from({length:e.count},(_,i)=>{const a=2*Math.PI*i/e.count;const x=cx+Math.cos(a)*e.radius*scale,y=cy+Math.sin(a)*e.radius*scale*.42-e.height(i,a)*scale*.6;return '<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="3.0" fill="'+e.color(i)+'"/>';}).join('');
+ return Array.from({length:e.count},(_,i)=>{const a=2*Math.PI*i/e.count;const x=cx+Math.cos(a)*e.radius*scale,y=cy+Math.sin(a)*e.radius*scale*.42-e.height(i,a)*scale*.6;return '<rect x="'+(x-2.1).toFixed(2)+'" y="'+(y-2.1).toFixed(2)+'" width="4.2" height="4.2" fill="'+e.color(i)+'"/>';}).join('');
 }
+// Where the feet of the figure stand in each picture, and how many units one block is there.
+const figures={STARLIGHT:[[130,107,50]],CELESTIAL:[[96,96,41]],AURORA:[[143,104,50]],CONSTELLATION:[[33,107,42],[100,96,40],[167,104,42]]};
 function image(offer){
- const bundle=offer.mapping==='CONSTELLATION', patterns=bundle?offer.includes.map((n,i)=>'<g>'+renderParticlePattern(n,42+i*58,66,32)+'</g>').join(''):renderParticlePattern(offer.mapping);
- return '<svg class="cosmetic-art" viewBox="0 0 200 120" role="img" aria-label="'+esc('Illustration of '+offer.title+(bundle?' as three separate particle effects':' particle pattern'))+'"><path d="M0 95 100 35 200 95 100 120Z" fill="#15271f" stroke="#49614b" opacity=".65"/><path d="M0 95 100 55 200 95M40 111 140 71M60 71 160 111" fill="none" stroke="#678064" opacity=".22"/>'+(!bundle?'<g opacity=".8"><path d="M91 28h18v18H91zM85 46h30v28H85zM89 75h9v17h-9zM102 75h9v17h-9z" fill="#7e9082" stroke="#192820"/><path d="M85 46h5v25h-5zM110 46h5v25h-5z" fill="#4d6556"/><path d="M95 33h10v5H95z" fill="#d0caac"/></g>':'')+'<ellipse cx="100" cy="65" rx="79" ry="29" fill="none" stroke="#64765c" stroke-dasharray="2 7" opacity=".5"/>'+patterns+'</svg>';
+ const patterns=offer.includes.map((n,i)=>'<g>'+renderParticlePattern(n,...figures[offer.mapping][i])+'</g>').join('');
+ return '<svg class="cosmetic-art" viewBox="0 0 200 120" role="img" aria-label="'+esc('Illustration of '+offer.title+(offer.includes.length===3?' as three separate particle effects':' particle pattern'))+'"><image href="/assets/scenes/effect-'+offer.mapping.toLowerCase()+'.webp" width="200" height="120"/><g class="cosmetic-dust">'+patterns+'</g></svg>';
 }
 function card(o){
  return '<article class="cosmetic-offer" id="cosmetic-'+esc(o.slug)+'">'+image(o)+'<div class="cosmetic-body"><p class="eyebrow">'+(o.includes.length===3?'THREE GUARANTEED EFFECTS':'GUARANTEED PERSONAL EFFECT')+'</p><h3>'+esc(o.title)+'</h3><p>'+esc(o.description)+'</p><p class="cosmetic-price"><strong>$'+(o.price_minor_proposed/100).toFixed(2)+'</strong> <span>USD proposed · one-time</span></p><span class="cosmetic-pending">Development preview · Not for sale</span></div></article>';

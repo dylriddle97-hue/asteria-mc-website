@@ -2,6 +2,8 @@
 
 The page shows two things from the live server, without sign-in: every Auction House listing (the first 100) and the current offers of each merchant that is placed in the game.
 
+The page teaches newcomers, so the order matters: Crowns and the bank first, then merchants (earning), the Auction House (how it works, then live listings), bounties and town services. Explain a term before the page uses it.
+
 ## Data flow
 
 1. AsteriaEconomy (`webPublicTrade`) builds the snapshot. AsteriaAtlas sends it to the Atlas Worker when it changes and at least once a minute.

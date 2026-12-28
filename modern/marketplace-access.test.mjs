@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {marketplaceAccessHero,marketplaceTradingSection} from './marketplace-access-page.mjs';
+import {liveMarketSection,marketplaceAccessHero,marketplaceTradingSection} from './marketplace-access-page.mjs';
 import {dispatch} from './public-api.mjs';
 import {crowns,isFresh,priceOf,timeLeft,visibleListings} from './marketplace-browser.mjs';
 import {icons,itemName} from './market-items.mjs';
@@ -12,7 +12,7 @@ const feed={status:'available',sampled:2000000000,market:{listings:[fixed,timed]
 const ask=(body,init)=>dispatch(new Request('https://asteriamc.com/api/v1/marketplace',init),{ATLAS_STATS:{fetch:async()=>body instanceof Response?body:Response.json(body)}},()=>{throw Error('no other source')});
 
 test('no page links to or mentions the removed private marketplace and merchant orders',()=>{
- const h=marketplaceAccessHero+marketplaceTradingSection;
+ const h=marketplaceAccessHero+marketplaceTradingSection('')+liveMarketSection;
  assert.doesNotMatch(h,/<iframe|<form|atlas\.asteriamc\.com|\/atlas |sessionStorage|localStorage|[?&](token|code)=/i);
  assert.match(h,/Website trading disabled/);assert.match(h,/No sign-in is needed, and seller names are not shown/);
  let pages=0;
@@ -81,16 +81,23 @@ test('generated marketplace has offers for 8 merchants, 13 models and working se
  assert.deepEqual([...html.matchAll(/data-merchant-offers="([a-z]+)"( data-planned)?/g)].map(m=>m[1]+(m[2]?'*':'')),
   ['farmer','fisher','miner','florist*','dyer*','baker*','blacksmith*','alchemist*']);
  for(const id of ['live-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
- for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block'])assert.equal(html.split('id="'+id+'"').length,2,id);
+ for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block','planned-link'])assert.equal(html.split('id="'+id+'"').length,2,id);
  assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-player-balance|three daily/);
  const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/href="\/marketplace\/"/);assert.match(html,/No sign-in is needed/);
  assert.doesNotMatch(home,/Eligible linked accounts can browse/);
 });
 test('the three Crown types show their in-game icon and value range',()=>{
- const html=fs.readFileSync('dist/marketplace/index.html','utf8'),section=html.slice(html.indexOf('id="crowns"'),html.indexOf('id="bounties"'));
+ const html=fs.readFileSync('dist/marketplace/index.html','utf8'),section=html.slice(html.indexOf('id="crowns"'),html.indexOf('id="merchants"'));
  for(const [id,name,value] of [['coin','Celestial Coin','1 to 99 Crowns'],['stack','Minted Stack','100 to 999 Crowns'],['imperial','Imperial Crown','1,000 to 10,000 Crowns']]){
   assert.ok(section.includes('/assets/crowns/'+id+'.png'),id);assert.ok(fs.existsSync('dist/assets/crowns/'+id+'.png'),id);
   assert.ok(section.includes('<h3>'+name+'</h3><p class="crown-type-value">'+value+'</p>'),name);
  }
  assert.match(section,/may lose carried Crowns if you die/);
+});
+test('the economy page explains Crowns first, then earning, trading, bounties and town services',()=>{
+ const html=fs.readFileSync('dist/marketplace/index.html','utf8');
+ const order=['crowns','merchants','player-trades','live-market','bounties','town-services'];
+ assert.deepEqual([...html.matchAll(/<section class="[^"]*" id="([a-z-]+)"/g)].map(m=>m[1]),order);
+ const nav=html.slice(html.indexOf('class="market-page-nav"'));
+ assert.deepEqual([...nav.slice(0,nav.indexOf('</nav>')).matchAll(/href="#([a-z-]+)"/g)].map(m=>m[1]),order);
 });

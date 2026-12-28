@@ -87,7 +87,7 @@ function mount(root){
     const status=card.querySelector('.merchant-status');status.textContent='Live · OP beta';status.classList.remove('planned');
     if(!$('merchants-active-grid').contains(card))$('merchants-active-grid').append(card);
     box.removeAttribute('data-planned');
-    $('planned-block').hidden=!$('planned-block').querySelector('article');
+    $('planned-link').hidden=$('planned-block').hidden=!$('planned-block').querySelector('article');
    }
   }
   // Time left for the offers on show. Text changes in place, so the offer list is not rebuilt.

@@ -25,7 +25,9 @@ test('only an initialized mobile disclosure hides nav, no CSS order mismatch',()
 test('every page has the short menu, the current page mark and Join Discord',()=>{
  for(const [page,current] of [['index.html','Home'],['store/index.html','Store'],['archive/index.html',null]]){
   const html=fs.readFileSync('dist/'+page,'utf8'),nav=html.match(/<nav id="main-nav"[^>]*>(.*?)<\/nav>/)[1];
-  assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Discover','Player Hub','Stats','Marketplace','Community','Store'],page);
+  assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Discover','Marketplace','Store'],page);
+  const more=html.match(/<nav aria-label="More from Asteria">(.*?)<\/nav>/)[1];
+  for(const link of ['/community/','/stats/','https://atlas.asteriamc.com/?view=account'])assert.ok(more.includes('href="'+link+'"'),page+' footer '+link);
   assert.equal(nav.match(/aria-current="page">([^<]+)</)?.[1]??null,current,page);
   assert.ok(html.includes('class="button primary nav-discord" href="'+discordUrl+'"'),page);
   assert.doesNotMatch(html,/Play Now/,page);

@@ -38,8 +38,8 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  }
  await p.locator('.portal-server').getByRole('button',{name:'Copy address'}).click();
  const copied=await p.evaluate(()=>navigator.clipboard.readText());check(copied==='play.asteriamc.com',label+' copy address');
- check(await p.locator('#main-nav a[href="https://atlas.asteriamc.com/?view=account"]').count()===1,label+' Player Hub link');
- check(await p.locator('main .portal-tile').count()===7,label+' home boxes');
+ check(await p.locator('footer a[href="https://atlas.asteriamc.com/?view=account"]').count()===1,label+' Player Hub link');
+ check(await p.locator('main .portal-tile').count()===6,label+' home boxes');
  await p.goto(base+'/codex/');
  await p.getByRole('searchbox').fill('Rush Basket');await p.getByRole('button',{name:'Search',exact:true}).click();
  await p.locator('#codex-results').getByRole('link',{name:'Emberbank Rush Basket'}).waitFor();

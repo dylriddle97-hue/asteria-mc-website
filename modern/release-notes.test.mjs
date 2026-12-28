@@ -30,7 +30,7 @@ test('no feature is called open before it is',()=>{
 test('home page has only the info boxes, with How to join first and in the large box',()=>{
  const h=home(),main=h.slice(h.indexOf('<main'),h.indexOf('</main>'));
  const boxes=[...main.matchAll(/class="portal-tile tile-([a-z]+)"/g)].map(m=>m[1]);
- assert.deepEqual(boxes,['join','stats','market','atlas','store','community','discover']);
+ assert.deepEqual(boxes,['join','stats','market','atlas','store','discover']);
  assert.match(main,/<h2>How to join<\/h2><p>Make the most of your experience with these few steps\.<\/p>/);
  assert.equal((main.match(/<section/g)||[]).length,2);
  assert.doesNotMatch(main,/Field Notes|Explore the realm|Trade with purpose|Enter Asteria|Life in Asteria/);

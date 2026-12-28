@@ -12,9 +12,8 @@ tile('/play/','join','How to join','Make the most of your experience with these 
 '<section class="portal-server"><p class="eyebrow">SERVER CONNECTION</p><div class="portal-server-mark">'+brandIcon('discover')+'</div><h2>Join Asteria</h2><p>Minecraft Java Edition</p>'+heroStatus+'<p class="portal-server-note">Whitelisted players only.</p></section>'+
 tile('/stats/','stats','Stats','Explore public player rankings.',scene('podium','60% center'),'Live records')+
 tile('/marketplace/','market','Marketplace','Earn Crowns. Meet the merchants.',scene('market','40% center'),'OP beta')+
-tile(ACCOUNT_URL,'atlas','Player Hub','Your private account &amp; map.',scene('village','center'),'Private')+
+tile(ACCOUNT_URL,'atlas','Player Hub','Your private account &amp; map.',scene('community','60% center'),'Private')+
 tile('/store/','store','Store','Support Asteria and see the collection.',storeArt,'Crate keys')+
-tile('/community/','community','Community','Find friends, news and help.',scene('community','60% center'),'Discord')+
 tile('/discover/','discover','Discover','See what you can do in Asteria.',scene('discover','40% center'),'Survival')+
 '</div><p class="portal-illustration-note">Scenes built in Minecraft for this website · Not the live server</p>'+'</div>'+winterBackdrop+'</div>';
 }

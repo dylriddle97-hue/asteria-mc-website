@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {MARKET_URL,MERCHANTS_URL,marketplaceAccessHero,marketplaceAccessGuide,marketplaceTradingSection} from './marketplace-access-page.mjs';
+import {marketplaceAccessHero,marketplaceTradingSection} from './marketplace-access-page.mjs';
 import {dispatch} from './public-api.mjs';
 import {crowns,isFresh,priceOf,timeLeft,visibleListings} from './marketplace-browser.mjs';
 import {icons,itemName} from './market-items.mjs';
@@ -11,17 +11,16 @@ const feed={status:'available',sampled:2000000000,market:{listings:[fixed,timed]
  merchants:{changesAt:2000003000,cap:30,trades:[{trade:'farmer',offers:[{material:'wheat',quantity:32,payout:2,maxLots:3}]}]}};
 const ask=(body,init)=>dispatch(new Request('https://asteriamc.com/api/v1/marketplace',init),{ATLAS_STATS:{fetch:async()=>body instanceof Response?body:Response.json(body)}},()=>{throw Error('no other source')});
 
-test('page needs no sign-in, sends no account data and links to the private Atlas pages',()=>{
- assert.equal(MARKET_URL,'https://atlas.asteriamc.com/market');
- assert.equal(MERCHANTS_URL,'https://atlas.asteriamc.com/merchants');
- const h=marketplaceAccessHero+marketplaceTradingSection+marketplaceAccessGuide;
- for(const u of [MARKET_URL,MERCHANTS_URL,'https://atlas.asteriamc.com/?view=account']){
-  const matching=[...h.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)].filter(m=>m[1]===u);
-  assert.ok(matching.length);for(const m of matching)assert.match(m[0],/rel="noreferrer"/);
- }
- assert.doesNotMatch(h,/<iframe|<form|\/api\/admin|Authorization|sessionStorage|localStorage|[?&](token|code)=/i);
+test('no page links to or mentions the removed private marketplace and merchant orders',()=>{
+ const h=marketplaceAccessHero+marketplaceTradingSection;
+ assert.doesNotMatch(h,/<iframe|<form|atlas\.asteriamc\.com|\/atlas |sessionStorage|localStorage|[?&](token|code)=/i);
  assert.match(h,/Website trading disabled/);assert.match(h,/No sign-in is needed, and seller names are not shown/);
- assert.doesNotMatch(h,/\/atlas link/);assert.match(h,/\/atlas admin/);assert.match(h,/\/atlas marketon/);assert.match(h,/\/atlas marketoff/);
+ let pages=0;
+ for(const f of fs.readdirSync('dist',{recursive:true})){
+  if(!f.endsWith('.html'))continue;pages++;
+  assert.doesNotMatch(fs.readFileSync('dist/'+f,'utf8'),/atlas\.asteriamc\.com\/(market|merchants)|\/atlas (market|admin|link)|linked (marketplace|merchant|market)|private market|market reserve|marketplace preview|Linked beta preview/i,f);
+ }
+ assert.ok(pages>400);
 });
 test('marketplace API reads only the public Atlas feed, without credentials, and shares one answer',async()=>{
  let calls=0;const env={ATLAS_STATS:{fetch:async r=>{calls++;
@@ -81,7 +80,7 @@ test('generated marketplace has offers for 8 merchants, 13 models and working se
  assert.equal((html.match(/data-merchant-model="/g)||[]).length,13);
  assert.deepEqual([...html.matchAll(/data-merchant-offers="([a-z]+)"( data-planned)?/g)].map(m=>m[1]+(m[2]?'*':'')),
   ['farmer','fisher','miner','florist*','dyer*','baker*','blacksmith*','alchemist*']);
- for(const id of ['live-market','access-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
+ for(const id of ['live-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
  for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block'])assert.equal(html.split('id="'+id+'"').length,2,id);
  assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-player-balance|three daily/);
  const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/See what is for sale in the Auction House, without signing in/);

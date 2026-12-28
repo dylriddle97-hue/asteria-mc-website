@@ -49,9 +49,8 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  check(await p.getByRole('heading',{name:'Emberbank Rush Basket',exact:true}).isVisible(),label+' recipe navigation');
  await p.goto(base+'/codex/?q=wont-match-123');await p.getByText('No matching entries.',{exact:false}).waitFor();
  await p.goto(base+'/marketplace/');
- check(await p.getByText('Live Minecraft snapshot is private.', {exact:false}).isVisible(),label+' market privacy status missing');
- check(await p.getByRole('link',{name:'Open linked marketplace',exact:true}).getAttribute('href')==='https://atlas.asteriamc.com/market',label+' canonical private market link');
- check(await p.locator('input[type=search]').count()===0,label+' misleading marketplace search');
+ check(await p.locator('#live-market').isVisible(),label+' public Auction House missing');
+ check(await p.locator('a[href*="atlas.asteriamc.com/market"],a[href*="atlas.asteriamc.com/merchants"]').count()===0,label+' link to a removed private page');
  await p.goto(base+'/account-help/');check(await p.getByRole('link',{name:'Open My Account'}).getAttribute('href')==='https://atlas.asteriamc.com/?view=account',label+' wrong private account link');
  await p.goto(base+'/#rankings');await p.waitForURL('**/stats/');
  await context.close();

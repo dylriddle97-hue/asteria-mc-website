@@ -335,18 +335,9 @@
 .market-page-nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:1.1rem 0 2rem}
 .market-page-nav a{display:inline-flex;align-items:center;min-height:2.75rem;border:1px solid var(--line);border-radius:.35rem;background:var(--surface);padding:.4rem .85rem;text-decoration:none;color:var(--ink);font-size:.88rem}
 .market-page-nav a:hover{border-color:var(--gold);color:var(--gold)}
-.market-connect-guide{background:var(--surface);border:1px solid var(--line-soft);border-radius:.64rem;padding:clamp(1rem,3vw,1.6rem);scroll-margin-top:1rem}
-.market-connect-heading{padding-left:1rem;border-left:3px solid var(--accent)}
-.market-connect-heading h2{margin-bottom:.35rem}
-.market-connect-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:1.25rem 0;padding:0}
-.market-connect-steps li{display:flex;align-items:start;gap:.65rem;min-width:0;padding:.85rem;background:#101c16;border:1px solid var(--line-soft);border-radius:.4rem}
-.market-connect-steps li>span{font-weight:800;color:var(--gold);font-size:.78rem;line-height:2}
-.market-connect-steps li h3{font-size:1.2rem;margin:0 0 .4rem}
-.market-connect-steps li p{margin:0;color:var(--muted);font-size:.91rem;overflow-wrap:anywhere}
-.market-access-fine{font-size:.84rem;margin-bottom:0}
 .market-trading .market-trade-grid{margin:1.2rem 0}
 .marketplace-shell>section{scroll-margin-top:1rem}
-@media(max-width:850px){.market-connect-steps{grid-template-columns:1fr}.market-access-hero{gap:1.25rem}}
+@media(max-width:850px){.market-access-hero{gap:1.25rem}}
 @media(max-width:650px){.market-access-hero{grid-template-columns:minmax(0,1fr)}.market-page-nav a{flex:1 0 auto;justify-content:center}.market-access-hero h1{max-width:16ch}.market-trade-grid{grid-template-columns:1fr}}
 
 /* Live Auction House and merchant offers. */

@@ -17,7 +17,7 @@ The page shows two things from the live server, without sign-in: every Auction H
 - Merchants buy from players. The page must not say that they sell items.
 - A merchant under "Upcoming" moves to "Active" by itself when the server reports its offers.
 
-The signed-in pages https://atlas.asteriamc.com/market and /merchants stay private. The page explains them under "Your own trades".
+There is no signed-in marketplace. Dylan had the private pages in the Player Hub removed on 2026-12-28; players trade in the game. Their old addresses open this page. Do not link to them or mention them.
 
 ## Item pictures
 

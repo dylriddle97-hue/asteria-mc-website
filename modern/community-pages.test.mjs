@@ -30,8 +30,10 @@ test('forum remains closed, categories accurate, no active or speculative forum 
 test('join and account instructions accurately separate whitelist, private profile and public stats',()=>{
  const html=pages[1];
  for(const phrase of ['whitelisted accounts','18+ survival community','Minecraft Java Edition','Paper 26.4','accept the resource pack','wait for staff authorization'])assert.ok(html.includes(phrase),phrase);
- for(const cmd of ['/atlas link','/atlas profile','/atlas statsoff','/atlas statson'])assert.ok(accountSteps.includes('<code>'+cmd+'</code>'));
+ for(const cmd of ['/atlas link','/atlas statsoff','/atlas statson'])assert.ok(accountSteps.includes('<code>'+cmd+'</code>'));
  assert.match(accountSteps,/single-use and expires/);
+ assert.match(accountSteps,/No command or password is needed/);assert.match(accountSteps,/Server Links/);assert.match(accountSteps,/signed in for 30 days/);
+ assert.doesNotMatch(accountSteps,/\/atlas profile/);
  assert.match(accountSteps,/Never send it to anyone else/);
  assert.match(accountSteps,/Gameplay rankings report automatically/);
  assert.match(accountSteps,/bank balance and map location stay private/);

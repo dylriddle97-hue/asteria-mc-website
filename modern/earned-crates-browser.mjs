@@ -41,7 +41,7 @@ export async function initPlanner(doc=document,fetcher=fetch){
  if(!wrap||!input||!root)return;
  try{
   const response=await fetcher('/earned-crates.json',{credentials:'omit',method:'GET'});if(!response.ok)return;
-  const catalog=await response.json();if(catalog.status!=='STAGED_NOT_LIVE'||catalog.earned_gameplay_only!==true||catalog.paid_keys_enabled!==false)return;
+  const catalog=await response.json();if(catalog.status!=='STAGED_NOT_LIVE')return;
   const update=()=>renderEstimate(root,parseBalance(input.value),catalog,doc);
   input.addEventListener('input',update);update();wrap.hidden=false;
  }catch{/* Required costs remain visible in static HTML. */}

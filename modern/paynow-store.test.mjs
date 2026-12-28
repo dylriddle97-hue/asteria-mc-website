@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {storeDispatch} from './paynow-store.mjs';
+import {keyOffers,keyProducts} from './key-policy.mjs';
+import {catalog} from './earned-crates-page.mjs';
 const host='https://asteriamc.com';
 const product='411486491630370816',game='411486491630370817',version='411486491630370830';
 const env={PAYNOW_STORE_ID:'411486491630370818',PAYNOW_CATALOG_KEY:'catalog-test-secret',PAYNOW_CHECKOUT_ENABLED:'true',PAYNOW_FULFILLED_PRODUCT_IDS:product,PAYNOW_COSMETIC_PRODUCTS:product+':STARLIGHT',PAYNOW_COSMETIC_PRODUCT_VERSIONS:product+':'+version,PAYNOW_COSMETIC_GAMESERVER_ID:game};
@@ -122,13 +124,36 @@ test('known stock limit rejects quantities before customer authentication or che
  const r=await storeDispatch(post({...order,lines:[{id:product,quantity:2}]}),env,sample(limited,calls));assert.equal(r.status,409);assert.equal(calls.length,0);
 });
 
-test('four legacy random gameplay key SKUs cannot become sellable even if allowlisted',async()=>{
- for(const id of ['639572006399909888','639572301653741568','639572418024701952','639572516926394368']){
-  const settings={...env,PAYNOW_FULFILLED_PRODUCT_IDS:id};
-  const p={...mockProduct,id,name:'Common Crate Key'};
-  const d=await (await storeDispatch(get(),settings,sample(p))).json();
-  assert.equal(d.products[0].available,false);assert.equal(d.products[0].ready,false);
-  const calls=[];const r=await storeDispatch(post({username:'ExamplePlayer',lines:[{id,quantity:1}]}),settings,sample(p,calls));
-  assert.equal(r.status,409);assert.equal(calls.length,0);assert.match((await r.json()).error,/not for real-money purchase/);
+// Crate keys: sold as fixed packs, each with its own PayNow product.
+const [keyId,keyPack]=[...keyProducts].find(([,o])=>o.count===5);
+const keyProduct={...mockProduct,id:keyId,name:keyPack.name,pricing:{price_final:949},is_gifting_disabled:false,single_game_server_only:false};
+const keyOrder={username:'ExamplePlayer',lines:[{id:keyId,quantity:1,price_minor:949,currency:'usd'}]};
+test('every key tier has packs of 1, 5 and 10, prices rise with the tier and bigger packs cost less per key',()=>{
+ const price=(tier,count)=>keyOffers.find(o=>o.tier===tier&&o.count===count).price_minor,tiers=[...new Set(keyOffers.map(o=>o.tier))];
+ assert.deepEqual(tiers,catalog.tiers.map(t=>t.id));assert.equal(keyOffers.length,15);
+ const ids=keyOffers.map(o=>o.product_id).filter(Boolean);assert.equal(new Set(ids).size,ids.length);
+ for(const count of [1,5,10])for(let i=1;i<tiers.length;i++)assert.ok(price(tiers[i],count)>price(tiers[i-1],count));
+ for(const t of tiers)assert.ok(price(t,5)/5<price(t,1)&&price(t,10)/10<price(t,5)/5);
+});
+test('a key pack is sold at the PayNow price, without the cosmetic settings',async()=>{
+ const keyEnv={PAYNOW_STORE_ID:env.PAYNOW_STORE_ID,PAYNOW_CATALOG_KEY:env.PAYNOW_CATALOG_KEY,PAYNOW_CHECKOUT_ENABLED:'true'};
+ const d=await (await storeDispatch(get(),keyEnv,sample(keyProduct))).json();
+ assert.equal(d.state,'available');assert.deepEqual(d.products[0].key,{tier:'common',count:5});assert.equal(d.products[0].price_minor,949);
+ assert.equal(d.products[0].game,undefined);assert.equal(d.products[0].singleServer,undefined);
+ for(const [single,want] of [[false,{product_id:keyId,quantity:1,subscription:false,trial:false}],[true,{product_id:keyId,quantity:1,subscription:false,trial:false,selected_gameserver_id:game}]]){
+  const calls=[];const r=await storeDispatch(post(keyOrder),keyEnv,sample({...keyProduct,single_game_server_only:single},calls));
+  assert.equal(r.status,200);assert.deepEqual(JSON.parse(calls[3][1].body).lines,[want]);
+ }
+});
+test('keys stay closed without the checkout switch, and when the PayNow product does not match its pack',async()=>{
+ const closed=await (await storeDispatch(get(),{...env,PAYNOW_CHECKOUT_ENABLED:undefined},sample(keyProduct))).json();
+ assert.equal(closed.state,'review');assert.equal(closed.products[0].available,false);
+ for(const change of [{name:'Common Crate Key ×10'},{currency:'eur'},{pricing:{price_final:0}},{remove_after_enabled:true},{trial:{enabled:true}},{deliverable_actions:{grant_giftcard:true}},{gameservers:[]},{enabled_until:'2026-01-01T00:00:00Z'},{stock:{available_to_purchase:false,customer_available:0}}]){
+  const p={...keyProduct,...change};
+  assert.equal((await (await storeDispatch(get(),env,sample(p))).json()).products[0].available,false,JSON.stringify(change));
+  const calls=[];assert.equal((await storeDispatch(post(keyOrder),env,sample(p,calls))).status,409);assert.ok(!calls.some(([u])=>u.endsWith('/checkouts')));
+ }
+ for(const lines of [[{...keyOrder.lines[0],quantity:2}],[{...keyOrder.lines[0],price_minor:1}]]){
+  const calls=[];assert.equal((await storeDispatch(post({...keyOrder,lines}),env,sample(keyProduct,calls))).status,409);assert.ok(!calls.some(([u])=>u.endsWith('/checkouts')));
  }
 });

@@ -57,7 +57,7 @@ help=parse(ROOT/'account-help/index.html')
 assert 'https://atlas.asteriamc.com/?view=account' in help.links
 assert '/account-help/' in parse(ROOT/'community/index.html').links
 assert '/account-help/' in parse(ROOT/'privacy/index.html').links
-assert 'checkout is currently closed' in parse(ROOT/'store/index.html').meta['description']
+assert 'crate keys, their prices and the chance of every reward' in parse(ROOT/'store/index.html').meta['description']
 assert 'whitelisted' in parse(ROOT/'index.html').meta['description']
 assert 'Sitemap:' in (ROOT/'robots.txt').read_text() if PROD else 'Disallow: /' in (ROOT/'robots.txt').read_text()
 print(f'PUBLIC_INDEX_PASS {len(all_pages)} HTML documents; {len(inventory)} accessible content routes; {len(urls)} sitemap URLs; production={PROD}')

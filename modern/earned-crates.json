@@ -1,7 +1,5 @@
 {
   "status": "STAGED_NOT_LIVE",
-  "earned_gameplay_only": true,
-  "paid_keys_enabled": false,
   "opens_per_key": 1,
   "tiers": [
     {
@@ -13,36 +11,95 @@
       "weekly_total_key_cap": null,
       "rewards": [
         {
+          "id": "hearthkeeper_helmet",
+          "title": "Hearthkeeper Helmet",
+          "material": "iron_helmet",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "hearthkeeper_chestplate",
+          "title": "Hearthkeeper Chestplate",
+          "material": "iron_chestplate",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "hearthkeeper_leggings",
+          "title": "Hearthkeeper Leggings",
+          "material": "iron_leggings",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "hearthkeeper_boots",
+          "title": "Hearthkeeper Boots",
+          "material": "iron_boots",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
           "id": "timber",
           "title": "32 Spruce Logs",
           "material": "spruce_log",
           "quantity": 32,
-          "chance_percent": 40.0,
-          "enchantments": {}
+          "weight": 18
+        },
+        {
+          "id": "squires_hatchet",
+          "title": "Squire's Hatchet",
+          "material": "iron_axe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "hearthlight_lantern",
+          "title": "Hearthlight Lantern",
+          "material": "lantern",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "orchard_hoe",
+          "title": "Orchard Hoe",
+          "material": "iron_hoe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "travelers_loaf",
+          "title": "8 Traveler's Loaves",
+          "material": "bread",
+          "quantity": 8,
+          "weight": 15
         },
         {
           "id": "iron",
           "title": "16 Iron Ingots",
           "material": "iron_ingot",
           "quantity": 16,
-          "chance_percent": 30.0,
-          "enchantments": {}
+          "weight": 14
+        },
+        {
+          "id": "woodsmans_oath",
+          "title": "Woodsman's Oath",
+          "material": "iron_axe",
+          "quantity": 1,
+          "weight": 10
+        },
+        {
+          "id": "kindling_crossbow",
+          "title": "Kindling Crossbow",
+          "material": "crossbow",
+          "quantity": 1,
+          "weight": 10
         },
         {
           "id": "gold",
           "title": "12 Gold Ingots",
           "material": "gold_ingot",
           "quantity": 12,
-          "chance_percent": 20.0,
-          "enchantments": {}
-        },
-        {
-          "id": "diamond",
-          "title": "3 Diamonds",
-          "material": "diamond",
-          "quantity": 3,
-          "chance_percent": 10.0,
-          "enchantments": {}
+          "weight": 8
         }
       ]
     },
@@ -55,39 +112,95 @@
       "weekly_total_key_cap": null,
       "rewards": [
         {
+          "id": "stargazer_helmet",
+          "title": "Stargazer Helmet",
+          "material": "iron_helmet",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "stargazer_chestplate",
+          "title": "Stargazer Chestplate",
+          "material": "iron_chestplate",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "stargazer_leggings",
+          "title": "Stargazer Leggings",
+          "material": "iron_leggings",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "stargazer_boots",
+          "title": "Stargazer Boots",
+          "material": "iron_boots",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
           "id": "quartz",
           "title": "48 Quartz Blocks",
           "material": "quartz_block",
           "quantity": 48,
-          "chance_percent": 40.0,
-          "enchantments": {}
+          "weight": 18
+        },
+        {
+          "id": "starlight_pathfinder",
+          "title": "Starlight Pathfinder",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "moondust_pouch",
+          "title": "Moondust Pouch",
+          "material": "bundle",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "moonlit_angler",
+          "title": "Moonlit Angler",
+          "material": "fishing_rod",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "stargazers_spyglass",
+          "title": "Stargazer's Spyglass",
+          "material": "spyglass",
+          "quantity": 1,
+          "weight": 15
         },
         {
           "id": "gold",
           "title": "24 Gold Ingots",
           "material": "gold_ingot",
           "quantity": 24,
-          "chance_percent": 30.0,
-          "enchantments": {}
+          "weight": 14
+        },
+        {
+          "id": "comet_bow",
+          "title": "Comet Bow",
+          "material": "bow",
+          "quantity": 1,
+          "weight": 10
+        },
+        {
+          "id": "meteor_shard_blade",
+          "title": "Meteor Shard Blade",
+          "material": "diamond_sword",
+          "quantity": 1,
+          "weight": 10
         },
         {
           "id": "diamond",
           "title": "6 Diamonds",
           "material": "diamond",
           "quantity": 6,
-          "chance_percent": 20.0,
-          "enchantments": {}
-        },
-        {
-          "id": "pathfinder",
-          "title": "Starlight Pathfinder",
-          "material": "diamond_pickaxe",
-          "quantity": 1,
-          "chance_percent": 10.0,
-          "enchantments": {
-            "efficiency": 3,
-            "unbreaking": 2
-          }
+          "weight": 8
         }
       ]
     },
@@ -100,40 +213,95 @@
       "weekly_total_key_cap": 4,
       "rewards": [
         {
+          "id": "dawnwarden_helmet",
+          "title": "Dawnwarden Helmet",
+          "material": "diamond_helmet",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "dawnwarden_chestplate",
+          "title": "Dawnwarden Chestplate",
+          "material": "diamond_chestplate",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "dawnwarden_leggings",
+          "title": "Dawnwarden Leggings",
+          "material": "diamond_leggings",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "dawnwarden_boots",
+          "title": "Dawnwarden Boots",
+          "material": "diamond_boots",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
           "id": "experience",
           "title": "24 Bottles o' Enchanting",
           "material": "experience_bottle",
           "quantity": 24,
-          "chance_percent": 40.0,
-          "enchantments": {}
+          "weight": 18
+        },
+        {
+          "id": "celestial_wayfarer",
+          "title": "Celestial Wayfarer",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "cloudfeather_charm",
+          "title": "Cloudfeather Charm",
+          "material": "feather",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "daybreak_spade",
+          "title": "Daybreak Spade",
+          "material": "diamond_shovel",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "sunrise_horn",
+          "title": "Sunrise Horn",
+          "material": "goat_horn",
+          "quantity": 1,
+          "weight": 15
         },
         {
           "id": "diamond",
           "title": "10 Diamonds",
           "material": "diamond",
           "quantity": 10,
-          "chance_percent": 30.0,
-          "enchantments": {}
+          "weight": 14
+        },
+        {
+          "id": "dawnbreaker",
+          "title": "Dawnbreaker",
+          "material": "diamond_sword",
+          "quantity": 1,
+          "weight": 10
+        },
+        {
+          "id": "sunlance",
+          "title": "Sunlance",
+          "material": "trident",
+          "quantity": 1,
+          "weight": 10
         },
         {
           "id": "scrap",
           "title": "2 Netherite Scrap",
           "material": "netherite_scrap",
           "quantity": 2,
-          "chance_percent": 20.0,
-          "enchantments": {}
-        },
-        {
-          "id": "wayfarer",
-          "title": "Celestial Wayfarer",
-          "material": "diamond_pickaxe",
-          "quantity": 1,
-          "chance_percent": 10.0,
-          "enchantments": {
-            "efficiency": 4,
-            "fortune": 2,
-            "unbreaking": 3
-          }
+          "weight": 8
         }
       ]
     },
@@ -146,40 +314,95 @@
       "weekly_total_key_cap": 2,
       "rewards": [
         {
+          "id": "voidwalker_helmet",
+          "title": "Voidwalker Helmet",
+          "material": "netherite_helmet",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "voidwalker_chestplate",
+          "title": "Voidwalker Chestplate",
+          "material": "netherite_chestplate",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "voidwalker_leggings",
+          "title": "Voidwalker Leggings",
+          "material": "netherite_leggings",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "voidwalker_boots",
+          "title": "Voidwalker Boots",
+          "material": "netherite_boots",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
           "id": "diamond",
           "title": "16 Diamonds",
           "material": "diamond",
           "quantity": 16,
-          "chance_percent": 40.0,
-          "enchantments": {}
+          "weight": 18
+        },
+        {
+          "id": "astral_prospector",
+          "title": "Astral Prospector",
+          "material": "diamond_pickaxe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "voidwing",
+          "title": "Voidwing",
+          "material": "elytra",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "nebula_cleaver",
+          "title": "Nebula Cleaver",
+          "material": "diamond_axe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "rift_pearl",
+          "title": "Rift Pearl",
+          "material": "ender_pearl",
+          "quantity": 1,
+          "weight": 15
         },
         {
           "id": "scrap",
           "title": "4 Netherite Scrap",
           "material": "netherite_scrap",
           "quantity": 4,
-          "chance_percent": 30.0,
-          "enchantments": {}
+          "weight": 14
+        },
+        {
+          "id": "meteorfall_maul",
+          "title": "Meteorfall Maul",
+          "material": "mace",
+          "quantity": 1,
+          "weight": 10
+        },
+        {
+          "id": "rift_crossbow",
+          "title": "Rift Crossbow",
+          "material": "crossbow",
+          "quantity": 1,
+          "weight": 10
         },
         {
           "id": "upgrade",
           "title": "Netherite Upgrade Template",
           "material": "netherite_upgrade_smithing_template",
           "quantity": 1,
-          "chance_percent": 20.0,
-          "enchantments": {}
-        },
-        {
-          "id": "prospector",
-          "title": "Astral Prospector",
-          "material": "diamond_pickaxe",
-          "quantity": 1,
-          "chance_percent": 10.0,
-          "enchantments": {
-            "efficiency": 4,
-            "fortune": 3,
-            "unbreaking": 3
-          }
+          "weight": 8
         }
       ]
     },
@@ -192,36 +415,95 @@
       "weekly_total_key_cap": 1,
       "rewards": [
         {
+          "id": "winterstar_helmet",
+          "title": "Winterstar Helmet",
+          "material": "netherite_helmet",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "winterstar_chestplate",
+          "title": "Winterstar Chestplate",
+          "material": "netherite_chestplate",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "winterstar_leggings",
+          "title": "Winterstar Leggings",
+          "material": "netherite_leggings",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
+          "id": "winterstar_boots",
+          "title": "Winterstar Boots",
+          "material": "netherite_boots",
+          "quantity": 1,
+          "weight": 20
+        },
+        {
           "id": "lanterns",
           "title": "32 Soul Lanterns",
           "material": "soul_lantern",
           "quantity": 32,
-          "chance_percent": 40.0,
-          "enchantments": {}
+          "weight": 18
+        },
+        {
+          "id": "frostfall_pick",
+          "title": "Frostfall Pick",
+          "material": "netherite_pickaxe",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "winterstar_keepsake",
+          "title": "Winterstar Keepsake",
+          "material": "amethyst_shard",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "snowdrift_shovel",
+          "title": "Snowdrift Shovel",
+          "material": "netherite_shovel",
+          "quantity": 1,
+          "weight": 15
+        },
+        {
+          "id": "winter_starbell",
+          "title": "Winter Starbell",
+          "material": "paper",
+          "quantity": 1,
+          "weight": 15
         },
         {
           "id": "trims",
           "title": "2 Coast Armor Trims",
           "material": "coast_armor_trim_smithing_template",
           "quantity": 2,
-          "chance_percent": 30.0,
-          "enchantments": {}
+          "weight": 14
+        },
+        {
+          "id": "frostfall_greatblade",
+          "title": "Frostfall Greatblade",
+          "material": "netherite_sword",
+          "quantity": 1,
+          "weight": 10
+        },
+        {
+          "id": "aurora_longbow",
+          "title": "Aurora Longbow",
+          "material": "bow",
+          "quantity": 1,
+          "weight": 10
         },
         {
           "id": "diamond",
           "title": "20 Diamonds",
           "material": "diamond",
           "quantity": 20,
-          "chance_percent": 20.0,
-          "enchantments": {}
-        },
-        {
-          "id": "keepsake",
-          "title": "Winterstar Keepsake",
-          "material": "amethyst_shard",
-          "quantity": 1,
-          "chance_percent": 10.0,
-          "enchantments": {}
+          "weight": 8
         }
       ]
     }

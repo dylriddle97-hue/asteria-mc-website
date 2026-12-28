@@ -46,5 +46,5 @@ test('store body retains Asteria support but not duplicated provider legal navig
  assert.match(storeBody,/href="\/rules\/"/);
  assert.match(storeBody,/href="mailto:Asteriaadministrator@gmail.com"/);
  assert.match(storeBody,/id="paynow-checkout" disabled/);
- assert.match(storeBody,/Checkout by PayNow \(currently closed\)/);
+ assert.match(storeBody,/Not open yet/);
 });

@@ -32,7 +32,7 @@ Deployment process: review the patch on top of the current main release; deploy 
 Contract: https://docs.paynow.gg/storefront-api/products/ and https://docs.paynow.gg/self-hosted-webstores/building-a-storefront/.
 
 ## Dec 25 cosmetic catalogue staging
-Exact proposal JSON is sourced byte-for-byte from AsteriaCosmetics 0.1.0-FulfillmentCandidate source bundle. Four illustrated static cards: Starlight Steps $2.99, Celestial Orbit $3.99, Aurora Wisp $4.99, Constellation Collection $8.99. These are proposed USD prices, not provider prices. No new PayNow IDs, product creation, checkout, paid crate rewards or charge. Static section has no purchase controls and identifies the staged in-game commands. Cart appears below a verified-catalogue section. Historical Common Key bundles remain explicitly not for sale, linked to earned crate guide.
+The four proposed cosmetic cards were removed from the store page on 2026-12-28 at the owner's request. The Worker still knows the four guaranteed cosmetics (`cosmetic-policy.mjs`), and the store page keeps the cart and checkout hidden until the provider catalogue returns an offer that can really be bought.
 
 Additional mandatory independent storefront configuration after approval and verified actual test receipts:
 - `PAYNOW_COSMETIC_GAMESERVER_ID`: exact verified Asteria Minecraft gameserver ID; never publish it as an API response.

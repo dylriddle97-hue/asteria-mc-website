@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
 import {cosmeticOffers,cosmeticMapping,nonOverlappingCosmetics,earnedChanceProductIds} from './cosmetic-policy.mjs';
-import {validateCosmeticProposal,cosmeticCollection,renderParticlePattern} from './cosmetic-offers-page.mjs';
+import {catalog} from './earned-crates-page.mjs';
 import {storeDispatch} from './paynow-store.mjs';
-import {storePage} from './store-page.mjs';
-const src=JSON.parse(fs.readFileSync('modern/cosmetic-offers.json','utf8'));
+import {storePage,crateKeys} from './store-page.mjs';
 const star='411486491630370816',celestial='411486491630370819',aurora='411486491630370820',bundle='411486491630370821',game='411486491630370817',store='411486491630370818',origin='https://asteriamc.com';
 const versionFor=id=>'511'+id.slice(3);
 const config={PAYNOW_STORE_ID:store,PAYNOW_CATALOG_KEY:'fake',PAYNOW_CHECKOUT_ENABLED:'true',PAYNOW_COSMETIC_GAMESERVER_ID:game,PAYNOW_COSMETIC_PRODUCTS:star+':STARLIGHT,'+celestial+':CELESTIAL,'+aurora+':AURORA,'+bundle+':CONSTELLATION',PAYNOW_FULFILLED_PRODUCT_IDS:[star,celestial,aurora,bundle].join(','),PAYNOW_COSMETIC_PRODUCT_VERSIONS:[star,celestial,aurora,bundle].map(id=>id+':'+versionFor(id)).join(',')};
@@ -14,24 +12,18 @@ const p=(id,name,price=299)=>({id,version_id:versionFor(id),remove_after_enabled
 const rows=[p(star,'Starlight Steps'),p(celestial,'Celestial Orbit',399),p(aurora,'Aurora Wisp',499),p(bundle,'Constellation Collection',899)];
 const f=(calls=[],products=rows)=>async(url,options)=>{calls.push([url,options]);if(url.endsWith('/products'))return Response.json(products);if(url.endsWith('/auth'))return Response.json({customer_token:'fake-test'});if(url.endsWith('/checkouts'))return Response.json({url:'https://checkout.paynow.gg/probe'});throw Error('unexpected URL')};
 const l=(id,quantity=1)=>({id,quantity});
-test('exact source proposal remains staged, no checkout product identifiers, price or label mutation rejected',()=>{
- assert.equal(validateCosmeticProposal(src),src);
- for(const m of [c=>c.checkout_enabled=true,c=>c.real_paynow_product_ids.push(star),c=>c.offers[0].price_minor_proposed=1,c=>c.offers[3].includes.pop(),c=>c.offers[2].title='Unknown',c=>c.no_gameplay_power=false,c=>c.no_random_rewards=false]){
-  const c=structuredClone(src);m(c);assert.throws(()=>validateCosmeticProposal(c));
+test('store page opens with the five crate keys and shows no cosmetic offers or money prices',()=>{
+ assert.equal((storePage.match(/class="key-card /g)||[]).length,5);
+ for(const t of catalog.tiers){
+  assert.ok(storePage.includes('/assets/asteria-'+t.id+'-crate-key.png'));
+  assert.ok(storePage.includes('<strong>'+new Intl.NumberFormat('en-US').format(t.refined_astralite_price)+'</strong> <span>Refined Astralite</span>'));
+  assert.ok(storePage.includes('href="/crates/#crate-'+t.id+'"'));
  }
-});
-test('four static accessible concept cards have no transactional controls, claims match proposal; bundle separately illustrated',()=>{
- assert.ok(storePage.includes(cosmeticCollection));
- assert.equal((cosmeticCollection.match(/class="cosmetic-offer"/g)||[]).length,4);
- for(const o of src.offers){assert.ok(cosmeticCollection.includes(o.title));assert.ok(cosmeticCollection.includes(o.description));assert.ok(cosmeticCollection.includes('$'+(o.price_minor_proposed/100).toFixed(2)));}
- assert.equal((cosmeticCollection.match(/Development preview · Not for sale/g)||[]).length,4);
- assert.equal((cosmeticCollection.match(/<svg /g)||[]).length,4);
- assert.equal((cosmeticCollection.match(/<rect /g)||[]).length,34);
- assert.doesNotMatch(cosmeticCollection,/<(?:button|form|input|iframe|script)\b|https?:\/\//);
- assert.ok(cosmeticCollection.includes('These commands are staged, not currently live.'));
- assert.match(renderParticlePattern('STARLIGHT'),/#eac67a/);assert.equal((renderParticlePattern('STARLIGHT').match(/<rect/g)||[]).length,5);
- assert.equal((renderParticlePattern('CELESTIAL').match(/<rect/g)||[]).length,6);
- assert.match(renderParticlePattern('AURORA'),/#8ee2bd/);assert.match(renderParticlePattern('AURORA'),/#c1a5ef/);
+ assert.ok(storePage.indexOf('id="keys-title"')<storePage.indexOf('id="store-offers"'));
+ assert.match(storePage,/Not open yet/);
+ assert.match(storePage,/<div id="store-offers" hidden>/);
+ assert.doesNotMatch(crateKeys,/<(?:button|form|input)\b/);
+ assert.doesNotMatch(storePage,/\$\d|asteriacosmetics|Starlight Steps|Celestial Orbit|Aurora Wisp|Constellation/);
 });
 test('strict mapping denies empty/malformed/duplicate/prototype/legacy chance IDs as a whole',()=>{
  assert.equal(cosmeticMapping(config).size,4);

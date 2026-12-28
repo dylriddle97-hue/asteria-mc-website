@@ -78,6 +78,7 @@ test('generated production route is internally linked, noindex, unsellable and o
  assert.doesNotMatch(main,/<form|checkout-status|api\/store|paynow|\$\d/i);
  assert.doesNotMatch(html,/<form|checkout-status|api\/store|\$\d/i);
  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/https:\/\/asteriamc\.com\/crates\//);
- for(const page of ['discover','store'])assert.match(fs.readFileSync('dist/'+page+'/index.html','utf8'),/href="\/crates\/">Explore earned crates/);
+ assert.match(fs.readFileSync('dist/discover/index.html','utf8'),/href="\/crates\/">Explore earned crates/);
+ for(const t of catalog.tiers){assert.ok(html.includes('id="crate-'+t.id+'"'));assert.ok(fs.readFileSync('dist/store/index.html','utf8').includes('href="/crates/#crate-'+t.id+'"'));}
  assert.equal(JSON.stringify(JSON.parse(fs.readFileSync('dist/earned-crates.json','utf8'))),JSON.stringify(catalog));
 });

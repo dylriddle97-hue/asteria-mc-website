@@ -93,6 +93,9 @@ test('the three Crown types show their in-game icon and value range',()=>{
   assert.ok(section.includes('<h3>'+name+'</h3><p class="crown-type-value">'+value+'</p>'),name);
  }
  assert.match(section,/may lose carried Crowns if you die/);
+ assert.equal(html.split('data-merchant-model="banker"').length,2);
+ assert.match(section,/id="banker"[\s\S]*data-merchant-model="banker"[\s\S]*src="\/assets\/bank\/royal-bank\.png"/);
+ assert.ok(fs.existsSync('dist/assets/bank/royal-bank.png'));
 });
 test('the economy page explains Crowns first, then earning, trading, bounties and town services',()=>{
  const html=fs.readFileSync('dist/marketplace/index.html','utf8');

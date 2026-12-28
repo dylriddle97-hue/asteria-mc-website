@@ -24,3 +24,9 @@ There is no signed-in marketplace. Dylan had the private pages in the Player Hub
 ## Item pictures
 
 `site/assets/market-items` holds 16 x 16 item and block art from the Minecraft 26.4 client (SHA-1 4c2bf9e253762186ec9d85a4583ace96caa2a82e), the same source as the art in the Atlas. Animated art keeps its first frame; vines and lily pads have the game's green applied. `market-items.mjs` lists the pictures and the names. An item without a picture gets a tile with its first letter.
+
+## Bank menu picture
+
+`site/assets/bank/royal-bank.png` is a recreation, not a screenshot. It places the button art of the `AsteriaEconomyBespoke62` pack, the Celestial Coin and the game's clock on the pack's bank background, in the slots that `BankGui.openBespoke` in AsteriaEconomy 2.1.0 uses. Replace it when that menu changes, or when there is a real screenshot.
+
+The Banker has one 3D model on the page, in the Crowns section: the viewer uses one element id per character.

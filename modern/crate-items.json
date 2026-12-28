@@ -1,52 +1,911 @@
 {
- "hearthkeeper_helmet": {"set": "Hearthkeeper set", "flavor": "Warmth for the long road home.", "effects": ["3 pieces: campfire sparks follow you"], "enchantments": ["Protection I"]},
- "hearthkeeper_chestplate": {"set": "Hearthkeeper set", "flavor": "Warmth for the long road home.", "effects": ["3 pieces: campfire sparks follow you"], "enchantments": ["Protection I"]},
- "hearthkeeper_leggings": {"set": "Hearthkeeper set", "flavor": "Warmth for the long road home.", "effects": ["3 pieces: campfire sparks follow you"], "enchantments": ["Protection I"]},
- "hearthkeeper_boots": {"set": "Hearthkeeper set", "flavor": "Warmth for the long road home.", "effects": ["3 pieces: campfire sparks follow you"], "enchantments": ["Protection I"]},
- "squires_hatchet": {"set": "Hearthkeeper set", "flavor": "Every squire starts with firewood.", "effects": ["Right-click a log to strip it"], "enchantments": ["Efficiency III"]},
- "hearthlight_lantern": {"set": "Hearthkeeper set", "flavor": "A small piece of the hearth to carry.", "effects": ["Right-click: Night Vision for 60 seconds", "Uses left: 20"], "enchantments": []},
- "orchard_hoe": {"set": "Hearthkeeper set", "flavor": "Leave the ground better than you found it.", "effects": ["Replants ripe crops with a leaf swirl; reserves one harvested seed", "Uses left: 200"], "enchantments": ["Unbreaking II"]},
- "travelers_loaf": {"set": "Hearthkeeper set", "flavor": "Baked for the long walk home.", "effects": ["Eating one gives Speed I for 20 seconds"], "enchantments": []},
- "woodsmans_oath": {"set": "Hearthkeeper set", "flavor": "Take one tree, plant another.", "effects": ["Sneak and chop to fell a whole tree", "Uses left: 64"], "enchantments": ["Efficiency II"]},
- "kindling_crossbow": {"set": "Hearthkeeper set", "flavor": "Struck from the last coal of the night.", "effects": ["Bolts puff harmless embers where they land"], "enchantments": ["Quick Charge I"]},
- "stargazer_helmet": {"set": "Stargazer set", "flavor": "Woven under a clear night sky.", "effects": ["3 pieces: star motes and Night Vision"], "enchantments": ["Protection III"]},
- "stargazer_chestplate": {"set": "Stargazer set", "flavor": "Woven under a clear night sky.", "effects": ["3 pieces: star motes and Night Vision"], "enchantments": ["Protection III"]},
- "stargazer_leggings": {"set": "Stargazer set", "flavor": "Woven under a clear night sky.", "effects": ["3 pieces: star motes and Night Vision"], "enchantments": ["Protection III"]},
- "stargazer_boots": {"set": "Stargazer set", "flavor": "Woven under a clear night sky.", "effects": ["3 pieces: star motes and Night Vision"], "enchantments": ["Protection III"]},
- "starlight_pathfinder": {"set": "Stargazer set", "flavor": "A dependable tool for long expeditions.", "effects": ["Smelts iron, gold and copper as you mine", "Right-click: Night Vision for 30 seconds"], "enchantments": ["Efficiency III", "Unbreaking II"]},
- "moondust_pouch": {"set": "Stargazer set", "flavor": "Small things drift toward the moon.", "effects": ["Right-click: pull in drops within 8 blocks"], "enchantments": []},
- "moonlit_angler": {"set": "Stargazer set", "flavor": "The fish bite better under a clear sky.", "effects": ["Each catch lands in moon-white sparks"], "enchantments": ["Lure II", "Unbreaking II"]},
- "stargazers_spyglass": {"set": "Stargazer set", "flavor": "Nothing hides from a patient eye.", "effects": ["Right-click: nearby hostile mobs glow for 8 seconds (60-second cooldown)"], "enchantments": []},
- "comet_bow": {"set": "Stargazer set", "flavor": "Make a wish before you let go.", "effects": ["Arrows fly like golden comets"], "enchantments": ["Power III"]},
- "meteor_shard_blade": {"set": "Stargazer set", "flavor": "Still warm from the fall.", "effects": ["Mob kills spark gold stars and grant Speed I for 3 seconds"], "enchantments": ["Sharpness II"]},
- "dawnwarden_helmet": {"set": "Dawnwarden set", "flavor": "It holds the first light of the day.", "effects": ["3 pieces: a lavender halo and Speed I"], "enchantments": ["Protection III"]},
- "dawnwarden_chestplate": {"set": "Dawnwarden set", "flavor": "It holds the first light of the day.", "effects": ["3 pieces: a lavender halo and Speed I"], "enchantments": ["Protection III"]},
- "dawnwarden_leggings": {"set": "Dawnwarden set", "flavor": "It holds the first light of the day.", "effects": ["3 pieces: a lavender halo and Speed I"], "enchantments": ["Protection III"]},
- "dawnwarden_boots": {"set": "Dawnwarden set", "flavor": "It holds the first light of the day.", "effects": ["3 pieces: a lavender halo and Speed I"], "enchantments": ["Protection III"]},
- "celestial_wayfarer": {"set": "Dawnwarden set", "flavor": "Find riches beneath the constellations.", "effects": ["Mines stone 3x3, sneak for one block", "Uses left: 1500"], "enchantments": ["Efficiency IV", "Unbreaking III", "Fortune II"]},
- "cloudfeather_charm": {"set": "Dawnwarden set", "flavor": "Lighter than the morning mist.", "effects": ["Right-click: Slow Falling for 15 seconds", "Uses left: 10"], "enchantments": []},
- "daybreak_spade": {"set": "Dawnwarden set", "flavor": "Turns the soil like first light.", "effects": ["Dug blocks leave small puffs of light"], "enchantments": ["Efficiency IV", "Unbreaking III", "Silk Touch"]},
- "sunrise_horn": {"set": "Dawnwarden set", "flavor": "One call and the whole camp wakes.", "effects": ["Right-click: nearby players regenerate for 6 seconds (3-minute cooldown)"], "enchantments": []},
- "dawnbreaker": {"set": "Dawnwarden set", "flavor": "Night ends where it falls.", "effects": ["Every 5th hit on a mob heals 1 heart"], "enchantments": ["Sharpness IV"]},
- "sunlance": {"set": "Dawnwarden set", "flavor": "It always finds its way back to the morning.", "effects": ["Hits flash gold with a soft chime"], "enchantments": ["Loyalty III", "Impaling III"]},
- "voidwalker_helmet": {"set": "Voidwalker set", "flavor": "The space between stars walks with you.", "effects": ["3 pieces: violet rifts and Fire Resistance"], "enchantments": ["Protection III"]},
- "voidwalker_chestplate": {"set": "Voidwalker set", "flavor": "The space between stars walks with you.", "effects": ["3 pieces: violet rifts and Fire Resistance"], "enchantments": ["Protection III"]},
- "voidwalker_leggings": {"set": "Voidwalker set", "flavor": "The space between stars walks with you.", "effects": ["3 pieces: violet rifts and Fire Resistance"], "enchantments": ["Protection III"]},
- "voidwalker_boots": {"set": "Voidwalker set", "flavor": "The space between stars walks with you.", "effects": ["3 pieces: violet rifts and Fire Resistance"], "enchantments": ["Protection III"]},
- "astral_prospector": {"set": "Voidwalker set", "flavor": "A miner's promise written in starlight.", "effects": ["Mines stone 3x3, sneak for one block", "Right-click: Haste II for 20 seconds", "Uses left: 2000"], "enchantments": ["Efficiency V", "Unbreaking III", "Fortune III"]},
- "voidwing": {"set": "Voidwalker set", "flavor": "Cut from the edge of the night.", "effects": ["Leaves a trail of stars as you glide"], "enchantments": []},
- "nebula_cleaver": {"set": "Voidwalker set", "flavor": "Cuts through timber and starlight alike.", "effects": ["Sneak and chop to fell a whole tree in a violet leaf burst", "Uses left: 1000"], "enchantments": ["Efficiency V"]},
- "rift_pearl": {"set": "Voidwalker set", "flavor": "It remembers whose hand threw it.", "effects": ["Reusable pearl; 30-second cooldown; disabled in PvP combat", "Uses left: 30"], "enchantments": []},
- "meteorfall_maul": {"set": "Voidwalker set", "flavor": "It remembers how fast it fell.", "effects": ["Smash attacks send out a violet shockwave"], "enchantments": ["Density III"]},
- "rift_crossbow": {"set": "Voidwalker set", "flavor": "The bolt arrives before the sound does.", "effects": ["Bolts draw a violet trail"], "enchantments": ["Quick Charge II", "Piercing III"]},
- "winterstar_helmet": {"set": "Winterstar set", "flavor": "Forged on the longest night.", "effects": ["3 pieces: snowfall, and an aurora when you stop"], "enchantments": ["Protection IV"]},
- "winterstar_chestplate": {"set": "Winterstar set", "flavor": "Forged on the longest night.", "effects": ["3 pieces: snowfall, and an aurora when you stop"], "enchantments": ["Protection IV"]},
- "winterstar_leggings": {"set": "Winterstar set", "flavor": "Forged on the longest night.", "effects": ["3 pieces: snowfall, and an aurora when you stop"], "enchantments": ["Protection IV"]},
- "winterstar_boots": {"set": "Winterstar set", "flavor": "Forged on the longest night.", "effects": ["3 pieces: snowfall, and an aurora when you stop"], "enchantments": ["Protection IV"]},
- "frostfall_pick": {"set": "Winterstar set", "flavor": "It leaves the stone whole and cold.", "effects": ["Mines stone 3x3, sneak for one block", "Silk Touch finds no Astralite"], "enchantments": ["Efficiency V", "Silk Touch"]},
- "winterstar_keepsake": {"set": "Winterstar set", "flavor": "A memento of winter's first light.", "effects": ["Right-click: a private snowfall"], "enchantments": []},
- "snowdrift_shovel": {"set": "Winterstar set", "flavor": "Every path starts with a clear one.", "effects": ["Snow puffs and a chime as you dig"], "enchantments": ["Efficiency V", "Unbreaking III"]},
- "winter_starbell": {"set": "Winterstar set", "flavor": "Ring it once and the snow hurries along with you.", "effects": ["Right-click: Speed II for 20 seconds (3-minute cooldown)"], "enchantments": []},
- "frostfall_greatblade": {"set": "Winterstar set", "flavor": "The first snow fell from its edge.", "effects": ["Hits slow mobs for 2 seconds"], "enchantments": ["Sharpness V"]},
- "aurora_longbow": {"set": "Winterstar set", "flavor": "Strung with the last light of winter.", "effects": ["Arrows burst into snow; slows mobs for 2 seconds"], "enchantments": ["Power V", "Unbreaking III"]}
+ "hearthkeeper_helmet": {
+  "set": "Hearthkeeper set",
+  "flavor": "Warmth for the long road home.",
+  "effects": [
+   "3 pieces: campfire sparks follow you"
+  ],
+  "enchantments": [
+   "Protection II",
+   "Respiration I",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Asteria Ward I",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "hearthkeeper_chestplate": {
+  "set": "Hearthkeeper set",
+  "flavor": "Warmth for the long road home.",
+  "effects": [
+   "3 pieces: campfire sparks follow you"
+  ],
+  "enchantments": [
+   "Protection II",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Asteria Ward I",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "hearthkeeper_leggings": {
+  "set": "Hearthkeeper set",
+  "flavor": "Warmth for the long road home.",
+  "effects": [
+   "3 pieces: campfire sparks follow you"
+  ],
+  "enchantments": [
+   "Protection II",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Asteria Ward I",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "hearthkeeper_boots": {
+  "set": "Hearthkeeper set",
+  "flavor": "Warmth for the long road home.",
+  "effects": [
+   "3 pieces: campfire sparks follow you"
+  ],
+  "enchantments": [
+   "Feather Falling II",
+   "Protection II",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Asteria Ward I",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "squires_hatchet": {
+  "set": "Hearthkeeper set",
+  "flavor": "Every squire starts with firewood.",
+  "effects": [
+   "Right-click a log to strip it"
+  ],
+  "enchantments": [
+   "Efficiency III",
+   "Sharpness I",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark I",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   },
+   {
+    "name": "Radiant Strike I",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "hearthlight_lantern": {
+  "set": "Hearthkeeper set",
+  "flavor": "A small piece of the hearth to carry.",
+  "effects": [
+   "Right-click: Night Vision for 60 seconds",
+   "Uses left: 20"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "orchard_hoe": {
+  "set": "Hearthkeeper set",
+  "flavor": "Leave the ground better than you found it.",
+  "effects": [
+   "Replants ripe crops with a leaf swirl; reserves one harvested seed",
+   "Uses left: 200"
+  ],
+  "enchantments": [
+   "Efficiency II",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark I",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "travelers_loaf": {
+  "set": "Hearthkeeper set",
+  "flavor": "Baked for the long walk home.",
+  "effects": [
+   "Eating one gives Speed I for 20 seconds"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "woodsmans_oath": {
+  "set": "Hearthkeeper set",
+  "flavor": "Take one tree, plant another.",
+  "effects": [
+   "Sneak and chop to fell a whole tree",
+   "Uses left: 64"
+  ],
+  "enchantments": [
+   "Efficiency III",
+   "Sharpness I",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark I",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   },
+   {
+    "name": "Radiant Strike I",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "kindling_crossbow": {
+  "set": "Hearthkeeper set",
+  "flavor": "Struck from the last coal of the night.",
+  "effects": [
+   "Bolts puff harmless embers where they land"
+  ],
+  "enchantments": [
+   "Piercing I",
+   "Quick Charge I",
+   "Unbreaking I"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Starbolt I",
+    "description": "Hostile monster hits have a chance to slow; no player target."
+   }
+  ]
+ },
+ "stargazer_helmet": {
+  "set": "Stargazer set",
+  "flavor": "Woven under a clear night sky.",
+  "effects": [
+   "3 pieces: star motes and Night Vision"
+  ],
+  "enchantments": [
+   "Aqua Affinity I",
+   "Protection III",
+   "Respiration II",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura II",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward II",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "stargazer_chestplate": {
+  "set": "Stargazer set",
+  "flavor": "Woven under a clear night sky.",
+  "effects": [
+   "3 pieces: star motes and Night Vision"
+  ],
+  "enchantments": [
+   "Protection III",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura II",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward II",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "stargazer_leggings": {
+  "set": "Stargazer set",
+  "flavor": "Woven under a clear night sky.",
+  "effects": [
+   "3 pieces: star motes and Night Vision"
+  ],
+  "enchantments": [
+   "Protection III",
+   "Swift Sneak I",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura II",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward II",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "stargazer_boots": {
+  "set": "Stargazer set",
+  "flavor": "Woven under a clear night sky.",
+  "effects": [
+   "3 pieces: star motes and Night Vision"
+  ],
+  "enchantments": [
+   "Depth Strider I",
+   "Feather Falling III",
+   "Protection III",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura II",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward II",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "starlight_pathfinder": {
+  "set": "Stargazer set",
+  "flavor": "A dependable tool for long expeditions.",
+  "effects": [
+   "Smelts iron, gold and copper as you mine",
+   "Right-click: Night Vision for 30 seconds"
+  ],
+  "enchantments": [
+   "Efficiency IV",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark II",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "moondust_pouch": {
+  "set": "Stargazer set",
+  "flavor": "Small things drift toward the moon.",
+  "effects": [
+   "Right-click: pull in drops within 8 blocks"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "moonlit_angler": {
+  "set": "Stargazer set",
+  "flavor": "The fish bite better under a clear sky.",
+  "effects": [
+   "Each catch lands in moon-white sparks"
+  ],
+  "enchantments": [
+   "Luck Of The Sea II",
+   "Lure II",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Moonwater II",
+    "description": "Increases fishing experience modestly, no additional catches."
+   }
+  ]
+ },
+ "stargazers_spyglass": {
+  "set": "Stargazer set",
+  "flavor": "Nothing hides from a patient eye.",
+  "effects": [
+   "Right-click: nearby hostile mobs glow for 8 seconds (60-second cooldown)"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "comet_bow": {
+  "set": "Stargazer set",
+  "flavor": "Make a wish before you let go.",
+  "effects": [
+   "Arrows fly like golden comets"
+  ],
+  "enchantments": [
+   "Power III",
+   "Punch I",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Starbolt II",
+    "description": "Hostile monster hits have a chance to slow; no player target."
+   }
+  ]
+ },
+ "meteor_shard_blade": {
+  "set": "Stargazer set",
+  "flavor": "Still warm from the fall.",
+  "effects": [
+   "Mob kills spark gold stars and grant Speed I for 3 seconds"
+  ],
+  "enchantments": [
+   "Looting I",
+   "Sharpness III",
+   "Unbreaking II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Radiant Strike II",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "dawnwarden_helmet": {
+  "set": "Dawnwarden set",
+  "flavor": "It holds the first light of the day.",
+  "effects": [
+   "3 pieces: a lavender halo and Speed I"
+  ],
+  "enchantments": [
+   "Aqua Affinity I",
+   "Protection IV",
+   "Respiration III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura III",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward III",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "dawnwarden_chestplate": {
+  "set": "Dawnwarden set",
+  "flavor": "It holds the first light of the day.",
+  "effects": [
+   "3 pieces: a lavender halo and Speed I"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura III",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward III",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "dawnwarden_leggings": {
+  "set": "Dawnwarden set",
+  "flavor": "It holds the first light of the day.",
+  "effects": [
+   "3 pieces: a lavender halo and Speed I"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Swift Sneak II",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura III",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward III",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "dawnwarden_boots": {
+  "set": "Dawnwarden set",
+  "flavor": "It holds the first light of the day.",
+  "effects": [
+   "3 pieces: a lavender halo and Speed I"
+  ],
+  "enchantments": [
+   "Depth Strider II",
+   "Feather Falling IV",
+   "Protection IV",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura III",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward III",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "celestial_wayfarer": {
+  "set": "Dawnwarden set",
+  "flavor": "Find riches beneath the constellations.",
+  "effects": [
+   "Mines stone 3x3, sneak for one block",
+   "Uses left: 1500"
+  ],
+  "enchantments": [
+   "Efficiency IV",
+   "Fortune II",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark III",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "cloudfeather_charm": {
+  "set": "Dawnwarden set",
+  "flavor": "Lighter than the morning mist.",
+  "effects": [
+   "Right-click: Slow Falling for 15 seconds",
+   "Uses left: 10"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "daybreak_spade": {
+  "set": "Dawnwarden set",
+  "flavor": "Turns the soil like first light.",
+  "effects": [
+   "Dug blocks leave small puffs of light"
+  ],
+  "enchantments": [
+   "Efficiency IV",
+   "Silk Touch I",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark III",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "sunrise_horn": {
+  "set": "Dawnwarden set",
+  "flavor": "One call and the whole camp wakes.",
+  "effects": [
+   "Right-click: nearby players regenerate for 6 seconds (3-minute cooldown)"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "dawnbreaker": {
+  "set": "Dawnwarden set",
+  "flavor": "Night ends where it falls.",
+  "effects": [
+   "Every 5th hit on a mob heals 1 heart"
+  ],
+  "enchantments": [
+   "Looting II",
+   "Sharpness IV",
+   "Sweeping Edge II",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Radiant Strike III",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "sunlance": {
+  "set": "Dawnwarden set",
+  "flavor": "It always finds its way back to the morning.",
+  "effects": [
+   "Hits flash gold with a soft chime"
+  ],
+  "enchantments": [
+   "Impaling IV",
+   "Loyalty III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Radiant Strike III",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "voidwalker_helmet": {
+  "set": "Voidwalker set",
+  "flavor": "The space between stars walks with you.",
+  "effects": [
+   "3 pieces: violet rifts and Fire Resistance"
+  ],
+  "enchantments": [
+   "Aqua Affinity I",
+   "Protection IV",
+   "Respiration III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura IV",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward IV",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "voidwalker_chestplate": {
+  "set": "Voidwalker set",
+  "flavor": "The space between stars walks with you.",
+  "effects": [
+   "3 pieces: violet rifts and Fire Resistance"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura IV",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward IV",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "voidwalker_leggings": {
+  "set": "Voidwalker set",
+  "flavor": "The space between stars walks with you.",
+  "effects": [
+   "3 pieces: violet rifts and Fire Resistance"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Swift Sneak III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura IV",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward IV",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "voidwalker_boots": {
+  "set": "Voidwalker set",
+  "flavor": "The space between stars walks with you.",
+  "effects": [
+   "3 pieces: violet rifts and Fire Resistance"
+  ],
+  "enchantments": [
+   "Depth Strider III",
+   "Feather Falling IV",
+   "Protection IV",
+   "Soul Speed II",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura IV",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward IV",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "astral_prospector": {
+  "set": "Voidwalker set",
+  "flavor": "A miner's promise written in starlight.",
+  "effects": [
+   "Mines stone 3x3, sneak for one block",
+   "Right-click: Haste II for 20 seconds",
+   "Uses left: 2000"
+  ],
+  "enchantments": [
+   "Efficiency V",
+   "Fortune III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark IV",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "voidwing": {
+  "set": "Voidwalker set",
+  "flavor": "Cut from the edge of the night.",
+  "effects": [
+   "Leaves a trail of stars as you glide"
+  ],
+  "enchantments": [
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Starwoven IV",
+    "description": "Small chance to avoid normal elytra durability loss; not infinite flight."
+   }
+  ]
+ },
+ "nebula_cleaver": {
+  "set": "Voidwalker set",
+  "flavor": "Cuts through timber and starlight alike.",
+  "effects": [
+   "Sneak and chop to fell a whole tree in a violet leaf burst",
+   "Uses left: 1000"
+  ],
+  "enchantments": [
+   "Efficiency V",
+   "Sharpness IV",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark IV",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   },
+   {
+    "name": "Radiant Strike IV",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "rift_pearl": {
+  "set": "Voidwalker set",
+  "flavor": "It remembers whose hand threw it.",
+  "effects": [
+   "Reusable pearl; 30-second cooldown; disabled in PvP combat",
+   "Uses left: 30"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "meteorfall_maul": {
+  "set": "Voidwalker set",
+  "flavor": "It remembers how fast it fell.",
+  "effects": [
+   "Smash attacks send out a violet shockwave"
+  ],
+  "enchantments": [
+   "Density V",
+   "Unbreaking III",
+   "Wind Burst II"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Radiant Strike IV",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "rift_crossbow": {
+  "set": "Voidwalker set",
+  "flavor": "The bolt arrives before the sound does.",
+  "effects": [
+   "Bolts draw a violet trail"
+  ],
+  "enchantments": [
+   "Piercing IV",
+   "Quick Charge III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Starbolt IV",
+    "description": "Hostile monster hits have a chance to slow; no player target."
+   }
+  ]
+ },
+ "winterstar_helmet": {
+  "set": "Winterstar set",
+  "flavor": "Forged on the longest night.",
+  "effects": [
+   "3 pieces: snowfall, and an aurora when you stop"
+  ],
+  "enchantments": [
+   "Aqua Affinity I",
+   "Protection IV",
+   "Respiration III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura V",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward V",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "winterstar_chestplate": {
+  "set": "Winterstar set",
+  "flavor": "Forged on the longest night.",
+  "effects": [
+   "3 pieces: snowfall, and an aurora when you stop"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Thorns I",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura V",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward V",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "winterstar_leggings": {
+  "set": "Winterstar set",
+  "flavor": "Forged on the longest night.",
+  "effects": [
+   "3 pieces: snowfall, and an aurora when you stop"
+  ],
+  "enchantments": [
+   "Protection IV",
+   "Swift Sneak III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura V",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward V",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "winterstar_boots": {
+  "set": "Winterstar set",
+  "flavor": "Forged on the longest night.",
+  "effects": [
+   "3 pieces: snowfall, and an aurora when you stop"
+  ],
+  "enchantments": [
+   "Depth Strider III",
+   "Feather Falling IV",
+   "Protection IV",
+   "Soul Speed III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Celestial Aura V",
+    "description": "When struck by a monster, chance to emit a brief star burst."
+   },
+   {
+    "name": "Asteria Ward V",
+    "description": "Reduces hostile monster melee damage by 0.5% per level per worn piece."
+   }
+  ]
+ },
+ "frostfall_pick": {
+  "set": "Winterstar set",
+  "flavor": "It leaves the stone whole and cold.",
+  "effects": [
+   "Mines stone 3x3, sneak for one block",
+   "Silk Touch finds no Astralite"
+  ],
+  "enchantments": [
+   "Efficiency V",
+   "Silk Touch I",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark V",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "winterstar_keepsake": {
+  "set": "Winterstar set",
+  "flavor": "A memento of winter's first light.",
+  "effects": [
+   "Right-click: a private snowfall"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "snowdrift_shovel": {
+  "set": "Winterstar set",
+  "flavor": "Every path starts with a clear one.",
+  "effects": [
+   "Snow puffs and a chime as you dig"
+  ],
+  "enchantments": [
+   "Efficiency V",
+   "Fortune III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Artisan Spark V",
+    "description": "Some successful block breaks release a tier-scaled spark; no additional drops."
+   }
+  ]
+ },
+ "winter_starbell": {
+  "set": "Winterstar set",
+  "flavor": "Ring it once and the snow hurries along with you.",
+  "effects": [
+   "Right-click: Speed II for 20 seconds (3-minute cooldown)"
+  ],
+  "enchantments": [],
+  "customEnchantments": []
+ },
+ "frostfall_greatblade": {
+  "set": "Winterstar set",
+  "flavor": "The first snow fell from its edge.",
+  "effects": [
+   "Hits slow mobs for 2 seconds"
+  ],
+  "enchantments": [
+   "Looting III",
+   "Sharpness V",
+   "Sweeping Edge III",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Radiant Strike V",
+    "description": "Bonus damage against hostile monsters only; 0.2 per level."
+   }
+  ]
+ },
+ "aurora_longbow": {
+  "set": "Winterstar set",
+  "flavor": "Strung with the last light of winter.",
+  "effects": [
+   "Arrows burst into snow; slows mobs for 2 seconds"
+  ],
+  "enchantments": [
+   "Power V",
+   "Punch II",
+   "Unbreaking III"
+  ],
+  "customEnchantments": [
+   {
+    "name": "Starbolt V",
+    "description": "Hostile monster hits have a chance to slow; no player target."
+   }
+  ]
+ }
 }

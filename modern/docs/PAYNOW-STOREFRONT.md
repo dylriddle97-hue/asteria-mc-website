@@ -48,7 +48,7 @@ Deployment process: review the patch on top of the current main release; deploy 
 Contract: https://docs.paynow.gg/storefront-api/products/ and https://docs.paynow.gg/self-hosted-webstores/building-a-storefront/.
 
 ## Dec 25 cosmetic catalogue staging
-The four proposed cosmetic cards were removed from the store page on 2026-12-28 at the owner's request. The Worker still knows the four guaranteed cosmetics (`cosmetic-policy.mjs`), and the store page keeps the cart and checkout hidden until the provider catalogue returns an offer that can really be bought.
+The four proposed cosmetic cards were removed from the store page on 2026-12-28 at the owner's request. The Worker still knows the four guaranteed cosmetics (`cosmetic-policy.mjs`), and the store page keeps the cart and checkout hidden until the provider catalogue returns an offer that can really be bought. The cart opens from a button in the header of the store page, which shows the number of items and the total. No other page has the button.
 
 Additional mandatory independent storefront configuration after approval and verified actual test receipts:
 - `PAYNOW_COSMETIC_GAMESERVER_ID`: exact verified Asteria Minecraft gameserver ID; never publish it as an API response.

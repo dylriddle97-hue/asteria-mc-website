@@ -1,5 +1,8 @@
 const by=id=>document.getElementById(id);
-const status=by('store-status'),grid=by('store-products'),offers=by('store-offers'),cart=by('cart-lines'),total=by('cart-total'),form=by('store-checkout'),checkout=by('paynow-checkout'),feedback=by('checkout-status');
+const status=by('store-status'),grid=by('store-products'),offers=by('store-offers'),cart=by('cart-lines'),total=by('cart-total'),form=by('store-checkout'),checkout=by('paynow-checkout'),feedback=by('checkout-status'),panel=by('store-cart'),cartButton=by('cart-button'),said=by('cart-said');
+// The message shows in the cart window. While that is closed, a hidden status line reads it out.
+const say=text=>{feedback.textContent=text;said.textContent=panel.open?'':text;};
+const openCart=()=>{if(panel.showModal&&!panel.open)panel.showModal();};
 // A visitor coming back from PayNow must see the message even when nothing is for sale.
 const returned=new URLSearchParams(location.search).get('checkout');
 const items=new Map(),selected=new Map();
@@ -38,11 +41,17 @@ function showCart(){
   const p=items.get(id),line=el('div',null,'store-cart-line');
   line.append(el('strong',p.name),el('span',currency(p.price_minor*q,p.currency)));
   const controls=el('div',null,'store-quantity');
-  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);showCart();};controls.append(el('span',p.key?(p.key.count===1?'1 key':p.key.count+' keys'):'One permanent entitlement'),remove);
-  line.append(controls);cart.append(line);sums.set(p.currency,(sums.get(p.currency)||0)+p.price_minor*q);
+  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);say(p.name+' removed from cart.');showCart();by('cart-close').focus?.();};controls.append(el('span',p.key?(p.key.count===1?'1 key':p.key.count+' keys'):'One permanent entitlement'),remove);
+  line.append(controls);
+  if(p.key){const picture=el('img',null,'store-cart-key');picture.src='/assets/asteria-'+p.key.tier+'-crate-key.png';picture.alt='';picture.width=picture.height=32;line.append(picture);}
+  cart.append(line);sums.set(p.currency,(sums.get(p.currency)||0)+p.price_minor*q);
  }
  if(!selected.size)cart.append(el('p','Your cart is empty.'));
  total.textContent=[...sums.entries()].map(([code,n])=>'Subtotal: '+currency(n,code)).join(' · ');
+ const amount=[...sums.entries()].map(([code,n])=>currency(n,code)).join(' + ')||'$0.00',count=by('cart-button-count');
+ by('cart-button-total').textContent=amount;count.textContent=String(selected.size);count.hidden=!selected.size;
+ cartButton.setAttribute('aria-label',selected.size?'Open cart: '+selected.size+(selected.size===1?' item, ':' items, ')+amount:'Your cart is empty');
+ form.hidden=!selected.size;showKeys();
  checkout.disabled=busy||!selected.size;by('store-player').disabled=busy||!selected.size;
 }
 function addCard(p){
@@ -58,9 +67,9 @@ const keyPack=(tier,count)=>[...items.values()].find(p=>p.key?.tier===tier&&p.ke
 const packButtons=()=>[...document.querySelectorAll('.key-pack')];
 function add(p){
  if(busy||!canAdd(p))return;
- if(conflicts(p)){feedback.textContent='This offer overlaps with another cosmetic in your cart. Remove the overlapping offer first.';return;}
- if(selected.has(p.id)){feedback.textContent=p.name+' is already in your cart.';return;}
- selected.set(p.id,1);feedback.textContent=p.name+' added to cart.';showCart();
+ if(conflicts(p)){say('This offer overlaps with another cosmetic in your cart. Remove the overlapping offer first.');openCart();return;}
+ if(selected.has(p.id)){say(p.name+' is already in your cart.');openCart();return;}
+ selected.set(p.id,1);say(p.name+' added to cart.');showCart();
 }
 function showKeys(){
  for(const button of packButtons()){
@@ -70,12 +79,16 @@ function showKeys(){
  }
  for(const tier of keyTiers){
   const buy=by('key-buy-'+tier),count=chosen.get(tier),p=keyPack(tier,count),live=!!p&&canAdd(p);
-  buy.disabled=!live;buy.textContent=live?'Add to cart':'Not open yet';
+  buy.disabled=!live;buy.textContent=!live?'Not open yet':selected.has(p.id)?'View cart':'Add to cart';
   if(live){by('key-price-'+tier).textContent=currency(p.price_minor,p.currency);by('key-each-'+tier).textContent=count===1?'for 1 key':'for '+count+' keys';}
  }
 }
 for(const button of packButtons())button.addEventListener('click',()=>{chosen.set(button.dataset.tier,Number(button.dataset.count));showKeys();});
 for(const tier of keyTiers)by('key-buy-'+tier).addEventListener('click',()=>{const p=keyPack(tier,chosen.get(tier));if(p)add(p);});
+cartButton.addEventListener('click',()=>{feedback.textContent='';openCart();});
+by('cart-close').addEventListener('click',()=>panel.close());
+// The panel's own padding belongs to it, so only a click outside its box closes it.
+panel.addEventListener('click',e=>{if(e.target!==panel)return;const box=panel.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)panel.close();});
 // Reward previews: a key picture or its row of items opens that crate's window.
 for(const link of document.querySelectorAll('[data-preview]')){
  const dialog=by('crate-preview-'+link.dataset.preview);
@@ -103,9 +116,9 @@ function showProducts(products){
 async function load(){try{
  const r=await fetch('/api/store/catalog',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(14000)});if(!r.ok)throw Error();
  const products=reviewedCatalog(await r.json()),ready=products.some(canAdd);
- status.textContent=ready?'Add keys to your cart, then enter your Minecraft name. One of each pack per order.':'Checkout is not open.';
- showProducts(products);offers.hidden=!ready&&!returned;
- }catch{status.textContent='The store is temporarily unavailable. No payment can be taken here.';showProducts([]);offers.hidden=!returned;}
+ status.textContent=ready?'':'Checkout is not open.';status.hidden=ready;
+ showProducts(products);offers.hidden=!ready;cartButton.setAttribute('data-ready',String(ready));
+ }catch{status.textContent='The store is temporarily unavailable. No payment can be taken here.';status.hidden=false;showProducts([]);offers.hidden=true;cartButton.setAttribute('data-ready','false');}
 }
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!selected.size||!form.reportValidity())return;busy=true;showCart();feedback.textContent='Connecting to PayNow…';
@@ -115,7 +128,7 @@ form.addEventListener('submit',async e=>{
   const lines=[...selected].map(([id,quantity])=>({id,quantity,price_minor:items.get(id).price_minor,currency:items.get(id).currency}));
   const r=await fetch('/api/store/checkout',{method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(55000),headers:{'Content-Type':'application/json'},body:JSON.stringify({username:by('store-player').value.trim(),lines})}),d=await r.json();
   if(r.status===409&&d.code==='catalog_changed'){
-   await load();offers.hidden=false;feedback.textContent='Price or availability changed. Review the refreshed catalogue and select your items again.';return;
+   await load();feedback.textContent='Price or availability changed. Review the refreshed catalogue and select your items again.';return;
   }
   if(!r.ok)throw Error(d.error||'Checkout unavailable.');
   const u=new URL(d.url);if(u.protocol!=='https:'||u.username||u.password||u.port||!['checkout.paynow.gg','checkout.paynow.store','paynow.gg'].includes(u.hostname))throw Error('Checkout unavailable.');
@@ -123,6 +136,6 @@ form.addEventListener('submit',async e=>{
  }catch(e){feedback.textContent=e?.name==='TimeoutError'?'Unable to confirm checkout. Check any existing PayNow receipt before trying again.':e.message||'Checkout unavailable.';}
  finally{busy=false;showCart();}
 });
-if(returned==='returned')feedback.textContent='You returned from checkout. Check your PayNow receipt and in-game delivery.';else if(returned==='cancelled')feedback.textContent='You returned without completing checkout.';
+if(returned==='returned'||returned==='cancelled'){const note=by('store-return');note.textContent=returned==='returned'?'You returned from checkout. Check your PayNow receipt and in-game delivery.':'You returned without completing checkout.';note.hidden=false;}
 showCart();
 load();

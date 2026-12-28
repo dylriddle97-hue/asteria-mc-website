@@ -1,7 +1,7 @@
 // Progressive disclosure: keep actual DOM and visual focus order identical.
 // No JavaScript means the navigation remains visible, with Join Discord following it.
 export function setupNavigation(doc,win){
- const toggle=doc.querySelector('.nav-toggle'), nav=doc.querySelector('#main-nav'), play=doc.querySelector('.nav-discord'), header=doc.querySelector('.navwrap');
+ const toggle=doc.querySelector('.nav-toggle'), nav=doc.querySelector('#main-nav'), play=doc.querySelector('.nav-discord'), header=doc.querySelector('.navwrap'), cart=doc.querySelector('.nav-cart');
  if(!toggle||!nav||!play||!header)return;
  const small=win.matchMedia('(max-width: 1080px)');
  let moving=false, lastFocus=null;
@@ -11,6 +11,12 @@ export function setupNavigation(doc,win){
   toggle.textContent=on?'Close':'Menu';
  }
  function focus(node){node?.focus({preventScroll:true});}
+ // The store page has a cart button. It always follows Join Discord.
+ function moveCart(current){
+  if(!cart)return;
+  if(play.nextElementSibling!==cart)header.insertBefore(cart,play.nextElementSibling);
+  if(current===cart)focus(cart);
+ }
  function resize(){
   moving=true;
   // A hidden element can lose focus during the viewport change, before this
@@ -18,7 +24,8 @@ export function setupNavigation(doc,win){
   const current=doc.activeElement;
   const previous=(current===doc.body&&header.contains(lastFocus))?lastFocus:current;
   if(small.matches){
-   if(play.nextElementSibling!==nav)header.insertBefore(play,nav);
+   if((cart??play).nextElementSibling!==nav)header.insertBefore(play,nav);
+   moveCart(previous);
    toggle.hidden=false;
    // Keep a currently keyboard-focused navigation link visible on resize.
    setOpen(nav.contains(previous));
@@ -26,6 +33,7 @@ export function setupNavigation(doc,win){
    else if(nav.contains(previous)&&current===doc.body)focus(previous);
   }else{
    if(nav.nextElementSibling!==play)header.insertBefore(play,nav.nextElementSibling);
+   moveCart(previous);
    setOpen(false);
    toggle.hidden=true;
    if(previous===toggle)focus(nav.querySelector('a')||play);

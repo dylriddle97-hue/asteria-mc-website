@@ -31,6 +31,10 @@ test('every page has the short menu, the current page mark and Join Discord',()=
   assert.doesNotMatch(html,/Play Now/,page);
  }
 });
+test('only the store page has the cart button, after Join Discord',()=>{
+ assert.match(fs.readFileSync('dist/store/index.html','utf8'),/<\/a><button type="button" class="nav-cart" id="cart-button"/);
+ for(const page of ['index.html','crates/index.html'])assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/nav-cart/,page);
+});
 test('Player Hub links open My Account and World Atlas links name the map view',()=>{
  for(const page of ['index.html','discover/index.html','play/index.html','marketplace/index.html','account-help/index.html','stats/index.html']){
   const html=fs.readFileSync('dist/'+page,'utf8');

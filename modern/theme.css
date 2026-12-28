@@ -59,6 +59,7 @@
 .realm-dispatch h3,.realm-dispatch li p{margin:.15rem 0}
 .realm-dispatch li:last-child{border-bottom:1px solid #46564b}
 .dispatch-entry{scroll-margin-top:6rem}
+.dispatch-entry .button{margin-top:.7rem}
 .realm-join{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(1.2rem,4vw,3rem);padding:clamp(1rem,4vw,2rem);margin-bottom:clamp(1.3rem,4vw,3rem);background:#1c2921;border:1px solid #687264;border-left:3px solid #b39660;border-radius:.3rem}
 .realm-join h2,.realm-join p{margin-top:.15rem}
 .realm-join .server-address{justify-content:space-between}

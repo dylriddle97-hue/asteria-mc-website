@@ -36,9 +36,10 @@ test('every special item is a crate reward and has its in-game text',()=>{
 test('candidate enchantments are explicitly separated from current crate stats',()=>{
  const snapshot=JSON.parse(fs.readFileSync(new URL('./enchant-preview.json',import.meta.url)));
  assert.equal(Object.keys(snapshot.items).length,50);
+ assert.ok(Object.values(snapshot.items).every(row=>!('mending' in row.vanilla)));
  for(const kind of ['custom','vanilla']){
   const count=Object.values(snapshot.items).reduce((n,x)=>n+Object.keys(x[kind]).length,0);
-  assert.equal(count,kind==='custom'?60:149);
+  assert.equal(count,kind==='custom'?60:126);
  }
  assert.equal((storePage.match(/Reward quantity:/g)||[]).length,65);
  assert.equal((storePage.match(/Enchantment preview \(not live\)/g)||[]).length,50);

@@ -144,7 +144,6 @@
     "starlight_pathfinder": {
       "vanilla": {
         "efficiency": 4,
-        "mending": 1,
         "unbreaking": 2
       },
       "custom": {
@@ -203,7 +202,6 @@
     },
     "dawnwarden_chestplate": {
       "vanilla": {
-        "mending": 1,
         "protection": 4,
         "unbreaking": 3
       },
@@ -239,7 +237,6 @@
       "vanilla": {
         "efficiency": 4,
         "fortune": 2,
-        "mending": 1,
         "unbreaking": 3
       },
       "custom": {
@@ -253,7 +250,6 @@
     "dawnbreaker": {
       "vanilla": {
         "looting": 2,
-        "mending": 1,
         "sharpness": 4,
         "sweeping_edge": 2,
         "unbreaking": 3
@@ -266,7 +262,6 @@
       "vanilla": {
         "impaling": 4,
         "loyalty": 3,
-        "mending": 1,
         "unbreaking": 3
       },
       "custom": {
@@ -276,7 +271,6 @@
     "daybreak_spade": {
       "vanilla": {
         "efficiency": 4,
-        "mending": 1,
         "silk_touch": 1,
         "unbreaking": 3
       },
@@ -291,7 +285,6 @@
     "voidwalker_helmet": {
       "vanilla": {
         "aqua_affinity": 1,
-        "mending": 1,
         "protection": 4,
         "respiration": 3,
         "unbreaking": 3
@@ -303,7 +296,6 @@
     },
     "voidwalker_chestplate": {
       "vanilla": {
-        "mending": 1,
         "protection": 4,
         "unbreaking": 3
       },
@@ -314,7 +306,6 @@
     },
     "voidwalker_leggings": {
       "vanilla": {
-        "mending": 1,
         "protection": 4,
         "swift_sneak": 3,
         "unbreaking": 3
@@ -328,7 +319,6 @@
       "vanilla": {
         "depth_strider": 3,
         "feather_falling": 4,
-        "mending": 1,
         "protection": 4,
         "soul_speed": 2,
         "unbreaking": 3
@@ -342,7 +332,6 @@
       "vanilla": {
         "efficiency": 5,
         "fortune": 3,
-        "mending": 1,
         "unbreaking": 3
       },
       "custom": {
@@ -351,7 +340,6 @@
     },
     "voidwing": {
       "vanilla": {
-        "mending": 1,
         "unbreaking": 3
       },
       "custom": {
@@ -361,7 +349,6 @@
     "meteorfall_maul": {
       "vanilla": {
         "density": 5,
-        "mending": 1,
         "unbreaking": 3,
         "wind_burst": 2
       },
@@ -371,7 +358,6 @@
     },
     "rift_crossbow": {
       "vanilla": {
-        "mending": 1,
         "piercing": 4,
         "quick_charge": 3,
         "unbreaking": 3
@@ -383,7 +369,6 @@
     "nebula_cleaver": {
       "vanilla": {
         "efficiency": 5,
-        "mending": 1,
         "sharpness": 4,
         "unbreaking": 3
       },
@@ -399,7 +384,6 @@
     "winterstar_helmet": {
       "vanilla": {
         "aqua_affinity": 1,
-        "mending": 1,
         "protection": 4,
         "respiration": 3,
         "unbreaking": 3
@@ -411,7 +395,6 @@
     },
     "winterstar_chestplate": {
       "vanilla": {
-        "mending": 1,
         "protection": 4,
         "thorns": 1,
         "unbreaking": 3
@@ -423,7 +406,6 @@
     },
     "winterstar_leggings": {
       "vanilla": {
-        "mending": 1,
         "protection": 4,
         "swift_sneak": 3,
         "unbreaking": 3
@@ -437,7 +419,6 @@
       "vanilla": {
         "depth_strider": 3,
         "feather_falling": 4,
-        "mending": 1,
         "protection": 4,
         "soul_speed": 3,
         "unbreaking": 3
@@ -450,7 +431,6 @@
     "frostfall_pick": {
       "vanilla": {
         "efficiency": 5,
-        "mending": 1,
         "silk_touch": 1,
         "unbreaking": 3
       },
@@ -465,7 +445,6 @@
     "frostfall_greatblade": {
       "vanilla": {
         "looting": 3,
-        "mending": 1,
         "sharpness": 5,
         "sweeping_edge": 3,
         "unbreaking": 3
@@ -476,7 +455,6 @@
     },
     "aurora_longbow": {
       "vanilla": {
-        "mending": 1,
         "power": 5,
         "punch": 2,
         "unbreaking": 3
@@ -489,7 +467,6 @@
       "vanilla": {
         "efficiency": 5,
         "fortune": 3,
-        "mending": 1,
         "unbreaking": 3
       },
       "custom": {

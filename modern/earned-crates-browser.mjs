@@ -25,7 +25,7 @@ export function estimate(balance,catalog){
 }
 export function renderEstimate(root,balance,catalog,doc=document){
  root.replaceChildren();
- if(balance===null){const p=doc.createElement('p');p.textContent='Enter a valid whole non-negative balance.';root.append(p);return;}
+ if(balance===null){const p=doc.createElement('p');p.textContent='Enter a whole number, 0 or more.';root.append(p);return;}
  const list=doc.createElement('ul');list.className='earned-planner-results';
  for(const r of estimate(balance,catalog)){
   const li=doc.createElement('li'),strong=doc.createElement('strong'),span=doc.createElement('span');
@@ -33,7 +33,7 @@ export function renderEstimate(root,balance,catalog,doc=document){
   span.textContent=r.keys?(r.bundles?r.bundles+' bundle'+(r.bundles===1?'':'s')+' + ':'')+r.singles+' individual · '+r.cost.toLocaleString('en-US')+' Astralite':'Not enough for one key';
   li.append(strong,span);list.append(li);
  }
- const p=doc.createElement('p');p.className='muted';p.textContent='Each tier is an independent comparison of the same balance, not a combined order. Weekly key and bundle limits assume no prior redemptions.';
+ const p=doc.createElement('p');p.className='muted';p.textContent='Each line shows what the whole amount buys in that crate alone, with the weekly limits.';
  root.append(list,p);
 }
 export async function initPlanner(doc=document,fetcher=fetch){

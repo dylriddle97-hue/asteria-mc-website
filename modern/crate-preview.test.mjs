@@ -62,4 +62,6 @@ test('panels give the strength of an Asteria item in numbers and never name a Mi
  }
  const boots=gear.find(r=>r.id==='voidwalker_boots');
  assert.equal(describe(boots).facts[0][1],'+3 armor and +3 toughness, which helps against hard hits');
+ const life=id=>describe(gear.find(r=>r.id===id)).facts.find(f=>f[0]==='Durability')[1];
+ assert.deepEqual(['hearthkeeper_helmet','meteor_shard_blade','dawnbreaker','voidwing','aurora_longbow'].map(id=>life(id).split(',').slice(0,-1).join(',').replace(' more than a standard one','')),['182, 10%','1,873, 20%','2,029, 30%','605, 40%','576, 50%']);
 });

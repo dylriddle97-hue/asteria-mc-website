@@ -24,7 +24,7 @@ const customEnchants={
  'Celestial Aura':()=>'Sometimes a burst of stars when a monster hits you. For show only',
  'Radiant Strike':l=>'+'+times(.2,l)+' damage to monsters',
  'Artisan Spark':()=>'Sometimes sparks fly from blocks you break. For show only',
- 'Starbolt':l=>times(1,5+2*l)+'% chance to slow a monster you hit for '+times(.1,14+4*(l-1))+' seconds',
+ 'Starbolt':l=>times(1,5+2*l)+'% chance to slow a monster you hit for 60 seconds',
  'Moonwater':l=>'+'+times(5,l)+'% experience from fishing',
  'Starwoven':l=>times(2,l)+'% chance not to wear down in flight'
 };
@@ -88,10 +88,12 @@ const armorStats={iron:{helmet:[2,165],chestplate:[6,240],leggings:[5,225],boots
 const toughness={iron:0,diamond:2,netherite:3};
 const weaponStats={diamond_sword:[7,1561],netherite_sword:[8,2031],iron_axe:[9,250],diamond_axe:[9,1561],mace:[6,500],trident:[9,250]};
 const toolLife={iron:250,diamond:1561,netherite:2031,bow:384,crossbow:465,fishing_rod:64,elytra:432};
+// Extra durability of each crate's items, as in GearDurability of asteria-plugins.
+const extraDurability={'Hearthkeeper set':10,'Stargazer set':20,'Dawnwarden set':30,'Voidwalker set':40,'Winterstar set':50};
 const base=/^(iron|diamond|netherite)_/;
 function statLines(r,item){
  const tier=r.material.match(base)?.[1],part=r.material.replace(base,''),armor=armorStats[tier]?.[part],out=[];
- let life;
+ let life;const more=extraDurability[item.set];
  if(armor){
   out.push(['Armor','+'+armor[0]+' armor'+(toughness[tier]?' and +'+toughness[tier]+' toughness, which helps against hard hits':'')]);
   if(tier==='netherite')out.push(['Extra','10% less knockback, and it does not burn in fire or lava when dropped']);
@@ -103,7 +105,7 @@ function statLines(r,item){
   life=weapon?.[1]??toolLife[tier??r.material];
  }
  // An item with a fixed number of uses already says how long it lasts.
- if(life&&!item.facts.Uses)out.push(['Durability',life.toLocaleString('en-US')+' before enchantments']);
+ if(life&&!item.facts.Uses)out.push(['Durability',Math.floor((life*(100+more)+50)/100).toLocaleString('en-US')+', '+more+'% more than a standard one, before enchantments']);
  return out;
 }
 const words=s=>s[0].toUpperCase()+s.slice(1).replaceAll('_',' ');

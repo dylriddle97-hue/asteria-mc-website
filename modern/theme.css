@@ -479,3 +479,8 @@ html:has(.cart-button){scroll-padding-top:4.5rem}
 .bank-guide-text{grid-area:text}.bank-guide>article{grid-area:npc;min-width:0;text-align:center}.bank-guide>article h4{margin:0 0 .3rem;font-size:1.13rem}.bank-guide .merchant-preview{margin:0}
 .bank-menu{grid-area:menu;margin:0}.bank-menu img{width:min(100%,704px);height:auto;image-rendering:pixelated;border-radius:.3rem}.bank-menu figcaption{margin-top:.55rem;font-size:.84rem;line-height:1.45;color:var(--muted)}
 @media(max-width:700px){.bank-guide{grid-template-columns:minmax(0,1fr);grid-template-areas:"npc" "text" "menu";padding:1rem}.bank-guide>article{width:min(100%,14rem);justify-self:center}}
+
+/* Temporary home page announcement; switched on and off in modern/announcement.mjs. */
+.home-announcement{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 1rem;padding:.85rem 1.2rem;border:1px solid var(--gold);border-radius:1rem;background:linear-gradient(100deg,#4a4128,#26392b 70%);color:var(--ink)}
+.home-announcement p{margin:0;max-width:none;font-size:1rem;line-height:1.45}.home-announcement strong{color:#f4dfaa}.home-announcement .button{flex:none;margin:0}
+@media(max-width:760px){.home-announcement{flex-direction:column;align-items:stretch;text-align:center;padding:.8rem;margin-bottom:.75rem}.home-announcement p{font-size:.92rem}.home-announcement strong{display:block}}

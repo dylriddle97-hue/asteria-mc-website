@@ -7,7 +7,7 @@ html=(root/'vote/index.html').read_text()
 css=(root/'realm.css').read_text()
 assert 'name="robots" content="noindex, follow"' in html
 assert 'https://asteriamc.com/vote/' not in (root/'sitemap.xml').read_text()
-assert 'href="/vote/"' in (root/'community/index.html').read_text()
+assert 'href="/vote/"' in (root/'updates/index.html').read_text()
 html=re.sub(r'<script\b[^>]*>.*?</script>','',html,flags=re.S|re.I)
 html=re.sub(r'<link\b[^>]*>','',html,flags=re.I)
 html=re.sub(r'<meta\b[^>]*(?:property="og:|name="twitter:)[^>]*>','',html,flags=re.I)

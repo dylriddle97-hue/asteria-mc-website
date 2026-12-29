@@ -14,10 +14,10 @@ async function audit(label,context){
  results.push({label,...a});
 }
 try{
- for(const path of ['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/community/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/']){
+ for(const path of ['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/']){
   await p.goto(base+path);await p.waitForFunction(()=>!document.querySelector('.nav-toggle').hidden);await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
   await audit('390 '+path+' full document','html');
-  if(path==='/community/'){await audit('390 closed header','.header');await p.locator('.nav-toggle').click();await audit('390 expanded header','.header');await p.screenshot({path:'qa-output/community-mobile-menu.png'});}
+  if(path==='/rules/'){await audit('390 closed header','.header');await p.locator('.nav-toggle').click();await audit('390 expanded header','.header');await p.screenshot({path:'qa-output/rules-mobile-menu.png'});}
  }
- await p.setViewportSize({width:1440,height:900});await p.goto(base+'/community/');await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));await audit('1440 desktop header','.header');await p.screenshot({path:'qa-output/community-desktop.png'});
+ await p.setViewportSize({width:1440,height:900});await p.goto(base+'/rules/');await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));await audit('1440 desktop header','.header');await p.screenshot({path:'qa-output/rules-desktop.png'});
 }finally{await b.close();fs.writeFileSync('qa-output/navigation-axe.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results.map(r=>({label:r.label,passes:r.passes,incomplete:r.incomplete,violations:r.violations.map(v=>({id:v.id,nodes:v.nodes.length}))})),null,2));}

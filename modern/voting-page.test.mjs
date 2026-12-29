@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {listingUrl,validateVotingState,renderVotingGuide,votingGuide,votingTeaser} from './voting-page.mjs';
+import {listingUrl,validateVotingState,renderVotingGuide,votingGuide} from './voting-page.mjs';
 const state=()=>JSON.parse(fs.readFileSync(new URL('./voting-state.json',import.meta.url)));
 test('exact provider listing generation: no usernames, arbitrary host or query',()=>{
  assert.equal(listingUrl('minecraftservers-org','123456'),'https://minecraftservers.org/vote/123456');
@@ -22,7 +22,6 @@ test('real guide has truthful beta copy, no external links, no inputs and no rew
  assert.equal((votingGuide.match(/class="voting-provider"/g)||[]).length,2);
  assert.equal((votingGuide.match(/class="voting-disabled">Not available/g)||[]).length,2);
  assert.doesNotMatch(votingGuide,/href="https?:|<form|<input|<button|<script|<iframe|<img src="https?:/i);
- assert.match(votingTeaser,/href="\/vote\/"/);
  const hrefs=[...votingGuide.matchAll(/href="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(hrefs,['#voting-status','/community/','/rules/','/updates/']);
+ assert.deepEqual(hrefs,['#voting-status','/rules/','/updates/']);
 });

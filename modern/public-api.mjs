@@ -20,18 +20,24 @@ async function readStatus(fetcher){
 const statKeys=['play_ticks','player_kills','deaths','mob_kills','blocks_mined','blocks_placed'];
 const whole=n=>Number.isSafeInteger(n)&&n>=0;
 function cleanMetrics(row){if(!row||!statKeys.every(k=>whole(row[k])))return null;return Object.fromEntries(statKeys.map(k=>[k,row[k]]));}
+// Blocks mined and placed in creative mode: both numbers, or neither while a player has not been counted yet.
+function cleanCreative(row){
+ const mined=row.creative_mined??null,placed=row.creative_placed??null;
+ if(mined===null&&placed===null)return {creative_mined:null,creative_placed:null};
+ return whole(mined)&&whole(placed)?{creative_mined:mined,creative_placed:placed}:null;
+}
 function cleanStats(data,metric,page){
  if(data?.status!=='available'||!whole(data.totals?.players)||!(data.totals.updated===null||whole(data.totals.updated))||!Array.isArray(data.rows)||data.rows.length>50||!Array.isArray(data.history)||data.history.length>30||typeof data.hasMore!=='boolean')return null;
- const totals=cleanMetrics(data.totals);if(!totals)return null;
+ const totals=cleanMetrics(data.totals),creative=totals&&cleanCreative(data.totals);if(!creative)return null;
  // A latest public snapshot is authoritative for whether the response contains
  // any visible players. Contradictory ranks, counts or orphan history fail closed.
  if(data.rows.length>data.totals.players||(data.totals.players===0)!==(data.totals.updated===null)||
     data.hasMore&&(data.rows.length!==50||data.totals.players<=50)||
     data.totals.players===0&&(Object.values(totals).some(v=>v!==0)||data.history.length!==0))return null;
- const rows=[];let lastRank=0;for(const row of data.rows){const v=cleanMetrics(row);if(!v||typeof row.username!=='string'||!/^[A-Za-z0-9_]{3,16}$/.test(row.username)||!whole(row.rank)||row.rank<=lastRank||row.rank>data.totals.players)return null;lastRank=row.rank;rows.push({username:row.username,rank:row.rank,...v});}
+ const rows=[];let lastRank=0;for(const row of data.rows){const v=cleanMetrics(row),k=v&&cleanCreative(row);if(!k||typeof row.username!=='string'||!/^[A-Za-z0-9_]{3,16}$/.test(row.username)||!whole(row.rank)||row.rank<=lastRank||row.rank>data.totals.players)return null;lastRank=row.rank;rows.push({username:row.username,rank:row.rank,...v,...k});}
  const history=[],days=new Set();for(const point of data.history){const v=cleanMetrics(point);if(!v||!whole(point.players)||point.players===0||point.players>data.totals.players||!whole(point.day)||point.day>100000||days.has(point.day))return null;days.add(point.day);history.push({day:point.day,players:point.players,...v});}
  history.sort((a,b)=>a.day-b.day);
- return json({status:'available',totals:{players:data.totals.players,updated:data.totals.updated,...totals},rows,history,hasMore:data.hasMore,metric,page});
+ return json({status:'available',totals:{players:data.totals.players,updated:data.totals.updated,...totals,...creative},rows,history,hasMore:data.hasMore,metric,page});
 }
 
 // The Atlas publishes what the Auction House and the merchants show in the game. Every field is copied

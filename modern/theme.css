@@ -491,3 +491,6 @@ html:has(.cart-button){scroll-padding-top:4.5rem}
 .home-announcement{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 1rem;padding:.85rem 1.2rem;border:1px solid var(--gold);border-radius:1rem;background:linear-gradient(100deg,#4a4128,#26392b 70%);color:var(--ink)}
 .home-announcement p{margin:0;max-width:none;font-size:1rem;line-height:1.45}.home-announcement strong{color:#f4dfaa}.home-announcement .button{flex:none;margin:0}
 @media(max-width:760px){.home-announcement{flex-direction:column;align-items:stretch;text-align:center;padding:.8rem;margin-bottom:.75rem}.home-announcement p{font-size:.92rem}.home-announcement strong{display:block}}
+
+/* after the generic record rules, which are more specific than one class */
+.stats-card .stats-creative,.stats-v2 #stats-player-record dd.stats-creative{color:#c6d0c8;font-family:inherit;font-size:.8rem;font-weight:600;line-height:1.35}

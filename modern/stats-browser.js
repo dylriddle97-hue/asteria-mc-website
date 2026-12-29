@@ -17,10 +17,14 @@ function format(k,n){
 }
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const icon=(key,cls='stats-card-icon')=>{const img=make('img',null,cls);img.alt='';img.width=32;img.height=32;img.src='/assets/sprites/'+icons[key];return img};
-const cards=new Map();
+// Creative mode has its own totals, shown under the survival number. Nothing is shown until there is a count.
+const creativeKeys={blocks_mined:'creative_mined',blocks_placed:'creative_placed'};
+const creativeText=(key,row)=>whole(row?.[creativeKeys[key]])?'+ '+num.format(row[creativeKeys[key]])+' in creative':'';
+const cards=new Map(),creativeLines=new Map();
 for(const [key,label] of [['online','Online now'],...metrics]){
  const card=make('article',null,'stats-card');card.append(icon(key),make('span',label));
  const value=make('strong','—');card.append(value);root.append(card);cards.set(key,value);
+ if(creativeKeys[key]){const line=make('small',null,'stats-creative');line.hidden=true;card.append(line);creativeLines.set(key,line);}
 }
 let historyDays=30;
 const compactChart=window.matchMedia?.('(max-width: 520px)');
@@ -132,7 +136,7 @@ function showPlayer(row,{open=true,origin=null}={}){
  $('stats-player-rank').textContent='#'+num.format(row.rank)+' · '+labels[selected]+' ranking';
  const dl=$('stats-player-record');dl.replaceChildren();
  for(const [key,label]of metrics.slice(1)){
-  const div=make('div',null,'stats-profile-metric');div.append(icon(key),make('dt',label),make('dd',format(key,row[key])));dl.append(div);
+  const div=make('div',null,'stats-profile-metric');div.append(icon(key),make('dt',label),make('dd',format(key,row[key])));if(creativeText(key,row))div.append(make('dd',creativeText(key,row),'stats-creative'));dl.append(div);
  }
  const combat=make('div',null,'stats-profile-metric stats-profile-derived');
  combat.append(icon('player_kills'),make('dt','Player kills / deaths'),make('dd',row.deaths>0?(row.player_kills/row.deaths).toFixed(2):(row.player_kills?'No deaths':'—')));dl.append(combat);
@@ -161,6 +165,7 @@ function podium(data){
 function render(data){
  const previous=document.activeElement;
  result=data;for(const[k,v]of cards)if(k!=='online')v.textContent=format(k,data.totals[k]);
+ setCreative(data.totals);
  $('stats-status').textContent=data.totals.players?'Statistics connected':'Connected · no public records';$('stats-status').dataset.state='available';
  $('stats-stamp').textContent=data.totals.updated?'Last sync: '+new Date(data.totals.updated*1000).toLocaleString():'No public records yet';
  chart(data.history);podium(data);const table=$('stats-table'),body=table.tBodies[0];body.replaceChildren();
@@ -176,9 +181,11 @@ function render(data){
  if(requested){const r=data.rows.find(x=>x.username.toLowerCase()===requested.toLowerCase());if(r)showPlayer(r,{open:!modal.open});else {const wasOpen=modal.open;clearProfile();$('stats-table-state').textContent=wasOpen?'This player record is no longer available.':data.hasMore?'Exact player not on this page. Try the next page.':'That player does not have a public record.';}}
  restoreRankFocus(previous);
 }
+function setCreative(totals){for(const [key,line]of creativeLines){line.textContent=creativeText(key,totals);line.hidden=!line.textContent;}}
 function clearFeed(){
  const previous=document.activeElement;
  result=null;for(const [k,v]of cards)if(k!=='online')v.textContent='—';
+ setCreative(null);
  $('stats-status').textContent='Statistics feed offline';$('stats-status').dataset.state='unavailable';$('stats-stamp').textContent='No verified data available';
  $('stats-table').hidden=true;$('stats-table').tBodies[0].replaceChildren();$('stats-podium').hidden=true;$('stats-podium').replaceChildren();
  $('stats-table-state').textContent='The statistics feed is temporarily unavailable. No sample or cached rankings are shown.';chart([]);$('stats-prev').disabled=true;$('stats-next').disabled=true;clearProfile(false);restoreRankFocus(previous);

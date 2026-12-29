@@ -82,6 +82,30 @@ const resources={
  soul_lantern:'Lanterns with a soft blue light. Piglins stay away from them.',
  coast_armor_trim_smithing_template:'Use one at a smithing table to put the Coast pattern on a piece of armor. For looks only.'
 };
+// These are Asteria's own items, so the website never names the Minecraft material behind them.
+// It gives the numbers of that base item instead: armor, toughness, damage and durability, before enchantments.
+const armorStats={iron:{helmet:[2,165],chestplate:[6,240],leggings:[5,225],boots:[2,195]},diamond:{helmet:[3,363],chestplate:[8,528],leggings:[6,495],boots:[3,429]},netherite:{helmet:[3,407],chestplate:[8,592],leggings:[6,555],boots:[3,481]}};
+const toughness={iron:0,diamond:2,netherite:3};
+const weaponStats={diamond_sword:[7,1561],netherite_sword:[8,2031],iron_axe:[9,250],diamond_axe:[9,1561],mace:[6,500],trident:[9,250]};
+const toolLife={iron:250,diamond:1561,netherite:2031,bow:384,crossbow:465,fishing_rod:64,elytra:432};
+const base=/^(iron|diamond|netherite)_/;
+function statLines(r,item){
+ const tier=r.material.match(base)?.[1],part=r.material.replace(base,''),armor=armorStats[tier]?.[part],out=[];
+ let life;
+ if(armor){
+  out.push(['Armor','+'+armor[0]+' armor'+(toughness[tier]?' and +'+toughness[tier]+' toughness, which helps against hard hits':'')]);
+  if(tier==='netherite')out.push(['Extra','10% less knockback, and it does not burn in fire or lava when dropped']);
+  life=armor[1];
+ }else{
+  const weapon=weaponStats[r.material];
+  if(weapon)out.push(['Damage',weapon[0]+' per full hit, before enchantments']);
+  if(part==='pickaxe')out.push(['Can mine','Every ore, obsidian and ancient debris']);
+  life=weapon?.[1]??toolLife[tier??r.material];
+ }
+ // An item with a fixed number of uses already says how long it lasts.
+ if(life&&!item.facts.Uses)out.push(['Durability',life.toLocaleString('en-US')+' before enchantments']);
+ return out;
+}
 const words=s=>s[0].toUpperCase()+s.slice(1).replaceAll('_',' ');
 // The strongest reasons to want an item first, how long it lasts and what is only for show last.
 const main=['Protection','Sharpness','Power','Density','Impaling','Efficiency','Quick Charge','Luck of the Sea'];
@@ -91,7 +115,7 @@ export function describe(r){
  const item=crateItems[r.id];
  if(!item)return {kind:'Resources',does:resources[r.material],facts:[],gives:[]};
  return {
-  kind:(item.kind??words(r.material))+' · '+item.set,does:item.does,facts:Object.entries(item.facts),
+  kind:(item.kind??words(r.material.replace(base,'')))+' · '+item.set,does:item.does,facts:[...statLines(r,item),...Object.entries(item.facts)],
   gives:[...enchantLines(item,r),...customLines(item)].sort((a,b)=>rank(a)-rank(b)),
   set:armorPart.test(r.title)?{title:'Set bonus: wear any 3 of the 4 pieces',text:setBonuses[item.set]}:null
  };

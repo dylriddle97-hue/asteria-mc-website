@@ -50,3 +50,16 @@ test('the preview and the crate page show the enchantments installed on the serv
  const helmet=storePage.match(/<h3>Hearthkeeper Helmet<\/h3>.*?<\/article>/s)[0];
  for(const line of ['Protection II','Respiration I','Unbreaking I','Asteria Ward I','0.5% less damage'])assert.ok(helmet.includes(line),line);
 });
+
+test('panels give the strength of an Asteria item in numbers and never name a Minecraft material',()=>{
+ const gear=catalog.tiers.flatMap(t=>t.rewards).filter(r=>crateItems[r.id]);
+ assert.equal(gear.length,50);
+ for(const r of gear){
+  const d=describe(r);
+  assert.doesNotMatch(d.kind+' '+d.does.replace('Smelts iron, gold and copper',''),/\b(iron|diamond|netherite|vanilla)\b/i,r.id);
+  if(/ (Helmet|Chestplate|Leggings|Boots)$/.test(r.title))assert.deepEqual(d.facts.map(f=>f[0]).filter(n=>n!=='Extra'),['Armor','Durability'],r.id);
+  if(/_(sword|axe)$|^(mace|trident)$/.test(r.material))assert.equal(d.facts[0][0],'Damage',r.id);
+ }
+ const boots=gear.find(r=>r.id==='voidwalker_boots');
+ assert.equal(describe(boots).facts[0][1],'+3 armor and +3 toughness, which helps against hard hits');
+});

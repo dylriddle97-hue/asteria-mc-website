@@ -52,7 +52,7 @@ try:
             for text in check_text:check(text in page.locator('#earned-results').inner_text(),value+' '+text)
         for invalid in ('-1','1.5','1e3','2147483648',''):
             page.locator('#earned-balance').fill(invalid)
-            check('valid whole non-negative balance' in page.locator('#earned-results').inner_text(),'invalid '+invalid)
+            check('whole number, 0 or more' in page.locator('#earned-results').inner_text(),'invalid '+invalid)
         page.locator('#earned-balance').fill('4550')
         check(len(calls)==1 and not writes,'no subsequent network read/write when estimating')
         if width==390:

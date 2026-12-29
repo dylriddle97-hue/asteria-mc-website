@@ -11,14 +11,14 @@ test('verified release dates and eight distinct player-facing entries',()=>{
  assert.equal(currentReleaseDate,'2026-12-28');assert.match(currentReleaseLabel,/December 28, 2026/);assert.equal(previousReleaseDate,'2026-12-26');
  assert.equal(allNotes.length,8);assert.equal(new Set(allNotes.map(n=>n.id)).size,8);
  assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live · private','Operator testing','Closed beta','Installed · closed','In development']);
- assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Closed beta','Operator testing','Checkout closed']);
+ assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Closed beta','Operator testing','In testing']);
  assert.ok(allNotes.every(n=>Object.isFrozen(n)&&/^\/[a-z-]+\/$/.test(n.href)));
 });
 test('no feature is called open before it is',()=>{
  assert.match(note('smp-earned-crates').summary,/open for players with a key/);
  assert.match(note('smp-earned-crates').summary,/Trading Refined Astralite for keys is not open yet/);
- assert.match(note('smp-store-status').summary,/Buying is not open yet/);
- assert.match(note('smp-player-hub-update').summary,/web buying remains disabled/);
+ assert.match(note('smp-store-status').summary,/real payments are not open yet/);
+ assert.match(note('smp-player-hub-update').summary,/all trades are made in the game/);
  assert.match(note('smp-live-marketplace').summary,/still made in the game, by operators only/);
  assert.match(note('smp-voting-update').summary,/votes and rewards remain disabled/);
  assert.match(note('smp-first-join').summary,/still testing/);

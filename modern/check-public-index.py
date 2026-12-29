@@ -24,11 +24,11 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
 assert len(urls)==len(set(urls))
 inventory=json.loads((ROOT/'data/page-inventory.json').read_text())
-assert len(inventory)==494
+assert len(inventory)==493
 expected={ORIGIN+x['url'] for x in inventory if x['indexable']}
 assert set(urls)==expected
-expected_live={'/','/discover/','/archive/','/play/','/community/','/account-help/','/stats/','/marketplace/','/store/','/updates/','/rules/','/privacy/'}
-assert len(expected)==(12 if PROD else 0)
+expected_live={'/','/discover/','/archive/','/play/','/account-help/','/stats/','/marketplace/','/store/','/updates/','/rules/','/privacy/'}
+assert len(expected)==(11 if PROD else 0)
 assert {urlsplit(u).path for u in expected}==(expected_live if PROD else set())
 all_pages=sorted(ROOT.rglob('*.html'))
 for f in all_pages:
@@ -49,13 +49,12 @@ for f in all_pages:
   assert p.meta['twitter:title']==p.meta['og:title']
   assert p.meta['twitter:description']==p.meta['og:description']
  # Any legacy/static alias fallback must have its canonical target as an accessible link.
- if path in ['/world/','/rankings/','/leaderboards/','/treasury/','/account/','/players/','/players/profile/','/systems/','/armory/']:
+ if path in ['/community/','/world/','/rankings/','/leaderboards/','/treasury/','/account/','/players/','/players/profile/','/systems/','/armory/']:
   assert 'noindex' in robots
   assert urlsplit(p.canon[0]).path in [urlsplit(x).path for x in p.links]
 assert (ROOT/'account-help/index.html').is_file()
 help=parse(ROOT/'account-help/index.html')
 assert 'https://atlas.asteriamc.com/?view=account' in help.links
-assert '/account-help/' in parse(ROOT/'community/index.html').links
 assert '/account-help/' in parse(ROOT/'privacy/index.html').links
 assert 'crate keys, their prices and the chance of every reward' in parse(ROOT/'store/index.html').meta['description']
 assert 'whitelisted' in parse(ROOT/'index.html').meta['description']

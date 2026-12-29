@@ -7,7 +7,7 @@ dest=Path(sys.argv[1]);dest.mkdir(parents=True,exist_ok=True)
 css=(root/'realm.css').read_text()
 assert 'url(' not in css or all(x.startswith('data:') for x in re.findall(r'url\(["\']?([^)"\']+)',css)), 'Unexpected stylesheet assets'
 art=[]
-for name, expected in [('community',4),('play',3),('rules',9),('discover',6)]:
+for name, expected in [('play',3),('rules',9),('discover',6)]:
  html=(root/name/'index.html').read_text()
  svg=re.search(r'<svg viewBox="0 0 240 192".*?</svg>',html,re.S).group()
  ET.fromstring(svg);art.append(svg)
@@ -36,7 +36,7 @@ for name, expected in [('community',4),('play',3),('rules',9),('discover',6)]:
    if tag=='h1':self.heading+=1
    if tag=='img':self.images+=1;assert 'alt' in a
    if tag=='button':assert 'disabled' in a
-   klass={'community':'community-panel','play':'community-panel','rules':'community-rule','discover':'community-way-top'}[name]
+   klass={'play':'community-panel','rules':'community-rule','discover':'community-way-top'}[name]
    if klass in a.get('class','').split():self.count+=1
  a=Audit();a.feed(html)
  assert a.heading==1 and a.images==2 and not set(a.anchors)-a.ids

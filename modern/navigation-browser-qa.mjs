@@ -12,7 +12,7 @@ const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}
 await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
 const active=()=>p.evaluate(()=>document.activeElement.className||document.activeElement.textContent.trim());
 const state=()=>p.evaluate(()=>({order:[...document.querySelector('.navwrap').children].map(e=>e.id||e.className), expanded:document.querySelector('.nav-toggle').getAttribute('aria-expanded'), navVisible:getComputedStyle(document.querySelector('#main-nav')).display!=='none',width:document.documentElement.scrollWidth,vp:innerWidth,playVisible:document.querySelector('.nav-discord').getBoundingClientRect().width>0,heading:document.querySelectorAll('h1').length}));
-const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/community/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/'];
+const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/'];
 try{
  await p.goto(base+'/');await p.waitForFunction(()=>!document.querySelector('.nav-toggle').hidden);
  ok((await state()).order.at(-1)==='main-nav','mobile DOM order: menu, play, links');
@@ -50,7 +50,7 @@ try{
   }
  }
  // Same actual HTML with scripts blocked: every primary link remains accessible.
- await p.route('**/realm.js',r=>r.abort());await p.setViewportSize({width:320,height:844});await p.goto(base+'/community/');
+ await p.route('**/realm.js',r=>r.abort());await p.setViewportSize({width:320,height:844});await p.goto(base+'/rules/');
  ok((await state()).navVisible&&(await state()).order.at(-1).includes('nav-discord'),'no-script navigation visible and DOM-order CTA');
  await p.unroute('**/realm.js');
  console.log(JSON.stringify({checks:count,results:result},null,2));

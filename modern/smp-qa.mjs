@@ -5,7 +5,7 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL||'http://127.0.0.1:8457';
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
-const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/community/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/'];
+const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/'];
 const results=[]; const errors=[];
 for(const width of [320,360,390,768,1080,1081,1280,1440,1920]){
  const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
@@ -14,7 +14,6 @@ for(const width of [320,360,390,768,1080,1081,1280,1440,1920]){
  if(r.status()!==200||state.width>width+1||state.heading!==1||!state.headerOk)errors.push({width,u,state,status:r.status()});
  if(width===320&&u==='/'){await p.getByRole('button',{name:'Menu',exact:true}).click();for (const link of ['Discover','Marketplace','Store'])if(!await p.locator('#main-nav').getByRole('link',{name:link,exact:true}).isVisible())errors.push({width,u,link});await p.keyboard.press('Escape');}
  if(u==='/vote/'){if(await p.locator('.voting-provider').count()!==2||await p.locator('.voting-disabled').count()!==2||await p.locator('.voting-shell a[href^="http"],.voting-shell form,.voting-shell input').count()!==0||await p.locator('meta[name="robots"]').getAttribute('content')!=='noindex, follow')errors.push({width,u,issue:'Voting safety/guide state'});}
- if(u==='/community/'){if(await p.locator('.community-panel').count()!==4||await p.locator('.community-shell a[href^="https://discord.gg/7rNe927YH5"]').count()!==2||await p.locator('.community-shell a[href*="forum.html"]').count()!==0)errors.push({width,u,issue:'community access state'});}
  if(u==='/rules/' && await p.locator('.community-rule').count()!==9)errors.push({width,u,issue:'charter completeness'});
  if(u==='/discover/' && await p.locator('.community-way-top').count()!==6)errors.push({width,u,issue:'SMP paths'});
  if(u==='/codex/' && !await p.getByRole('complementary',{name:'Archived RPG reference'}).isVisible())errors.push({width,u,issue:'archive notice missing'});

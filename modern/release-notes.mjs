@@ -6,7 +6,7 @@ export const currentReleaseNotes=Object.freeze([
  Object.freeze({id:'smp-live-marketplace',status:'Operator testing',title:'The marketplace on the website',summary:'The Marketplace page can show live Auction House listings and what each merchant is buying, straight from the server. Merchants now have larger item pools and change their offers every two hours. Trades are still made in the game, by operators only for now.',href:'/marketplace/',cta:'Open the marketplace'}),
  Object.freeze({id:'smp-first-join',status:'Closed beta',title:'A new start for new players',summary:'New players now start out in the survival world, away from the central hub, with a starter kit and a handbook. We are still testing this with new accounts.',href:'/play/',cta:'Read the join guide'}),
  Object.freeze({id:'smp-voting-update',status:'Installed · closed',title:'A new voting system',summary:'The server has a new voting system. Voting is not open yet: no server listing is published, and votes and rewards remain disabled.',href:'/vote/',cta:'Check voting status'}),
- Object.freeze({id:'smp-community-forum',status:'In development',title:'More ways to connect',summary:'The linked-member forum is still in development. It is not available yet. The community page has the current ways to connect with Asteria.',href:'/community/',cta:'Visit the community'})
+ Object.freeze({id:'smp-community-forum',status:'In development',title:'More ways to connect',summary:'The linked-member forum is still in development. It is not available yet. For now, players meet on Discord. Every page has a Join Discord button at the top.',href:'/play/',cta:'How to join'})
 ]);
 export const previousReleaseDate='2026-12-26';
 export const previousReleaseLabel='December 26, 2026';

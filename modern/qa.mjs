@@ -6,7 +6,7 @@ const {chromium}=load(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL??'http://127.0.0.1:8457';
 fs.mkdirSync('qa-output',{recursive:true});
 const actualRoutes=JSON.parse(fs.readFileSync('dist/data/page-inventory.json','utf8'));
-const urls=['/','/discover/','/archive/','/account-help/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/stats/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/community/','/vote/'];
+const urls=['/','/discover/','/archive/','/account-help/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/stats/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/vote/'];
 const summary={checks:[],layouts:[],errors:[],lcp:[],axe:[],crawled:0};
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const failures=[];

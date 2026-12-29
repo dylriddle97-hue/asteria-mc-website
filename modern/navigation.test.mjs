@@ -27,7 +27,7 @@ test('every page has the short menu, the current page mark and Join Discord',()=
   const html=fs.readFileSync('dist/'+page,'utf8'),nav=html.match(/<nav id="main-nav"[^>]*>(.*?)<\/nav>/)[1];
   assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Discover','Marketplace','Store'],page);
   const more=html.match(/<nav aria-label="More from Asteria">(.*?)<\/nav>/)[1];
-  for(const link of ['/community/','/stats/','https://atlas.asteriamc.com/?view=account'])assert.ok(more.includes('href="'+link+'"'),page+' footer '+link);
+  for(const link of ['/vote/','/stats/','https://atlas.asteriamc.com/?view=account'])assert.ok(more.includes('href="'+link+'"'),page+' footer '+link);
   assert.equal(nav.match(/aria-current="page">([^<]+)</)?.[1]??null,current,page);
   assert.ok(html.includes('class="button primary nav-discord" href="'+discordUrl+'"'),page);
   assert.doesNotMatch(html,/Play Now/,page);
@@ -49,4 +49,9 @@ test('no page tells a player to type a command to sign in',()=>{
  const pages=fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>f.endsWith('.html'));
  assert.ok(pages.length>400);
  for(const page of pages)assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/\/atlas link/,page);
+});
+test('the Community page is gone, nothing links to it and the old address goes home',()=>{
+ const files=fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>/\.(html|js|mjs|json|xml)$/.test(f));
+ for(const file of files)assert.doesNotMatch(fs.readFileSync('dist/'+file,'utf8'),/(["'(]|asteriamc\.com)\/community\b/,file);
+ assert.match(fs.readFileSync('dist/community/index.html','utf8'),/moved to <a href="\/">/);
 });

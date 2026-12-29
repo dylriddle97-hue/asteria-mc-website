@@ -86,3 +86,11 @@ test('public stats proxy rejects contradictory visibility counts and ranks',asyn
   {...valid,totals:{...n,players:0,updated:null},rows:[],history:[]}
  ]){const r=await read(wrong);assert.equal(r.status,503);assert.equal(r.headers.get('Cache-Control'),'no-store');assert.ok(!JSON.stringify(await r.json()).includes('FixtureAlpha'));}
 });
+
+test('creative totals pass through as two whole numbers, or not at all',async()=>{
+ const num={play_ticks:1200,player_kills:0,deaths:0,mob_kills:0,blocks_mined:4,blocks_placed:2};
+ const read=async extra=>(await dispatch(req('/api/v1/stats'),{ATLAS_STATS:{fetch:async()=>Response.json({status:'available',totals:{...num,players:1,updated:2000000000,...extra},rows:[{...num,rank:1,username:'Builder',...extra}],history:[],hasMore:false})}})).json();
+ let data=await read({});assert.equal(data.rows[0].creative_mined,null);assert.equal(data.totals.creative_placed,null); // the Atlas before this change
+ data=await read({creative_mined:0,creative_placed:31276});assert.deepEqual([data.rows[0].creative_mined,data.rows[0].creative_placed,data.totals.creative_placed,data.rows[0].blocks_placed],[0,31276,31276,2]);
+ for(const extra of [{creative_mined:1},{creative_mined:-1,creative_placed:1},{creative_mined:1,creative_placed:'2'}])assert.equal((await read(extra)).status,'unavailable');
+});

@@ -479,3 +479,5 @@ html:has(.cart-button){scroll-padding-top:4.5rem}
 .bank-guide-text{grid-area:text}.bank-guide>article{grid-area:npc;min-width:0;text-align:center}.bank-guide>article h4{margin:0 0 .3rem;font-size:1.13rem}.bank-guide .merchant-preview{margin:0}
 .bank-menu{grid-area:menu;margin:0}.bank-menu img{width:min(100%,704px);height:auto;image-rendering:pixelated;border-radius:.3rem}.bank-menu figcaption{margin-top:.55rem;font-size:.84rem;line-height:1.45;color:var(--muted)}
 @media(max-width:700px){.bank-guide{grid-template-columns:minmax(0,1fr);grid-template-areas:"npc" "text" "menu";padding:1rem}.bank-guide>article{width:min(100%,14rem);justify-self:center}}
+/* after the generic record rules, which are more specific than one class */
+.stats-card .stats-creative,.stats-v2 #stats-player-record dd.stats-creative{color:#c6d0c8;font-family:inherit;font-size:.8rem;font-weight:600;line-height:1.35}

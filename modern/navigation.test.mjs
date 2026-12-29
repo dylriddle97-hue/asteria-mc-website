@@ -33,9 +33,16 @@ test('every page has the short menu, the current page mark and Join Discord',()=
   assert.doesNotMatch(html,/Play Now/,page);
  }
 });
-test('only the store page has the cart button, after Join Discord',()=>{
- assert.match(fs.readFileSync('dist/store/index.html','utf8'),/<\/a><button type="button" class="nav-cart" id="cart-button"/);
- for(const page of ['index.html','crates/index.html'])assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/nav-cart/,page);
+test('the header is the same on every page, so nothing moves between pages',()=>{
+ const header=page=>fs.readFileSync('dist/'+page,'utf8').match(/<header class="header">.*?<\/header>/s)[0].replace(/ aria-current="[^"]*"/,'');
+ for(const page of fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>f.endsWith('.html')&&fs.readFileSync('dist/'+f,'utf8').includes('<header class="header">')))assert.equal(header(page),header('index.html'),page);
+ // Page-specific header styles are what made it jump on the store page.
+ assert.doesNotMatch(css,/\.(header|navwrap|word|nav-[a-z]+)[^,{}]*:has\(|:has\([^)]*\)[^,{}]*\.(header|navwrap|nav-)/);
+ assert.match(css,/@media\(min-width:1081px\)\{\.navwrap\{display:grid;grid-template-columns:1fr auto 1fr\}/);
+});
+test('only the store page has the cart button, at the start of the page content',()=>{
+ assert.match(fs.readFileSync('dist/store/index.html','utf8'),/<main id="main"[^>]*><div class="wrap store-shell">\s*<button type="button" class="cart-button" id="cart-button"/);
+ for(const page of ['index.html','crates/index.html'])assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/cart-button/,page);
 });
 test('Player Hub links open My Account and World Atlas links name the map view',()=>{
  for(const page of ['index.html','discover/index.html','play/index.html','marketplace/index.html','account-help/index.html','stats/index.html']){
@@ -54,8 +61,4 @@ test('the Community page is gone, nothing links to it and the old address goes h
  const files=fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>/\.(html|js|mjs|json|xml)$/.test(f));
  for(const file of files)assert.doesNotMatch(fs.readFileSync('dist/'+file,'utf8'),/(["'(]|asteriamc\.com)\/community\b/,file);
  assert.match(fs.readFileSync('dist/community/index.html','utf8'),/moved to <a href="\/">/);
-});
-test('the desktop links sit on the center of the page, also beside the store cart',()=>{
- assert.match(css,/@media\(min-width:1081px\)\{\.navwrap\{display:grid;grid-template-columns:1fr auto 1fr\}/);
- assert.match(css,/\.navwrap:has\(\.nav-cart\) nav\{position:absolute;inset-inline:0;width:fit-content;margin-inline:auto\}/);
 });

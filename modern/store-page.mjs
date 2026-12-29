@@ -18,10 +18,11 @@ function keyCard(t){
   '<p class="key-limit">Each key opens the '+esc(name)+' crate once, for one random reward.</p></article>';
 }
 export const crateKeys='<section class="key-shop" aria-labelledby="keys-title"><h2 id="keys-title">Crate keys</h2><div class="key-grid">'+catalog.tiers.map(keyCard).join('')+'</div></section>';
-// Only the store page has this button in its header. It keeps its place but stays invisible until something can be bought.
-export const cartButton='<button type="button" class="nav-cart" id="cart-button" aria-haspopup="dialog" aria-label="Your cart is empty"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 3.5h2.7l2.6 11.4h10.4l2.3-8.2H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span id="cart-button-total">$0.00</span><span class="nav-cart-count" id="cart-button-count" hidden></span></button>';
+// Part of the page, not of the shared header. It keeps its place but stays invisible until something can be bought.
+const cartButton='<button type="button" class="cart-button" id="cart-button" aria-haspopup="dialog" aria-label="Your cart is empty"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 3.5h2.7l2.6 11.4h10.4l2.3-8.2H6"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span id="cart-button-total">$0.00</span><span class="cart-button-count" id="cart-button-count" hidden></span></button>';
 // The buy buttons stay off and the cart stays out of sight until store-browser.js finds something that can really be bought.
 export const storePage=`<div class="wrap store-shell">
+${cartButton}
 <header class="store-title"><h1>Asteria Store</h1><p class="store-thanks">Your purchases help fund the hosting and upkeep of the Asteria server. We sincerely appreciate every contribution.</p><p class="store-state" id="store-state"><strong>Not open yet</strong> <span>You can look at the keys and prices. Buying starts soon.</span></p><p class="notice store-return" id="store-return" role="status" hidden></p></header>
 <p class="sr" id="cart-said" role="status"></p>
 ${crateKeys}

@@ -11,7 +11,7 @@ export const currentReleaseNotes=Object.freeze([
 export const previousReleaseDate='2026-12-26';
 export const previousReleaseLabel='December 26, 2026';
 export const previousReleaseNotes=Object.freeze([
- Object.freeze({id:'smp-earned-crates',status:'Installed · closed',title:'Five earned crate vaults',summary:'The five crate tiers, key designs and reward tables are installed for closed-beta testing. Redemption and crate openings remain disabled. Keys can be earned with Refined Astralite.',href:'/crates/',cta:'Preview the crate vaults'}),
+ Object.freeze({id:'smp-earned-crates',status:'Closed beta',title:'Five crates with 65 rewards',summary:'The five crates are open for players with a key. The crate page shows every reward, its chance and what it does. Trading Refined Astralite for keys is not open yet.',href:'/crates/',cta:'See the crates'}),
  Object.freeze({id:'smp-economy-update',status:'Operator testing',title:'A safer Crown economy',summary:'The merchant, Astralite and bounty systems have been updated for more reliable transactions. Existing Crown balances are preserved. Trading and banking remain under closed-beta staff guidance.',href:'/marketplace/',cta:'Explore the Crown economy'}),
  Object.freeze({id:'smp-store-status',status:'Checkout closed',title:'Store preview',summary:'See the five crate keys with their dollar prices and the chance of every reward. Buying is not open yet.',href:'/store/',cta:'View the store preview'})
 ]);

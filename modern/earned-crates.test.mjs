@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {catalog,chance,validateCatalog,verifyKeyAssets,earnedCratesPage,exactKeyDigests} from './earned-crates-page.mjs';
+import {keyOffers} from './key-policy.mjs';
 import {parseBalance,estimate,initPlanner,renderEstimate} from './earned-crates-browser.mjs';
 const clone=()=>structuredClone(catalog);
 test('five exact real keys, staged only, thirteen rewards each that add up to 100%',()=>{
@@ -61,7 +62,7 @@ test('progressive planner reads only one static GET; tracks changes, validates i
  assert.equal(doc.nodes['earned-results'].children[0].children[0].children[0].textContent,'Common · 1 key');
  doc.nodes['earned-balance'].value='4550';doc.nodes['earned-balance'].events.input();
  assert.equal(doc.nodes['earned-results'].children[0].children[2].children[0].textContent,'Celestial · 4 keys');
- doc.nodes['earned-balance'].value='-2';doc.nodes['earned-balance'].events.input();assert.match(doc.nodes['earned-results'].children[0].textContent,/valid whole/);
+ doc.nodes['earned-balance'].value='-2';doc.nodes['earned-balance'].events.input();assert.match(doc.nodes['earned-results'].children[0].textContent,/whole number/);
  assert.equal(calls.length,1);
  const unavailable=dom();await initPlanner(unavailable,async()=>({ok:false}));assert.equal(unavailable.nodes['earned-planner'].hidden,true);
  const changed=dom();await initPlanner(changed,async()=>({ok:true,json:async()=>({...catalog,status:'LIVE'})}));assert.equal(changed.nodes['earned-planner'].hidden,true);
@@ -69,16 +70,17 @@ test('progressive planner reads only one static GET; tracks changes, validates i
 test('generated production route is internally linked, noindex, without checkout and omitted from sitemap',()=>{
  const html=fs.readFileSync('dist/crates/index.html','utf8');
  assert.match(html,/<meta name="robots" content="noindex, follow">/);
- assert.match(html,/Installed · redemption closed/);assert.match(html,/crate openings and merchant key redemption are disabled/);
+ assert.match(html,/The crates are open for players with a key/);assert.match(html,/Trading it for keys is not open yet/);
  assert.match(html,/\/earned-crates-browser\.mjs/);
  assert.equal((html.match(/class="earned-tier earned-/g)||[]).length,5);
  assert.equal((html.match(/class="earned-reward"/g)||[]).length,65);
- // PayNow’s shared legal-only footer is required sitewide; the crate guide itself has no prices in dollars and no checkout.
+ // PayNow’s shared legal-only footer is required sitewide; the crate guide shows the store's prices for one key but has no checkout.
  const main=html.match(/<main\b[\s\S]*?<\/main>/)[0];
- assert.doesNotMatch(main,/<form|checkout-status|api\/store|paynow|\$\d/i);
- assert.doesNotMatch(html,/<form|checkout-status|api\/store|\$\d/i);
+ assert.doesNotMatch(main,/<form|checkout-status|api\/store|paynow/i);
+ assert.doesNotMatch(html,/<form|checkout-status|api\/store/i);
+ assert.deepEqual(main.match(/\$\d+\.\d\d/g),keyOffers.filter(o=>o.count===1).map(o=>'$'+(o.price_minor/100).toFixed(2)));
  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/https:\/\/asteriamc\.com\/crates\//);
- assert.match(fs.readFileSync('dist/discover/index.html','utf8'),/href="\/crates\/">Explore earned crates/);
+ assert.match(fs.readFileSync('dist/discover/index.html','utf8'),/href="\/crates\/">Explore the crates/);
  for(const t of catalog.tiers){assert.ok(html.includes('id="crate-'+t.id+'"'));assert.ok(fs.readFileSync('dist/store/index.html','utf8').includes('id="key-'+t.id+'"'));}
  assert.equal(JSON.stringify(JSON.parse(fs.readFileSync('dist/earned-crates.json','utf8'))),JSON.stringify(catalog));
 });

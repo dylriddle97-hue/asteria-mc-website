@@ -14,9 +14,9 @@ return '<div class="winter-page portal-home"><div class="wrap portal-wrap"><div 
 tile('/play/','join','How to join','Make the most of your experience with these few steps.',joinArt,'Java Edition')+
 '<section class="portal-server"><p class="eyebrow">SERVER CONNECTION</p><div class="portal-server-mark">'+brandIcon('discover')+'</div><h2>Join Asteria</h2><p>Minecraft Java Edition</p>'+heroStatus+'<p class="portal-server-note">Whitelisted players only.</p></section>'+
 tile('/stats/','stats','Stats','Explore public player rankings.',chartArt,'Live records')+
-tile('/marketplace/','market','Marketplace','Earn Crowns. Meet the merchants.',illustration(0,0),'OP beta')+
-tile(ACCOUNT_URL,'atlas','Player Hub','Your private account &amp; map.',scene('community','60% center'),'Private')+
 tile('/store/','store','Store','Support Asteria and see the collection.',storeArt,'Crate keys')+
+tile(ACCOUNT_URL,'atlas','Player Hub','Your private account &amp; map.',scene('community','60% center'),'Private')+
+tile('/marketplace/','market','Marketplace','Earn Crowns. Meet the merchants.',illustration(0,0),'OP beta')+
 tile('/discover/','discover','Discover','See what you can do in Asteria.',scene('discover','40% center'),'Survival')+
 '</div><p class="portal-illustration-note">Illustrative survival scenes · Not live server screenshots</p>'+'</div>'+winterBackdrop+'</div>';
 }

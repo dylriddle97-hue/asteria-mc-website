@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {crateItems,customLines,rewardPicture} from './crate-items.mjs';
+import {describe,rewardDetails,rewardPicture} from './crate-items.mjs';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>new Intl.NumberFormat('en-US').format(n);
 export const exactKeyDigests=Object.freeze({
@@ -47,7 +47,7 @@ const bundleFor=t=>catalog.bundle_offers.find(b=>b.id===t.id+'-bundle-3x');
 function labelCap(t){return t.weekly_total_key_cap===null?'No weekly limit on individual keys':t.weekly_total_key_cap+' total keys per UTC week'}
 function card(t){
  const bundle=bundleFor(t);
- const note=r=>{const item=crateItems[r.id];return item?[item.enchantments.join(' · '),...customLines(item).map(e=>e.name+': '+e.text),...item.effects].filter(Boolean).map(x=>'<small>'+esc(x)+'</small>').join(''):'';};
+ const note=r=>{const more=rewardDetails(r);return '<p>'+esc(describe(r).does)+'</p>'+(more?'<details class="reward-more"><summary>How it works and benefits</summary>'+more+'</details>':'');};
  const rows=t.rewards.map(r=>'<li class="earned-reward"><span class="earned-icon">'+rewardPicture(r)+'</span><div><strong>'+esc(r.title)+'</strong>'+note(r)+'</div><span class="earned-odds"><span>'+chance(r)+'%</span><span class="earned-bar earned-weight-'+r.weight+'" aria-hidden="true"></span></span></li>').join('');
  return '<article class="earned-tier earned-'+t.id+'" id="crate-'+t.id+'"><div class="earned-tier-header"><img src="/assets/asteria-'+t.id+'-crate-key.png" width="32" height="32" alt="'+esc(title(t.id))+' key in-game icon" decoding="async"><div><p class="eyebrow">EARNED KEY</p><h3>'+esc(title(t.id))+' crate</h3></div></div><div class="earned-cost"><strong>'+num(t.refined_astralite_price)+'</strong> <span>Refined Astralite / key</span></div><p class="earned-cap">'+esc(labelCap(t))+'</p><p class="earned-odds-heading">One reward per opening</p><ul class="earned-rewards" aria-label="'+esc(title(t.id))+' rewards and chances">'+rows+'</ul>'+(bundle?'<div class="earned-bundle"><strong>Weekly bundle · 3 keys / '+num(bundle.cost)+' Astralite</strong><small>'+bundle.weekly_purchase_cap+' bundle'+(bundle.weekly_purchase_cap===1?'':'s')+' per week'+(bundle.shared_tier_cap?' · counts toward the '+bundle.shared_tier_cap+'-key tier limit':'')+'.</small></div>':'<div class="earned-bundle"><small>Individual key only.</small></div>')+'</article>';
 }

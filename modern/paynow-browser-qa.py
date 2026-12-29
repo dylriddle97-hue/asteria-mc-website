@@ -10,7 +10,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{srv.server_port}'
 checks=0
-# The cart lives in a window behind the header button.
+# The cart lives in a window behind the cart button.
 def open_cart(page):
     page.locator('#cart-button').click();check(page.locator('#store-cart').is_visible())
 def close_cart(page):

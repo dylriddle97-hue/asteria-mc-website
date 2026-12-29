@@ -133,7 +133,7 @@
 @media(max-width:580px){.word.nav-monogram{gap:.26rem}.word.nav-monogram .nav-lettering{width:clamp(6.6rem,33vw,9rem)}}
 /* The smallest phones keep one row: smaller emblem, and the Discord icon without its word. */
 @media(max-width:400px){.navwrap{gap:.4rem}.word.nav-monogram img{width:2.5rem;height:2.5rem}.word.nav-monogram .nav-lettering{width:clamp(6.6rem,29vw,9rem);height:auto}}
-@media(max-width:350px){.nav-discord>span{display:none}}
+@media(max-width:370px){.nav-discord>span{display:none}}
 /* Navigation boxes: a quiet box on hover, a gold box for the current page. */
 .header nav{gap:.25rem}
 .header nav>a{min-height:2.75rem;padding:.4rem .8rem;border:1px solid transparent;border-radius:.55rem;font-weight:650;color:#d3d8cb;transition:background-color .15s,color .15s,border-color .15s}
@@ -144,6 +144,10 @@
 @media(max-width:1080px){.header nav{padding-top:.45rem}}
 @media(min-width:1081px) and (max-width:1200px){.header nav{gap:.1rem;flex-wrap:nowrap}.header nav>a{padding-inline:.5rem}}
 @media(max-width:580px){.nav-discord-join{display:none}.nav-discord{gap:.35rem}}
+/* Short pages have no scrollbar. Keeping its space stops the header from shifting there. */
+html{scrollbar-gutter:stable}
+/* Equal side columns keep the links on the exact center of the page, whatever the logo and button measure. */
+@media(min-width:1081px){.navwrap{display:grid;grid-template-columns:1fr auto 1fr}.word.nav-monogram{justify-self:start}.navwrap .nav-discord{justify-self:end}}
 
 /* Current SMP content and a clearly marked archive. */
 .archive-notice{margin-block:1rem;padding:.7rem .9rem;background:var(--surface);border-inline-start:3px solid var(--accent);color:var(--muted);font-size:.92rem}.archive-notice strong{color:var(--gold);margin-right:.4rem}.smp-market-art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:1.5rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}.smp-market-art img{width:100%;height:auto;object-fit:contain}.smp-market-art>div{padding:1.2rem 1.4rem 1.2rem 0}.smp-market-art .eyebrow{margin-bottom:.4rem}.smp-market-art p:not(.eyebrow){color:var(--muted)}@media(max-width:650px){.smp-market-art{grid-template-columns:minmax(0,1fr);gap:0}.smp-market-art>div{padding:1rem}}
@@ -243,15 +247,14 @@
 .key-card h3{margin:0;font-size:1.3rem;line-height:1.2;color:var(--tier)}.key-price{margin:0;line-height:1.2}.key-price strong{display:block;font-size:1.9rem;font-weight:800}.key-price span,.key-limit{font-size:.82rem;color:var(--muted)}.key-limit{margin:auto 0 0}
 .key-options{display:flex;width:100%;border:1px solid var(--line);border-radius:.6rem;background:#111b17;overflow:hidden}.key-pack{flex:1;min-width:0;min-height:2.9rem;padding:.45rem .2rem;border:0;background:none;color:inherit;font:inherit;line-height:1.35;cursor:pointer}.key-pack+.key-pack{border-left:1px solid var(--line)}.key-pack strong,.key-pack small{display:block}.key-pack small{color:var(--muted);font-size:.78rem}.key-pack[aria-pressed=true]{background:color-mix(in srgb,var(--tier) 22%,transparent);box-shadow:inset 0 -3px var(--tier)}.key-pack:disabled{cursor:default}.key-pack:not(:disabled):hover{background:color-mix(in srgb,var(--tier) 14%,transparent)}.key-pack:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.key-buy:disabled{opacity:.6;cursor:not-allowed}
 /* The store page's own header button: always in view, with the number of items and the total. */
-.nav-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.78rem;padding:.46rem .95rem;border:1px solid var(--gold);border-radius:.38rem;background:#2b2a1c;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}.nav-cart:hover{background:#3b3622}.nav-cart svg{flex:none}.nav-cart:not([data-ready=true]){visibility:hidden}.nav-cart-count{position:absolute;top:-.5rem;right:-.5rem;min-width:1.4rem;padding:0 .3rem;border-radius:.7rem;background:#b3392c;color:#fff;font-size:.8rem;line-height:1.4rem;text-align:center}.nav-cart-count[hidden]{display:none}
-html:has(.nav-cart){scroll-padding-top:6rem}.header:has(.nav-cart){position:sticky;top:0;z-index:2}
-@media(min-width:1081px){.navwrap:has(.nav-cart) .nav-lettering{width:9.5rem}.navwrap:has(.nav-cart) nav>a{padding-inline:.65rem}}
-@media(min-width:1081px) and (max-width:1300px){.nav-cart{padding-inline:.7rem}.navwrap:has(.nav-cart) .nav-discord-join{display:none}}
-@media(min-width:1081px) and (max-width:1200px){.navwrap:has(.nav-cart) .nav-lettering{display:none}}
-@media(max-width:1080px){.nav-toggle:not([hidden])~.nav-cart{margin-inline-start:0}}
-@media(max-width:700px){.nav-cart{gap:.3rem;padding-inline:.5rem;font-size:.89rem}.navwrap:has(.nav-cart) .nav-discord>span{display:none}.navwrap:has(.nav-cart) .nav-lettering{width:clamp(4.6rem,24vw,8rem)}}
-@media(max-width:389px){.navwrap:has(.nav-cart) .nav-lettering{display:none}}
+/* The cart is part of the store page, not of the header, so the header is the same on every page. It stays at the top right while the page scrolls. */
+.cart-button{position:sticky;top:.75rem;z-index:2;display:flex;width:fit-content;margin:0 0 .75rem auto;align-items:center;justify-content:center;gap:.5rem;min-height:2.78rem;padding:.46rem .95rem;border:1px solid var(--gold);border-radius:.38rem;background:#2b2a1c;color:var(--gold);box-shadow:0 .2rem .8rem #0008;font-variant-numeric:tabular-nums;white-space:nowrap}.cart-button:hover{background:#3b3622}.cart-button svg{flex:none}.cart-button:not([data-ready=true]){visibility:hidden}.cart-button-count{position:absolute;top:-.5rem;right:-.5rem;min-width:1.4rem;padding:0 .3rem;border-radius:.7rem;background:#b3392c;color:#fff;font-size:.8rem;line-height:1.4rem;text-align:center}.cart-button-count[hidden]{display:none}
+html:has(.cart-button){scroll-padding-top:4.5rem}
+/* Wide enough to sit beside the title instead of above it. */
+@media(min-width:900px){.cart-button{margin-bottom:-2.78rem}}
 .store-title .store-thanks{max-width:56ch;margin:0 auto 1rem;color:var(--muted)}.store-return{width:fit-content;margin:1rem auto 0}
+/* On phones the button uses the space above the title, so the keys stay near the top. */
+@media(max-width:899px){.cart-button{margin-block:-.9rem .2rem}.store-title h1{margin-bottom:.35rem}.store-title .store-thanks{margin-bottom:.6rem}}
 #store-offers{margin-bottom:2rem}#checkout-status:not(:empty){margin-block:.8rem}
 .crate-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;width:100%;border-radius:.5rem;color:inherit;text-decoration:none}.crate-chip{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--line-soft);border-radius:.4rem;background:#111b17}.crate-strip:hover .crate-chip{border-color:var(--tier);background:color-mix(in srgb,var(--tier) 14%,#111b17)}.crate-chip img{width:32px;height:32px;image-rendering:pixelated}.crate-more{color:var(--muted);font-size:.86rem;font-weight:700}a.key-art{cursor:pointer}a.key-art:hover img{transform:translateY(-3px)}
 .crate-preview.key-common{--tier:#c6cabe}.crate-preview{width:min(520px,calc(100% - 1.5rem));max-height:calc(100dvh - 1.5rem);padding:0;overflow:auto;border:1px solid var(--tier);border-radius:.9rem;background:#1c2a22;color:var(--ink)}.crate-preview::backdrop{background:#060a08c8}.crate-preview>*{margin-inline:1.1rem}.crate-preview-head{display:flex;align-items:center;gap:.7rem;margin-top:1rem}.crate-preview-head img{width:48px;height:48px;image-rendering:pixelated}.crate-preview-head h2{flex:1;margin:0;font-size:1.5rem;color:var(--tier)}.crate-close{width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:.5rem;background:#111b17;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer}.crate-preview-note{margin-block:.5rem .8rem;color:var(--muted);font-size:.9rem}

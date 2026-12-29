@@ -55,3 +55,7 @@ test('the Community page is gone, nothing links to it and the old address goes h
  for(const file of files)assert.doesNotMatch(fs.readFileSync('dist/'+file,'utf8'),/(["'(]|asteriamc\.com)\/community\b/,file);
  assert.match(fs.readFileSync('dist/community/index.html','utf8'),/moved to <a href="\/">/);
 });
+test('the desktop links sit on the center of the page, also beside the store cart',()=>{
+ assert.match(css,/@media\(min-width:1081px\)\{\.navwrap\{display:grid;grid-template-columns:1fr auto 1fr\}/);
+ assert.match(css,/\.navwrap:has\(\.nav-cart\) nav\{position:absolute;inset-inline:0;width:fit-content;margin-inline:auto\}/);
+});

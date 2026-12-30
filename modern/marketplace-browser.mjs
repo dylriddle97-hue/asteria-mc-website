@@ -4,6 +4,7 @@ import {icons,itemName} from './market-items.mjs';
 const FRESH=180; // Seconds a report counts as live; the Atlas uses the same limit.
 const number=new Intl.NumberFormat('en-US');
 export const crowns=n=>number.format(n)+(n===1?' Crown':' Crowns');
+export const merchantCapText=cap=>cap===null?'There is no shared daily Crown cap; each item still has a daily lot limit.':'Each player can earn up to '+crowns(cap)+' a day from all merchants together.';
 export function timeLeft(seconds){
  const m=Math.max(0,Math.ceil(seconds/60)),h=Math.floor(m/60),d=Math.floor(h/24);
  if(m<1)return 'less than a minute';
@@ -94,7 +95,7 @@ function mount(root){
   if(merchants){const left='New items in '+timeLeft(merchants.changesAt-now());
    for(const e of document.querySelectorAll('.merchant-time-left'))if(e.textContent!==left)e.textContent=left;}
   const line=$('merchant-change');line.hidden=!merchants;
-  if(merchants)line.textContent='New offers at '+clock.format(new Date(merchants.changesAt*1000))+' your time (in '+timeLeft(merchants.changesAt-now())+'). Each player can earn up to '+crowns(merchants.cap)+' a day from all merchants together.';
+  if(merchants)line.textContent='New offers at '+clock.format(new Date(merchants.changesAt*1000))+' your time (in '+timeLeft(merchants.changesAt-now())+'). '+merchantCapText(merchants.cap);
  }
  function render(){
   const live=isFresh(data,now());

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {liveMarketSection,marketplaceAccessHero,marketplaceTradingSection} from './marketplace-access-page.mjs';
 import {dispatch} from './public-api.mjs';
-import {crowns,isFresh,priceOf,timeLeft,visibleListings} from './marketplace-browser.mjs';
+import {crowns,isFresh,merchantCapText,priceOf,timeLeft,visibleListings} from './marketplace-browser.mjs';
 import {icons,itemName} from './market-items.mjs';
 const fixed={material:'iron_ingot',quantity:32,custom:false,expires:2000000500,price:40};
 const timed={material:'diamond_pickaxe',quantity:1,custom:true,expires:2000000100,mode:'timed',start:50,highBid:0,nextMinimum:50};
@@ -52,6 +52,61 @@ test('marketplace API fails closed on wrong or missing data; switched-off parts 
   {...feed,merchants:{...m,trades:[{trade:'farmer',offers:[offer,offer,offer,offer]}]}},{...feed,merchants:{...m,trades:[null]}}
  ]){const r=await ask(wrong);assert.equal(r.status,503,JSON.stringify(wrong));assert.equal((await r.json()).status,'unavailable');}
  const off=await ask({...feed,market:null,merchants:null});assert.equal(off.status,200);assert.deepEqual(await off.json(),{...feed,market:null,merchants:null});
+});
+test('unlimited merchant cap flows through the public API and renders accurate live copy',async()=>{
+ const unlimited=structuredClone(feed);unlimited.merchants.cap=null;
+ const offer=unlimited.merchants.trades[0].offers[0];offer.payout=10000;offer.maxLots=20;
+ const r=await ask(unlimited);assert.equal(r.status,200);assert.deepEqual(await r.json(),unlimited);
+ const extra=structuredClone(unlimited);extra.merchants.privateBalance=123;extra.merchants.trades[0].offers[0].seller='SecretPlayer';
+ const sanitized=await ask(extra);assert.equal(sanitized.status,200);assert.deepEqual(await sanitized.json(),unlimited);
+ const edits=[
+  b=>{delete b.merchants.cap},b=>{b.merchants.cap=0},b=>{b.merchants.cap=-1},
+  b=>{b.merchants.cap=10001},b=>{b.merchants.cap=0.5},b=>{b.merchants.cap='null'},b=>{b.merchants.cap={}},
+  b=>{b.merchants.trades[0].offers[0].payout=10001},b=>{b.merchants.trades[0].offers[0].payout=0},
+  b=>{b.merchants.trades[0].offers[0].maxLots=21},b=>{b.merchants.trades[0].offers[0].quantity=2305},
+  b=>{b.market.listings[0].price=0},b=>{b.merchants.cap=30}
+ ];
+ for(const edit of edits){const wrong=structuredClone(unlimited);edit(wrong);assert.equal((await ask(wrong)).status,503,String(edit));}
+ assert.equal(merchantCapText(null),'There is no shared daily Crown cap; each item still has a daily lot limit.');
+ assert.equal(merchantCapText(30),'Each player can earn up to 30 Crowns a day from all merchants together.');
+ assert.doesNotMatch(merchantCapText(null),/0 Crowns/);
+ const html=fs.readFileSync('dist/marketplace/index.html','utf8');
+ assert.match(html,/The live offers below show whether a shared daily Crown cap applies/);
+ assert.doesNotMatch(html,/There is a limit on lots per item, and on the Crowns/);
+});
+test('built live marketplace actually rerenders the cap notice and retained offers/auction on feed change',async()=>{
+ // Same synthetic DOM mounting technique used by the real stats browser module tests.
+ class El{
+  constructor(tag='div'){this.tag=tag;this.children=[];this.dataset={};this.listeners={};this._text='';this.value='';this.hidden=false;}
+  set textContent(v){this.children=[];this._text=String(v);}
+  get textContent(){return this._text+this.children.map(v=>typeof v==='string'?v:v.textContent).join('');}
+  append(...nodes){this.children.push(...nodes);}
+  replaceChildren(...nodes){this.children=nodes;this._text='';}
+  setAttribute(){}
+  addEventListener(k,fn){this.listeners[k]=fn;}
+  querySelectorAll(s){return this.children.flatMap(v=>typeof v==='string'?[]:[...(s==='[data-expires]'&&v.dataset.expires!==undefined||s==='.merchant-time-left'&&v.className==='merchant-time-left'?[v]:[]),...v.querySelectorAll(s)]);}
+  closest(){return null;}
+  hasAttribute(){return false;}
+ }
+ const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,new El());return nodes.get(id)};
+ get('market-type').value='all';get('market-sort').value='ending';
+ const box=new El();box.dataset.merchantOffers='farmer';
+ const events={},doc={hidden:true,getElementById:get,createElement:t=>new El(t),querySelectorAll:s=>s==='[data-merchant-offers]'?[box]:box.querySelectorAll(s),addEventListener:(k,fn)=>{events[k]=fn}};
+ let current,calls=0;
+ const present=cap=>{const sampled=Math.floor(Date.now()/1000);current=structuredClone(feed);current.sampled=sampled;current.market.listings.forEach(r=>r.expires=sampled+900);current.merchants.changesAt=sampled+600;current.merchants.cap=cap;current.merchants.trades[0].offers[0].payout=cap===null?10000:2;};
+ const originalFetch=globalThis.fetch,originalDocument=globalThis.document,originalInterval=globalThis.setInterval;
+ globalThis.document=doc;globalThis.setInterval=()=>0;globalThis.fetch=async url=>{assert.equal(url,'/api/v1/marketplace');calls++;return ask(current);};
+ const settle=async expect=>{for(let i=0;i<100&&!(get('merchant-change').textContent.includes(expect));i++)await new Promise(r=>setTimeout(r,2));assert.match(get('merchant-change').textContent,new RegExp(expect));};
+ const refresh=()=>{doc.hidden=false;events.visibilitychange();doc.hidden=true;};
+ try{
+  present(30);await import('../dist/marketplace-browser.mjs?cap-fixture');await settle('up to 30 Crowns');
+  assert.equal(get('market-state').textContent,'Live from the server');assert.match(box.textContent,/2 Crowns · up to 3 lots a day/);assert.ok(get('market-listings').children.length===2);
+  present(null);refresh();await settle('no shared daily Crown cap');
+  assert.match(box.textContent,/10,000 Crowns · up to 3 lots a day/);assert.ok(get('market-listings').children.length===2);
+  assert.doesNotMatch(get('merchant-change').textContent,/0 Crowns/);
+  present(30);refresh();await settle('up to 30 Crowns');
+  assert.match(box.textContent,/2 Crowns · up to 3 lots a day/);assert.equal(calls,3);
+ }finally{globalThis.fetch=originalFetch;globalThis.setInterval=originalInterval;if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;}
 });
 test('listings filter, sort and drop ended ones',()=>{
  const now=2000000000,list=[fixed,timed,{...fixed,material:'bread',price:4,quantity:1,expires:now}];

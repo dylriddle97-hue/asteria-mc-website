@@ -11,8 +11,12 @@ export const LEGACY_REDIRECTS=Object.freeze({
  '/account':ACCOUNT_URL,
  '/players':ACCOUNT_URL,
  '/players/profile':ACCOUNT_URL,
- '/systems':'/codex/crafting/',
- '/armory':'/codex/weapons-and-armor/'
+ '/archive':'/discover/',
+ '/codex':'/discover/',
+ '/interfaces':'/discover/',
+ '/systems':'/discover/',
+ '/armory':'/discover/'
 });
-export const archiveDetail=url=>url.startsWith('/codex/')||url==='/interfaces/';
-export const indexablePage=(url,listed,production)=>Boolean(production&&listed&&!archiveDetail(url)&&!Object.hasOwn(LEGACY_REDIRECTS,url.replace(/\/$/,'')));
+// The old RPG pages are gone from the site. Every address below /codex/ goes where /codex/ goes.
+export const legacyTarget=path=>Object.hasOwn(LEGACY_REDIRECTS,path)?LEGACY_REDIRECTS[path]:/^\/(archive|codex|interfaces)\//.test(path)?LEGACY_REDIRECTS['/codex']:null;
+export const indexablePage=(url,listed,production)=>Boolean(production&&listed&&!Object.hasOwn(LEGACY_REDIRECTS,url.replace(/\/$/,'')));

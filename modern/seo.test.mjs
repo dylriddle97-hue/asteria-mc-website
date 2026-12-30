@@ -3,12 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import worker from './production-worker.mjs';
-import {LEGACY_REDIRECTS,archiveDetail,indexablePage} from './site-routes.mjs';
+import {LEGACY_REDIRECTS,indexablePage} from './site-routes.mjs';
 const origin='https://asteriamc.com';
 test('all emitted pages agree with sitemap, explicit index policy, and public metadata',()=>{
  const output=execFileSync('python',['modern/check-public-index.py'],{encoding:'utf8'});
  assert.match(output,/PUBLIC_INDEX_PASS/);console.log(output.trim());
- assert.equal(archiveDetail('/codex/'),true);assert.equal(archiveDetail('/archive/'),false);
  assert.equal(indexablePage('/players/',true,true),false);
  assert.equal(indexablePage('/account-help/',true,true),true);
 });

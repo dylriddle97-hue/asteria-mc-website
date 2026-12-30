@@ -24,11 +24,11 @@ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
 urls=[e.text for e in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
 assert len(urls)==len(set(urls))
 inventory=json.loads((ROOT/'data/page-inventory.json').read_text())
-assert len(inventory)==494
+assert len(inventory)==11
 expected={ORIGIN+x['url'] for x in inventory if x['indexable']}
 assert set(urls)==expected
-expected_live={'/','/discover/','/archive/','/play/','/guide/','/account-help/','/stats/','/marketplace/','/store/','/updates/','/rules/','/privacy/'}
-assert len(expected)==(12 if PROD else 0)
+expected_live={'/','/discover/','/play/','/guide/','/account-help/','/stats/','/marketplace/','/store/','/updates/','/rules/','/privacy/'}
+assert len(expected)==(11 if PROD else 0)
 assert {urlsplit(u).path for u in expected}==(expected_live if PROD else set())
 all_pages=sorted(ROOT.rglob('*.html'))
 for f in all_pages:
@@ -40,8 +40,6 @@ for f in all_pages:
   assert p.canon==[ORIGIN+path],(f,p.canon)
   assert p.meta['description']
   assert p.meta['og:url']==ORIGIN+path
- if path.startswith('/codex/') or path=='/interfaces/':
-  assert 'Archived RPG reference' in p.meta['description'],f
  if p.meta.get('og:image'):
   assert p.meta['og:image']==ORIGIN+'/assets/asteria-square.png'
   assert p.meta['og:image:width']==p.meta['og:image:height']=='1024'
@@ -49,7 +47,7 @@ for f in all_pages:
   assert p.meta['twitter:title']==p.meta['og:title']
   assert p.meta['twitter:description']==p.meta['og:description']
  # Any legacy/static alias fallback must have its canonical target as an accessible link.
- if path in ['/community/','/world/','/rankings/','/leaderboards/','/treasury/','/account/','/players/','/players/profile/','/systems/','/armory/']:
+ if path in ['/community/','/world/','/rankings/','/leaderboards/','/treasury/','/account/','/players/','/players/profile/','/systems/','/armory/','/archive/','/codex/','/interfaces/']:
   assert 'noindex' in robots
   assert urlsplit(p.canon[0]).path in [urlsplit(x).path for x in p.links]
 assert (ROOT/'account-help/index.html').is_file()

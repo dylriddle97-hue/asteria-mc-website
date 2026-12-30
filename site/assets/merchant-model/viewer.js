@@ -2,7 +2,7 @@
 const roles={banker:"Banker",farmer:"Farmer",fisher:"Fisher",miner:"Miner",florist:"Florist",dyer:"Dyer",baker:"Baker",blacksmith:"Blacksmith",alchemist:"Alchemist",auctioneer:"Auctioneer",broker:"Broker",courier:"Courier",guide:"Guide"};
 // Entries are restricted to verified active NPC or owner-provided planned skin textures. Keep credentials, signed skin values
 // and personal player identity out of this manifest.
-const manifestPath=new URL("./skins.json?v=r11",import.meta.url);
+const manifestPath=new URL("./skins.json?v=r12",import.meta.url);
 const updatedRoles=new Set(["banker","farmer","fisher","miner"]);
 let manifestPromise;
 function manifest(){

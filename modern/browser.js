@@ -79,42 +79,8 @@ if(by('[data-realm-state]')){
  });
  refreshStatus();
 }
-const oldRoutes={home:'/',world:'/discover/',play:'/play/',codex:'/codex/',rankings:'/stats/',systems:'/codex/crafting/',armory:'/codex/weapons-and-armor/',interfaces:'/interfaces/',updates:'/updates/',treasury:'/store/',account:'/account-help/',rules:'/rules/',privacy:'/privacy/'};
+const oldRoutes={home:'/',world:'/discover/',play:'/play/',codex:'/discover/',rankings:'/stats/',systems:'/discover/',armory:'/discover/',interfaces:'/discover/',updates:'/updates/',treasury:'/store/',account:'/account-help/',rules:'/rules/',privacy:'/privacy/'};
 if(location.pathname==='/'&&Object.hasOwn(oldRoutes,location.hash.slice(1)))location.replace(oldRoutes[location.hash.slice(1)]);
-const form=by('#codex-search');
-if(form){
- const input=form.elements.q, cat=form.elements.category, results=by('#codex-results'), msg=by('#search-message');let data=null, seq=0;
- function display(items,page){
-  const limit=24, begin=page*limit;
-  msg.textContent=items.length?items.length+' '+(items.length===1?'result':'results')+' · showing '+(begin+1)+'–'+Math.min(items.length,begin+limit):'No matching entries. Try fewer words or choose All categories.';
-  const list=document.createElement('ul');list.className='rows search-results';
-  for(const item of items.slice(begin,begin+limit)){
-   const li=document.createElement('li'), link=document.createElement('a'), title=document.createElement('h2'), desc=document.createElement('p');
-   if(!item.url.startsWith('/codex/'))continue;
-   link.href=item.url;link.textContent=item.title;title.append(link);desc.textContent=item.summary;li.append(title,desc);
-   if(item.status){const p=document.createElement('span');p.className='status';p.textContent=item.status;li.append(p);}
-   list.append(li);
-  }
-  results.replaceChildren(list);
-  if(items.length>limit){const controls=document.createElement('div');controls.className='actions';for(const [label,next] of [['Previous results',page-1],['Next results',page+1]]){const b=document.createElement('button');b.className='button secondary';b.textContent=label;b.disabled=next<0||next*limit>=items.length;b.addEventListener('click',()=>{display(items,next);results.firstElementChild.tabIndex=-1;results.firstElementChild.focus();});controls.append(b);}results.append(controls);}
- }
- async function run(write){
-  const q=input.value.trim().slice(0,100).toLowerCase(), c=cat.value, id=++seq;
-  if(write){const p=new URLSearchParams();if(q)p.set('q',input.value.trim().slice(0,100));if(c)p.set('category',c);history.replaceState(null,'','/codex/'+(p.size?'?'+p:''));}
-  if(!q&&!c){results.replaceChildren();msg.textContent='';return;}
-  msg.textContent='Searching…';
-  data??=getJSON('/data/search.json');const rows=await data;if(id!==seq)return;
-  if(!Array.isArray(rows)){data=null;msg.textContent='Search is unavailable. Browse the categories below.';return;}
-  const words=q.split(/\s+/).filter(Boolean);
-  const exact=(r)=>r.title.toLowerCase().includes(q);
-  const selected=rows.filter(r=>(!c||r.category===c)&&words.every(w=>(r.title+' '+r.summary+' '+r.status).toLowerCase().includes(w)));
-  if(q)selected.sort((a,b)=>Number(exact(b))-Number(exact(a))||Number(a.status==='Planned')-Number(b.status==='Planned'));
-  display(selected,0);
- }
- form.addEventListener('submit',e=>{e.preventDefault();run(true);});cat.addEventListener('change',()=>run(true));
- const p=new URLSearchParams(location.search);input.value=(p.get('q')??'').slice(0,100);cat.value=p.get('category')??'';if(cat.selectedIndex<0)cat.selectedIndex=0;
- if(input.value||cat.value)run(false);
-}
 for(const filters of document.querySelectorAll('[data-data-filter]')){
  const p=new URLSearchParams(location.search);
  for(const e of filters.elements)if(e.name&&p.has(e.name)){const original=e.value;e.value=p.get(e.name).slice(0,80);if(e.selectedIndex===-1)e.value=original;}

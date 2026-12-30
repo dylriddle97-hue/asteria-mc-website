@@ -5,7 +5,7 @@ const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL||'http://127.0.0.1:8457';
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
-const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/'];
+const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/stats/'];
 const results=[]; const errors=[];
 for(const width of [320,360,390,768,1080,1081,1280,1440,1920]){
  const p=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
@@ -16,7 +16,6 @@ for(const width of [320,360,390,768,1080,1081,1280,1440,1920]){
  if(u==='/vote/'){if(await p.locator('.voting-provider').count()!==2||await p.locator('.voting-disabled').count()!==2||await p.locator('.voting-shell a[href^="http"],.voting-shell form,.voting-shell input').count()!==0||await p.locator('meta[name="robots"]').getAttribute('content')!=='noindex, follow')errors.push({width,u,issue:'Voting safety/guide state'});}
  if(u==='/rules/' && await p.locator('.community-rule').count()!==9)errors.push({width,u,issue:'charter completeness'});
  if(u==='/discover/' && await p.locator('.community-way-top').count()!==6)errors.push({width,u,issue:'SMP paths'});
- if(u==='/codex/' && !await p.getByRole('complementary',{name:'Archived RPG reference'}).isVisible())errors.push({width,u,issue:'archive notice missing'});
  results.push({width,u,...state});
  }
  await p.close();

@@ -7,6 +7,7 @@ import {bountiesSection,crownTypes,liveMarketSection,marketplaceAccessHero,marke
 import {statsPage} from './stats-page.mjs';
 import {votingGuide} from './voting-page.mjs';
 import {joinPage,rulesPage,discoverPage,accountSteps,discordUrl} from './community-pages.mjs';
+import {guideSoonPage} from './guide-soon-page.mjs';
 import {currentReleaseDate,currentReleaseLabel,currentReleaseNotes,previousReleaseDate,previousReleaseLabel,previousReleaseNotes} from './release-notes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -173,6 +174,7 @@ emit('/','Asteria SMP','Asteria is an independent 18+ Minecraft Java SMP with a 
 emit('/discover/','Discover Asteria','Explore the Asteria survival multiplayer realm, private map and Crown economy.',discoverPage(earnedCrateTeaser));
 emit('/archive/','Asteria RPG Archive','Historical guides and designs from the earlier Asteria RPG project.',`<div class="wrap">${title('HISTORICAL REFERENCE','Asteria RPG archive','The earlier medieval RPG project has been archived. The active Asteria server is now survival multiplayer.')}${realmArt}${realmExplorer}${section('Archived reference library','<div class="gateways">'+gateway.map(card).join('')+'</div>')}${button('/codex/','Open searchable Codex','primary')} ${button('/discover/','Back to the current SMP')}</div>`);
 emit('/play/','How to join Asteria','Closed-beta connection instructions for the 18+ Asteria Minecraft Java server.',joinPage(heroStatus));
+emit('/guide/','New player guide','The step-by-step guide for new Asteria players is coming soon.',guideSoonPage,{listing:false});
 const index=[], codexTrail=[['/codex/','Codex']];
 const catalog=new Map(topics.map(([slug,name,description])=>[slug,{slug,name,description,href:'/codex/'+slug+'/'}]));
 const entry=(url,title,summary,category,status='')=>index.push({url,title,summary,category,status});

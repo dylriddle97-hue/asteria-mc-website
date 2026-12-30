@@ -84,7 +84,7 @@ function mount(root){
    else{const list=make('ul',null,'merchant-offer-list');list.append(...offers.map(offerRow));const head=make('div',null,'merchant-offer-head');head.append(make('p','Buying now','merchant-offer-title'),make('p',null,'merchant-time-left'));box.replaceChildren(head,list);}
    // A merchant that starts trading in the game moves to the active group by itself.
    if(planned&&offers){
-    const status=card.querySelector('.merchant-status');status.textContent='Live · OP beta';status.classList.remove('planned');
+    const status=card.querySelector('.merchant-status');status.textContent='Live';status.classList.remove('planned');
     if(!$('merchants-active-grid').contains(card))$('merchants-active-grid').append(card);
     box.removeAttribute('data-planned');
     $('planned-link').hidden=$('planned-block').hidden=!$('planned-block').querySelector('article');
@@ -94,7 +94,7 @@ function mount(root){
   if(merchants){const left='New items in '+timeLeft(merchants.changesAt-now());
    for(const e of document.querySelectorAll('.merchant-time-left'))if(e.textContent!==left)e.textContent=left;}
   const line=$('merchant-change');line.hidden=!merchants;
-  if(merchants)line.textContent='New offers at '+clock.format(new Date(merchants.changesAt*1000))+' your time (in '+timeLeft(merchants.changesAt-now())+'). Each player can earn up to '+crowns(merchants.cap)+' a day from all merchants together.';
+  if(merchants)line.textContent='New offers at '+clock.format(new Date(merchants.changesAt*1000))+' your time (in '+timeLeft(merchants.changesAt-now())+').';
  }
  function render(){
   const live=isFresh(data,now());

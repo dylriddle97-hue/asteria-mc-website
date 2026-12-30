@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {storeDispatch} from './paynow-store.mjs';
-import {keyOffers,keyProducts} from './key-policy.mjs';
+import {cardPackOffers,keyOffers,keyProducts} from './key-policy.mjs';
 import {catalog} from './earned-crates-page.mjs';
 const host='https://asteriamc.com';
 const product='411486491630370816',game='411486491630370817',version='411486491630370830';
@@ -128,6 +128,11 @@ test('known stock limit rejects quantities before customer authentication or che
 const [keyId,keyPack]=[...keyProducts].find(([,o])=>o.count===5);
 const keyProduct={...mockProduct,id:keyId,name:keyPack.name,pricing:{price_final:949},is_gifting_disabled:false,single_game_server_only:false};
 const keyOrder={username:'ExamplePlayer',lines:[{id:keyId,quantity:1,price_minor:949,currency:'usd'}]};
+test('card packs have 3 and 5 cards, and cannot be sold before they have a PayNow product',()=>{
+ assert.deepEqual(cardPackOffers.map(o=>[o.name,o.count,o.price_minor]),[['Origins Card Pack (3 cards)',3,499],['Origins Card Pack (5 cards)',5,899]]);
+ for(const o of cardPackOffers)assert.equal(o.product_id?keyProducts.get(o.product_id):null,o.product_id?o:null);
+ assert.ok([...keyProducts.keys()].every(id=>/^\d{10,25}$/.test(id)));
+});
 test('every key tier has packs of 1, 5 and 10, prices rise with the tier and bigger packs cost less per key',()=>{
  const price=(tier,count)=>keyOffers.find(o=>o.tier===tier&&o.count===count).price_minor,tiers=[...new Set(keyOffers.map(o=>o.tier))];
  assert.deepEqual(tiers,catalog.tiers.map(t=>t.id));assert.equal(keyOffers.length,15);

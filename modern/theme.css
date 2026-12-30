@@ -523,3 +523,9 @@ html:has(.cart-button){scroll-padding-top:4.5rem}
 .policy-section h2{margin:0 0 .8rem}
 .policy-section p{max-width:44rem}
 .policy-list{max-width:44rem;margin:.9rem 0;padding-left:1.2rem;display:grid;gap:.55rem}
+/* Collectible card packs: picture, odds and buying side by side, stacked on phones. */
+.card-pack{--tier:#9fb0f5;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(200px,240px);gap:1.4rem;align-items:center;padding:1.2rem 1.4rem}.card-pack-art{width:auto;height:18rem;filter:drop-shadow(4px 8px 6px #070b08a0)}.card-pack-info{text-align:left}.card-pack-info>p{margin:.45rem 0 .8rem;max-width:60ch}.card-pack-buy{display:flex;flex-direction:column;gap:.8rem}
+.card-odds{width:100%;min-width:0;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}.card-odds caption{padding-bottom:.25rem;text-align:left;font-weight:650}.card-odds th,.card-odds td{padding:.34rem .4rem;border-top:1px solid var(--line-soft);text-align:right}.card-odds thead th{border-top:0;color:var(--muted);font-size:.8rem;font-weight:500}.card-odds th:first-child{padding-left:0;text-align:left}.rarity-uncommon th{color:#8fd694}.rarity-rare th{color:#7fb8f0}.rarity-epic th{color:#cbacf1}.rarity-mythic th{color:#f0bd62}
+@media(max-width:899px){.card-pack{grid-template-columns:minmax(0,1fr);justify-items:center;padding:1rem}.card-pack-art{height:15rem}.card-pack-info,.card-pack-buy{width:100%}}
+.store-cart-key{object-fit:contain}
+@media(max-width:460px){.card-odds{font-size:.85rem}.card-odds th,.card-odds td{padding-inline:.2rem}.card-odds thead th{font-size:.74rem}}

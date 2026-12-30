@@ -15,7 +15,7 @@ test('guide-only configuration rejects any activation, IDs, duplicates, secrets 
   const s=state();mut(s);assert.throws(()=>renderVotingGuide(s));
  }
 });
-test('real guide has truthful beta copy, no external links, no inputs and no reward affordance',()=>{
+test('real guide has truthful copy, no external links, no inputs and no reward affordance',()=>{
  assert.match(votingGuide,/No Asteria server listing is published/);
  assert.match(votingGuide,/No votes, claims, weekly payouts or voting rewards/);
  assert.match(votingGuide,/<code>\/vote<\/code>/);

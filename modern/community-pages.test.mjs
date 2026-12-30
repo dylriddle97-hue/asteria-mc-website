@@ -19,7 +19,8 @@ test('join and account instructions accurately separate whitelist, private profi
  const html=pages[0];
  for(const phrase of ['whitelisted accounts','18+ survival community','Minecraft Java Edition','Paper 26.4','accept the resource pack','wait for staff authorization'])assert.ok(html.includes(phrase),phrase);
  for(const cmd of ['/atlas statsoff','/atlas statson'])assert.ok(accountSteps.includes('<code>'+cmd+'</code>'));
- assert.match(accountSteps,/single-use and expires/);
+ assert.match(accountSteps,/personal and works once/);
+ assert.match(accountSteps,/Press Escape and click Server Links/);assert.doesNotMatch(accountSteps,/chat/i);
  assert.match(accountSteps,/No command or password is needed/);assert.match(accountSteps,/Server Links/);assert.match(accountSteps,/signed in for 30 days/);
  assert.doesNotMatch(accountSteps,/\/atlas (profile|link)/);
  assert.match(accountSteps,/Never send it to anyone else/);
@@ -36,15 +37,15 @@ test('nine charter sections with exact unique anchors, adult eligibility not adu
  const ids=[...rulesPage.matchAll(/<section class="community-rule" id="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(ids.length,9);assert.equal(new Set(ids).size,9);
  assert.deepEqual(links(rulesPage).filter(x=>x.startsWith('#')),['#eligibility',...ids.map(x=>'#'+x)]);
- for(const phrase of ['aged 18 or older','does not make explicit sexual content','No harassment','hidden coordinates','No hacked clients','during the closed beta','counterfeit currency','only official place to buy','contact staff privately','request a review'])assert.ok(rulesPage.includes(phrase),phrase);
+ for(const phrase of ['aged 18 or older','does not make explicit sexual content','No harassment','hidden coordinates','No hacked clients','subject to staff guidance','counterfeit currency','only official place to buy','contact staff privately','request a review'])assert.ok(rulesPage.includes(phrase),phrase);
  assert.ok(links(rulesPage).includes('https://www.minecraft.net/en-us/usage-guidelines'));
 });
-test('six SMP activity cards, accurate feature state and archived RPG boundary',()=>{
+test('six SMP activity cards, accurate feature state and no old RPG guides',()=>{
  const html=pages[2];
  assert.equal((html.match(/class="community-way-top"/g)||[]).length,6);
- for(const phrase of ['Live · closed beta','Live · private','Operator testing','web buying is not enabled','Live statistics','More ways to play','not active SMP features'])assert.ok(html.includes(phrase));
+ for(const phrase of ['Not open yet','web buying is not enabled','More ways to play'])assert.ok(html.includes(phrase));
  assert.doesNotMatch(html,/market-plaza|home-feature-/);
- assert.ok(links(html).includes('/archive/'));
+ assert.doesNotMatch(html,/RPG|\/archive\//);
 });
 test('three unique first-party decorative scenes, no duplicate hero assets or active embeds, one heading each',()=>{
  const artwork=pages.map(h=>h.match(/<img class="scene-art" src="(\/assets\/scenes\/[a-z]+-1200\.webp)"[^>]*alt=""/)?.[1]);

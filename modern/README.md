@@ -1,5 +1,7 @@
 # Asteria MC website modernization
 
+**The old RPG pages are not published (Dylan, 2026-12-30).** `/archive/`, `/codex/` and `/interfaces/` redirect to `/discover/`. Their sources stay in this repository as an archive: `site/*-data.js`, `modern/registry.json`, `modern/construction.tsv`, `modern/room-art/`, `modern/sprites-*.json`, `modern/design-data.mjs` and the pictures listed in `modern/archived-assets.json`. The generator is in the Git history before this change. Only the home page announcement may mention the beta. The privacy policy is `modern/privacy-page.mjs`.
+
 This is a build of the existing Asteria site and assets, not a replacement project in another Cloudflare account. The current `site/` source, main branch, production Worker configuration, and DNS stay untouched until promotion is explicitly approved. Staging assets are built to `dist/`.
 
 ## Build and review

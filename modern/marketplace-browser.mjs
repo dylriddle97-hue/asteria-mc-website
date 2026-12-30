@@ -75,21 +75,14 @@ function mount(root){
   const merchants=live&&data.merchants&&data.merchants.changesAt>now()?data.merchants:null;
   const trades=new Map((merchants?.trades||[]).map(t=>[t.trade,t.offers]));
   for(const box of document.querySelectorAll('[data-merchant-offers]')){
-   const offers=trades.get(box.dataset.merchantOffers),card=box.closest('article'),planned=box.hasAttribute('data-planned');
-   const next=!merchants?planned?'Not in the game yet.':!data&&!failed?'Loading current offers…':live&&!data.merchants?'Merchants are closed right now.':'Current offers are not available right now.':
-    !offers?planned?'Not in the game yet.':'This merchant is away right now.':!offers.length?'No offers right now.':'';
+   const offers=trades.get(box.dataset.merchantOffers);
+   const next=!merchants?!data&&!failed?'Loading current offers…':live&&!data.merchants?'Merchants are closed right now.':'Current offers are not available right now.':
+    !offers?'This merchant is away right now.':!offers.length?'No offers right now.':'';
    const id=next||JSON.stringify(offers);
    if(box.dataset.shown===id)continue;
    box.dataset.shown=id;
    if(next)box.replaceChildren(make('p',next,'trade-detail'));
    else{const list=make('ul',null,'merchant-offer-list');list.append(...offers.map(offerRow));const head=make('div',null,'merchant-offer-head');head.append(make('p','Buying now','merchant-offer-title'),make('p',null,'merchant-time-left'));box.replaceChildren(head,list);}
-   // A merchant that starts trading in the game moves to the active group by itself.
-   if(planned&&offers){
-    const status=card.querySelector('.merchant-status');status.textContent='Live';status.classList.remove('planned');
-    if(!$('merchants-active-grid').contains(card))$('merchants-active-grid').append(card);
-    box.removeAttribute('data-planned');
-    $('planned-link').hidden=$('planned-block').hidden=!$('planned-block').querySelector('article');
-   }
   }
   // Time left for the offers on show. Text changes in place, so the offer list is not rebuilt.
   if(merchants){const left='New items in '+timeLeft(merchants.changesAt-now());

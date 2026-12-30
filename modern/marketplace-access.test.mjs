@@ -14,13 +14,13 @@ const ask=(body,init)=>dispatch(new Request('https://asteriamc.com/api/v1/market
 test('no page links to or mentions the removed private marketplace and merchant orders',()=>{
  const h=marketplaceAccessHero+marketplaceTradingSection('')+liveMarketSection;
  assert.doesNotMatch(h,/<iframe|<form|atlas\.asteriamc\.com|\/atlas |sessionStorage|localStorage|[?&](token|code)=/i);
- assert.match(h,/Website trading disabled/);assert.match(h,/No sign-in is needed, and seller names are not shown/);
+ assert.match(h,/Trade in the game/);assert.match(h,/No sign-in is needed, and seller names are not shown/);
  let pages=0;
  for(const f of fs.readdirSync('dist',{recursive:true})){
   if(!f.endsWith('.html'))continue;pages++;
   assert.doesNotMatch(fs.readFileSync('dist/'+f,'utf8'),/atlas\.asteriamc\.com\/(market|merchants)|\/atlas (market|admin|link)|linked (marketplace|merchant|market)|private market|market reserve|marketplace preview|Linked beta preview/i,f);
  }
- assert.ok(pages>400);
+ assert.ok(pages>=25);
 });
 test('marketplace API reads only the public Atlas feed, without credentials, and shares one answer',async()=>{
  let calls=0;const env={ATLAS_STATS:{fetch:async r=>{calls++;
@@ -137,9 +137,13 @@ test('generated marketplace has offers for 8 merchants, 13 models and working se
  assert.match(html,/Trade with the realm\./);assert.match(html,/src="\/marketplace-browser\.mjs"/);
  assert.equal((html.match(/data-merchant-model="/g)||[]).length,13);
  assert.deepEqual([...html.matchAll(/data-merchant-offers="([a-z]+)"( data-planned)?/g)].map(m=>m[1]+(m[2]?'*':'')),
-  ['farmer','fisher','miner','florist*','dyer*','baker*','blacksmith*','alchemist*']);
- for(const id of ['live-market','crowns','merchants','bounties','player-trades','active-merchants','planned-merchants','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
- for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid','planned-block','planned-link'])assert.equal(html.split('id="'+id+'"').length,2,id);
+  ['farmer','fisher','miner','florist','dyer','baker','blacksmith','alchemist']);
+ for(const id of ['live-market','crowns','merchants','bounties','player-trades','town-services']){assert.match(html,new RegExp('href="#'+id+'"'));assert.match(html,new RegExp('id="'+id+'"'));}
+ for(const id of ['market-state','market-updated','market-controls','market-search','market-type','market-sort','market-note','market-listings','merchant-change','merchants-active-grid'])assert.equal(html.split('id="'+id+'"').length,2,id);
+ assert.equal((html.match(/class="merchant-status">Live</g)||[]).length,13);assert.doesNotMatch(html,/Planned|Upcoming/);
+ const town=html.slice(html.indexOf('id="town-services"'));
+ assert.equal((town.match(/class="merchant-status">Live</g)||[]).length,4);
+ const skins=JSON.parse(fs.readFileSync('dist/assets/merchant-model/skins.json','utf8'));for(const id of ['auctioneer','broker','courier','guide'])assert.equal(skins[id].status,'live',id);
  assert.doesNotMatch(html,/<iframe|<form|\/api\/admin\/market|data-player-balance|three daily/);
  const home=fs.readFileSync('dist/index.html','utf8');assert.match(home,/href="\/marketplace\/"/);assert.match(html,/No sign-in is needed/);
  assert.doesNotMatch(home,/Eligible linked accounts can browse/);

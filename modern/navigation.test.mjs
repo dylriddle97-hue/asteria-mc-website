@@ -23,7 +23,7 @@ test('only an initialized mobile disclosure hides nav, no CSS order mismatch',()
  assert.match(simulator,/'\.mjs':'text\/javascript; charset=utf-8'/);
 });
 test('every page has the short menu, the current page mark and Join Discord',()=>{
- for(const [page,current] of [['index.html','Home'],['store/index.html','Store'],['archive/index.html',null]]){
+ for(const [page,current] of [['index.html','Home'],['store/index.html','Store'],['rules/index.html',null]]){
   const html=fs.readFileSync('dist/'+page,'utf8'),nav=html.match(/<nav id="main-nav"[^>]*>(.*?)<\/nav>/)[1];
   assert.deepEqual([...nav.matchAll(/>([^<]+)<\/a>/g)].map(m=>m[1]),['Home','Discover','Marketplace','Store'],page);
   const more=html.match(/<nav aria-label="More from Asteria">(.*?)<\/nav>/)[1];
@@ -54,7 +54,7 @@ test('Player Hub links open My Account and World Atlas links name the map view',
 });
 test('no page tells a player to type a command to sign in',()=>{
  const pages=fs.readdirSync('dist',{recursive:true}).map(String).filter(f=>f.endsWith('.html'));
- assert.ok(pages.length>400);
+ assert.ok(pages.length>=25);
  for(const page of pages)assert.doesNotMatch(fs.readFileSync('dist/'+page,'utf8'),/\/atlas link/,page);
 });
 test('the Community page is gone, nothing links to it and the old address goes home',()=>{

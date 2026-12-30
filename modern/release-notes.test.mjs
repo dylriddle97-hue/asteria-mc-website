@@ -10,19 +10,18 @@ const note=id=>allNotes.find(n=>n.id===id);
 test('verified release dates and eight distinct player-facing entries',()=>{
  assert.equal(currentReleaseDate,'2026-12-28');assert.match(currentReleaseLabel,/December 28, 2026/);assert.equal(previousReleaseDate,'2026-12-26');
  assert.equal(allNotes.length,8);assert.equal(new Set(allNotes.map(n=>n.id)).size,8);
- assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live · private','Operator testing','Closed beta','Installed · closed','In development']);
- assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Closed beta','Operator testing','In testing']);
+ assert.deepEqual(currentReleaseNotes.map(n=>n.status),['Live','Live','Live','Not open yet','Live']);
+ assert.deepEqual(previousReleaseNotes.map(n=>n.status),['Live','Live','Not open yet']);
  assert.ok(allNotes.every(n=>Object.isFrozen(n)&&/^\/[a-z-]+\/$/.test(n.href)));
 });
 test('no feature is called open before it is',()=>{
  assert.match(note('smp-earned-crates').summary,/open for players with a key/);
  assert.match(note('smp-earned-crates').summary,/Trading Refined Astralite for keys is not open yet/);
- assert.match(note('smp-store-status').summary,/real payments are not open yet/);
+ assert.match(note('smp-store-status').summary,/Real payments are not open yet/);
  assert.match(note('smp-player-hub-update').summary,/all trades are made in the game/);
- assert.match(note('smp-live-marketplace').summary,/still made in the game, by operators only/);
+ assert.match(note('smp-live-marketplace').summary,/Trades are made in the game/);
  assert.match(note('smp-voting-update').summary,/votes and rewards remain disabled/);
- assert.match(note('smp-first-join').summary,/still testing/);
- assert.match(note('smp-community-forum').summary,/not available yet/);
+ assert.match(note('smp-discord').summary,/apply for the whitelist/);
  assert.equal(catalog.status,'STAGED_NOT_LIVE');
  assert.doesNotMatch(earnedCrateTeaser,/Astralite/);
  assert.match(earnedCratesPage,/Trading it for keys is not open yet/);
@@ -42,8 +41,8 @@ test('current update timeline retains older anchors and explicit status distinct
  for(const n of allNotes){
   assert.ok(u.includes('id="'+n.id+'"'));assert.ok(u.includes('href="'+n.href+'"'));assert.ok(u.includes(n.status));
  }
- for(const id of ['smp-shops','smp-coins','smp-atlas','winter-field-guide']) assert.ok(u.includes('id="'+id+'"'));
- assert.match(u,/Access remains whitelisted/);
- assert.match(u,/Installed does not mean a feature is open to players/);
+ for(const id of ['smp-shops','smp-coins','smp-atlas']) assert.ok(u.includes('id="'+id+'"'));
+ assert.doesNotMatch(u,/RPG|forum/i);
+ assert.match(u,/You need a place on the whitelist/);
  assert.doesNotMatch(u,/\/lp |\/ecrates |\/astralite give|Paper build|R18|provider token/i);
 });

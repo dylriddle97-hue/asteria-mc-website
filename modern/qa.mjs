@@ -6,7 +6,7 @@ const {chromium}=load(process.env.PLAYWRIGHT_PATH||'playwright');
 const base=process.env.STAGING_URL??'http://127.0.0.1:8457';
 fs.mkdirSync('qa-output',{recursive:true});
 const actualRoutes=JSON.parse(fs.readFileSync('dist/data/page-inventory.json','utf8'));
-const urls=['/','/discover/','/archive/','/account-help/','/play/','/codex/','/codex/standing-and-ranks/','/codex/magika/','/codex/furniture-and-decoration/','/codex/furniture-and-decoration/asteria_roomsets_basket/','/codex/crafting/','/codex/mastery/archery-5/','/interfaces/','/stats/','/marketplace/','/players/profile/?username=StealthKash','/store/','/privacy/','/vote/'];
+const urls=['/','/discover/','/account-help/','/play/','/stats/','/marketplace/','/store/','/privacy/','/updates/','/rules/','/vote/'];
 const summary={checks:[],layouts:[],errors:[],lcp:[],axe:[],crawled:0};
 const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
 const failures=[];
@@ -17,13 +17,12 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  const p=await context.newPage();p.on('pageerror',e=>failures.push(label+' JS '+e.message));
  for(const u of urls){
   const r=await p.goto(base+u,{waitUntil:'load'});check(r.status()===200,label+' '+u+' '+r.status());
-  if(u==='/codex/furniture-and-decoration/')await p.locator('details.collection').evaluateAll(items=>items.forEach(n=>n.open=true));
   await p.evaluate(async()=>{const images=[...document.images];if(images.some(im=>im.loading==='lazy'))for(const im of images)im.loading='eager';await Promise.all(images.map(im=>im.decode().catch(()=>{})));});
   const report=await p.evaluate(()=>({width:document.documentElement.scrollWidth,page:innerWidth,h1:document.querySelectorAll('h1').length,imgs:[...document.images].map(i=>({url:i.getAttribute('src'),loaded:i.naturalWidth>0,fit:getComputedStyle(i).objectFit,container:i.closest('.card-visual')?.getBoundingClientRect().height??null,h:i.getBoundingClientRect().height,alt:i.hasAttribute('alt')})),metrics:window.__metrics}));
   check(report.width<=report.page+1,label+' '+u+' overflow '+JSON.stringify(report));check(report.h1===1,label+' '+u+' H1 count');for(const i of report.imgs){check(i.loaded,label+' '+u+' missing '+i.url);check(i.alt,label+' '+u+' missing alt '+i.url);if(i.container!==null)check(i.fit==='contain'&&i.h<=i.container+1,label+' '+u+' art frame '+JSON.stringify(i));}
   summary.layouts.push({label,u,images:report.imgs.length});if(u==='/')summary.lcp.push({label,...report.metrics});
-  if(['/','/codex/','/codex/furniture-and-decoration/','/marketplace/','/vote/'].includes(u)&&(label!=='tablet'))await p.screenshot({path:'qa-output/'+label+(u==='/'?'-home':u.replaceAll('/','-'))+'.png',fullPage:u!=='/codex/furniture-and-decoration/'});
-  if(process.env.AXE_PATH&&['/','/codex/','/play/','/marketplace/','/players/profile/?username=StealthKash'].includes(u)&&label!=='tablet'){
+  if(['/','/marketplace/','/vote/'].includes(u)&&(label!=='tablet'))await p.screenshot({path:'qa-output/'+label+(u==='/'?'-home':u.replaceAll('/','-'))+'.png',fullPage:true});
+  if(process.env.AXE_PATH&&['/','/play/','/marketplace/','/privacy/'].includes(u)&&label!=='tablet'){
    await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
    const ax=await p.evaluate(async()=>await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
    const results=ax.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}));summary.axe.push({label,u,results});check(!results.length,label+' '+u+' Axe '+JSON.stringify(results));
@@ -40,12 +39,6 @@ for(const [label,width,height] of [['desktop',1440,980],['tablet',820,1180],['mo
  const copied=await p.evaluate(()=>navigator.clipboard.readText());check(copied==='play.asteriamc.com',label+' copy address');
  check(await p.locator('footer a[href="https://atlas.asteriamc.com/?view=account"]').count()===1,label+' Player Hub link');
  check(await p.locator('main .portal-tile').count()===6,label+' home boxes');
- await p.goto(base+'/codex/');
- await p.getByRole('searchbox').fill('Rush Basket');await p.getByRole('button',{name:'Search',exact:true}).click();
- await p.locator('#codex-results').getByRole('link',{name:'Emberbank Rush Basket'}).waitFor();
- await p.locator('#codex-results').getByRole('link',{name:'Emberbank Rush Basket'}).click();
- check(await p.getByRole('heading',{name:'Emberbank Rush Basket',exact:true}).isVisible(),label+' recipe navigation');
- await p.goto(base+'/codex/?q=wont-match-123');await p.getByText('No matching entries.',{exact:false}).waitFor();
  await p.goto(base+'/marketplace/');
  check(await p.locator('#live-market').isVisible(),label+' public Auction House missing');
  check(await p.locator('a[href*="atlas.asteriamc.com/market"],a[href*="atlas.asteriamc.com/merchants"]').count()===0,label+' link to a removed private page');

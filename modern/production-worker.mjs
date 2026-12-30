@@ -1,5 +1,5 @@
 import {deadline,readBytes,discardBody} from './upstream-transport.mjs';
-import {LEGACY_REDIRECTS} from './site-routes.mjs';
+import {legacyTarget} from './site-routes.mjs';
 import {storeDispatch} from './paynow-store.mjs';
 import {dispatch} from './public-api.mjs';
 
@@ -39,8 +39,6 @@ async function publicMerchantSkin(request,env,path){
  finally{budget.close();}
 }
 
-const moved = new Map(Object.entries(LEGACY_REDIRECTS));
-
 export default {async fetch(request, env) {
   const url = new URL(request.url);
   const preview = isPreview(request,env);
@@ -55,8 +53,8 @@ export default {async fetch(request, env) {
   } else if (preview && url.pathname === '/robots.txt') {
     result = new Response(request.method==='HEAD' ? null : 'User-agent: *\nDisallow: /\n',
       {headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
-  } else if (moved.has(path)) {
-    result = Response.redirect(new URL(moved.get(path),url.origin),308);
+  } else if (legacyTarget(path)) {
+    result = Response.redirect(new URL(legacyTarget(path),url.origin),308);
   } else result = await env.ASSETS.fetch(request);
   return secureResponse(request,result,{preview});
 }};

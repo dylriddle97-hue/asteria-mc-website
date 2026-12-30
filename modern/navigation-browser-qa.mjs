@@ -12,7 +12,7 @@ const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}
 await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
 const active=()=>p.evaluate(()=>document.activeElement.className||document.activeElement.textContent.trim());
 const state=()=>p.evaluate(()=>({order:[...document.querySelector('.navwrap').children].map(e=>e.id||e.className), expanded:document.querySelector('.nav-toggle').getAttribute('aria-expanded'), navVisible:getComputedStyle(document.querySelector('#main-nav')).display!=='none',width:document.documentElement.scrollWidth,vp:innerWidth,playVisible:document.querySelector('.nav-discord').getBoundingClientRect().width>0,heading:document.querySelectorAll('h1').length}));
-const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/'];
+const routes=['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/stats/','/store/'];
 try{
  await p.goto(base+'/');await p.waitForFunction(()=>!document.querySelector('.nav-toggle').hidden);
  ok((await state()).order.at(-1)==='main-nav','mobile DOM order: menu, play, links');

@@ -51,7 +51,7 @@ try{
   for(const role of roles){
    const host=p.locator('[data-merchant-model="'+role+'"]');await host.scrollIntoViewIfNeeded();
    await host.locator('canvas').waitFor({state:'visible',timeout:8000});
-   check((await host.locator('canvas').getAttribute('aria-label')).includes(manifest[role].status==='planned'?'planned skin, not installed':'in-game appearance'),width+' status '+role);
+   check((await host.locator('canvas').getAttribute('aria-label')).includes('in-game appearance'),width+' status '+role);
   }
   const canvas=p.locator('[data-merchant-model=farmer] canvas');await canvas.scrollIntoViewIfNeeded();
   const finalHeight=await p.locator('[data-merchant-model=farmer]').evaluate(e=>e.getBoundingClientRect().height);
@@ -77,7 +77,7 @@ try{
   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' viewport no overflow');
   check(errors.length===0,width+' no page errors');
   if(width===390||width===1440){await p.locator('#active-merchants').scrollIntoViewIfNeeded();await p.screenshot({path:out+'/active-merchants-'+width+'.png'});}
-  if(width===1440){for(const [index,name] of [[0,'active'],[1,'planned'],[2,'services']])await p.locator('.merchant-ident-grid').nth(index).screenshot({path:out+'/roster-'+name+'-1440.png'});}
+  if(width===1440){for(const [index,name] of [[0,'merchants'],[1,'services']])await p.locator('.merchant-ident-grid').nth(index).screenshot({path:out+'/roster-'+name+'-1440.png'});}
   console.log('WIDTH',width,'initial skin requests',initial,'total',skinCalls.length);
   await p.close();
  }

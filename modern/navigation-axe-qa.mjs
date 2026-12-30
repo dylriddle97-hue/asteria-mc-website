@@ -14,7 +14,7 @@ async function audit(label,context){
  results.push({label,...a});
 }
 try{
- for(const path of ['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/archive/','/codex/','/stats/','/store/']){
+ for(const path of ['/','/discover/','/play/','/marketplace/','/crates/','/vote/','/rules/','/account-help/','/privacy/','/stats/','/store/']){
   await p.goto(base+path);await p.waitForFunction(()=>!document.querySelector('.nav-toggle').hidden);await p.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
   await audit('390 '+path+' full document','html');
   if(path==='/rules/'){await audit('390 closed header','.header');await p.locator('.nav-toggle').click();await audit('390 expanded header','.header');await p.screenshot({path:'qa-output/rules-mobile-menu.png'});}

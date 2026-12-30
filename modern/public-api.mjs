@@ -67,11 +67,11 @@ function cleanTrade(data){
  }
  if(data.merchants!==null){
   const {changesAt,cap,trades}=data.merchants;
-  if(!between(changesAt,1,1e11)||!between(cap,1,10000)||!Array.isArray(trades)||new Set(trades.map(t=>t?.trade)).size!==trades.length)return null;
+  if(!between(changesAt,1,1e11)||!(cap===null||between(cap,1,10000))||!Array.isArray(trades)||new Set(trades.map(t=>t?.trade)).size!==trades.length)return null;
   merchants={changesAt,cap,trades:[]};
   for(const t of trades){
    if(!merchantTrades.includes(t?.trade)||!Array.isArray(t.offers)||t.offers.length>3)return null;
-   const offers=t.offers.map(cleanOffer);if(offers.includes(null))return null;
+   const offers=t.offers.map(cleanOffer);if(offers.includes(null)||cap!==null&&offers.some(o=>o.payout>cap))return null;
    merchants.trades.push({trade:t.trade,offers});
   }
  }

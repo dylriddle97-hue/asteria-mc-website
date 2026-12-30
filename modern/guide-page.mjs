@@ -77,9 +77,9 @@ const menuRatio=764/1072,popupRatio=1060/1860,tipRatio=232/1110;
 // Prices in Refined Astralite and weekly limits, as in the plugin's CrateCatalog.
 const keyCosts={common:[250,'No limit'],starlight:[600,'No limit'],celestial:[1250,'4 a week'],astral:[2500,'2 a week'],seasonal:[4000,'1 a week']};
 const num=n=>n.toLocaleString('en-US');
-// Approved candidate terms: control #114/#120. This is a preview, not a live availability signal.
+// Verified server configuration: control #120, 2026-12-30. Client purchase and presentation acceptance remain unverified.
 // Codes are the native item IDs; display titles are from the scoped native provider.
-export const earnedItemPreview=[
+export const earnedItemCatalogue=[
  ['socketable_chestplate','Runed Chestplate','Socketable armor',750,2],
  ['gem_aegis_core','Aegis Core Gem','Armor gem',1500,1],
  ['gem_zephyr_stride','Zephyr Stride Gem','Armor gem',1250,1],
@@ -145,12 +145,12 @@ const parts=[
  ]],
  ['The market and your money',[
   ['economy','How the economy works',
-   p('Asteria has its own economy, which you will not know from other servers. It has two separate currencies. <strong>Crowns</strong> are the money you use to trade. <strong>Astralite</strong> is what you earn by playing, and you can save it for earned items. The Astral Merchant catalogue below is a preview; earned crate keys are not available.')+
+   p('Asteria has its own economy, which you will not know from other servers. It has two separate currencies. <strong>Crowns</strong> are the money you use to trade. <strong>Astralite</strong> is what you earn by playing, and you can use it for the 16 earned-item offers at the Astral Merchant. Earned crate keys are not available.')+
    table('Crowns, Astralite and crate keys compared',['','What it is','How you get it','What you do with it'],[
     [link('#crowns','Crowns'),'Money. An item you carry or keep in the bank.','Sell goods to merchants, or sell items to other players.','Buy items from other players in the Auction House.'],
-    [link('#astralite','Astralite'),'A second currency, kept on your account once it is refined.','Be online, mine rare ores and defeat glowing monsters.','Save it for the earned-item merchant.'],
+    [link('#astralite','Astralite'),'A second currency, kept on your account once it is refined.','Be online, mine rare ores and defeat glowing monsters.','Use it for guaranteed earned-item offers.'],
     [link('#keys','Crate keys'),'A key opens one crate, once.','Openings accept matching keys. Earned key redemption and paid checkout are not open.','Open a crate for special gear and items.']],' guide-compare')+
-   h('How it fits together')+steps([['Gather.','Farm, fish, mine and cook in the survival world.'],['Sell.','Take your goods to the merchants in the market. They pay in Crowns.'],['Bank.','Give your Crowns to the Banker, so you cannot lose them.'],['Trade.','Use Crowns to buy what you need from other players, and sell what you have too much of.'],['Collect Astralite on the side.','It adds up while you play. Save it for the earned-item catalogue; see acquisition status below.']])+
+   h('How it fits together')+steps([['Gather.','Farm, fish, mine and cook in the survival world.'],['Sell.','Take your goods to the merchants in the market. They pay in Crowns.'],['Bank.','Give your Crowns to the Banker, so you cannot lose them.'],['Trade.','Use Crowns to buy what you need from other players, and sell what you have too much of.'],['Collect Astralite on the side.','It adds up while you play. Spend it on guaranteed items through the earned-item merchant.']])+
    tip('Crowns and Astralite do not mix.','You cannot change one into the other at a character in the market.')],
   ['market','Visit the market',
    p('Type '+code('/warp market')+' and stand still for five seconds. The market is a separate, protected world. You cannot build or break blocks there, and nobody can hurt you. This is the center of the economy: the bank, the merchants, the Auction House, the Astralite characters and the crates are all here.')+
@@ -209,9 +209,9 @@ const parts=[
  ['Astralite, crate keys, special gear and items',[
   ['astralite','Collect Astralite',
    tip('Only on Asteria.','Astralite is a custom currency made for this server. You will not find it in normal Minecraft or on other servers.')+
-   p('Astralite is separate from Crowns. You collect it by playing and can save it for earned-item offers. It has two forms.')+
+   p('Astralite is separate from Crowns. You collect it by playing and use it for guaranteed earned-item offers. It has two forms.')+
    pair(shot('astralite-raw',[null,1110],tipRatio,'A stack of Raw Astralite, a blue and purple crystal cluster, in the inventory. Its text says: Refine into account-bound Astralite.','<strong>Raw Astralite</strong> is an item in your inventory.'),shot('astralite-refined',[null,1110],tipRatio,'The Refined Astralite gem in a menu. Its text says: Refined balance 1480. Account-bound; safe on death.','<strong>Refined Astralite</strong> is a balance. Point at this gem in any Astralite menu to see yours.'))+
-   table('Raw and Refined Astralite',['',astraliteIcon('raw-astralite','Raw Astralite'),astraliteIcon('refined-astralite','Refined Astralite')],[['What it is','An item you can hold and trade','A balance on your own account'],['Can you lose it?','Yes, like any other item','No'],['How you get it','From ores and glowing monsters','From being online, or by refining Raw Astralite'],['What it is for','Refine it, or trade it with players','Save it for earned-item offers']])+
+   table('Raw and Refined Astralite',['',astraliteIcon('raw-astralite','Raw Astralite'),astraliteIcon('refined-astralite','Refined Astralite')],[['What it is','An item you can hold and trade','A balance on your own account'],['Can you lose it?','Yes, like any other item','No'],['How you get it','From ores and glowing monsters','From being online, or by refining Raw Astralite'],['What it is for','Refine it, or trade it with players','Buy guaranteed earned items']])+
    h('1. Be online')+p('You get <strong>20 Refined Astralite for every 15 minutes</strong> you are connected, in every world. That is 80 an hour, with no daily limit. Time away from the keyboard counts too, but the server disconnects you after 30 minutes without activity. Type '+code('/astraliteplaytime')+' to see your balance and progress.')+
    h('2. Mine rare ores')+
    table('Raw Astralite from ores',['Ore','Raw Astralite'],[['<span class="guide-key">'+item('emerald')+'Emerald ore</span>','Always 250'],['<span class="guide-key">'+item('netherite_scrap','crate-items')+'Ancient debris</span>','Always 250'],['<span class="guide-key">'+item('diamond')+'Diamond ore</span>','Four separate chances that add up: 99% for 20, 50% for 40, 25% for 60 and 1% for 250']])+
@@ -220,7 +220,7 @@ const parts=[
    h('3. Defeat glowing monsters')+p('A few monsters in the survival world glow. These Astral monsters drop 1 to 10 Raw Astralite when you defeat them. Monsters from spawners do not count.')+
    h('Meet the three Astralite characters')+
    shot('astralite-npcs',wide,760/1600,'Three characters side by side: the Refiner in a brown apron, the Astral Custodian in blue and gold, and the Astral Merchant in a purple hood.','From left to right: Refiner, Astral Custodian and Astral Merchant. Look for them in the market.')+
-   bullets(['<strong>Refiner:</strong> turns Raw into Refined Astralite.','<strong>Astral Custodian:</strong> shows your balance and your receipts.','<strong>Astral Merchant:</strong> the planned place for earned items. See the '+link('#earned-items','earned-item catalogue')+' and the separate key redemption status below.'])+
+   bullets(['<strong>Refiner:</strong> turns Raw into Refined Astralite.','<strong>Astral Custodian:</strong> shows your balance and your receipts.','<strong>Astral Merchant:</strong> offers guaranteed earned items. See the '+link('#earned-items','earned-item catalogue')+' and the separate key redemption status below.'])+
    p('Right-click a character to open its menu, then use the <strong>left mouse button</strong> inside it. The buttons along the bottom take you to the other two menus, so you do not have to walk between them.')+
    h('Use the Refiner')+
    steps([['Bring your Raw Astralite.','Keep it in your inventory and right-click the Refiner.'],['Choose an amount.','Click 1, 10, 64 or All. It is refined right away. One Raw becomes one Refined.'],['Check your balance.','Point at the gem at the top. Refined Astralite stays on your account, also when you die.']])+
@@ -228,7 +228,7 @@ const parts=[
    astraliteTable('Buttons in the Refiner menu',[['refined-astralite','Your balance','Point at it to see how much Refined Astralite you have.'],['refine-1','1, 10 or 64','Refines that many Raw Astralite at once.'],['refine-all','All','Refines all the Raw Astralite you carry.'],['raw-astralite','Raw carried','Point at it to see how much Raw Astralite is in your inventory.'],['exact','Exact amount','Lets you type your own number.'],['vault','Vault','Opens the Astral Custodian’s menu.'],['merchant','Market','Opens the Astral Merchant’s menu.'],['close','Close','Closes the menu.']])+
    shot('astralite-exact',wide,popupRatio,'The Refine exact amount window with 25 typed in the box and the buttons Refine and Cancel.','Exact amount: type a number, then click Refine.','guide-shot-menu')+
    h('Use the Custodian Vault')+
-   p('Right-click the <strong>Astral Custodian</strong> to see your balance and a receipt for each time you refined or were paid for being online. There is nothing to deposit, and Refined Astralite cannot be turned back into an item.')+
+   p('Right-click the <strong>Astral Custodian</strong> to see your balance and a receipt for each time you refined, were paid for being online or purchased an earned item. There is nothing to deposit, and Refined Astralite cannot be turned back into an item.')+
    shot('astralite-vault',[640,1072],menuRatio,'The Custodian Vault menu: your balance, a book, two rows of receipts, an arrow to the next page, and buttons for the Refiner, the Market and closing.','The Custodian Vault menu.','guide-shot-menu')+
    astraliteTable('Buttons in the Custodian Vault menu',[['receipt','Receipt','Point at one to see what changed and by how much.'],['next','Arrow','Turns to more receipts. A page holds 14.'],['book','Book','Point at it to see which page you are on.'],['refiner','Refiner','Opens the Refiner’s menu.']])+
    p('Do the crystals look like amethyst shards, or the menus like plain chests? '+'<a href="#resource-pack">Accept the resource pack</a> and join again.')],
@@ -243,10 +243,13 @@ const parts=[
    h('Planned bundles and weekly limits')+bullets(['<strong>Bundles of three</strong> cost less than three single keys: 675 for Common, 1,600 for Starlight and 3,300 for Celestial. You can get two Common bundles a week and one of each other bundle.','A Celestial bundle counts as three of your four Celestial keys that week.','Weekly limits start again on Monday at 00:00 UTC.','These are planned terms, not currently available offers.'])+
    p('Paid key checkout on the '+link('/store/','Store')+' is also closed. The '+link('/crates/','Crates page')+' has the current opening and redemption status. You do not need to buy anything to enjoy Asteria.')],
   ['earned-items','Earned-item merchant catalogue',
-   tip('Preview only.','These 16 guaranteed item offers are planned, not currently available. They will use earned Refined Astralite, not Crowns, real money or crate keys. No random roll is involved.')+
-   table('Planned earned-item catalogue (16 offers)',['Item','Type','Refined Astralite','Per account per UTC week'],earnedItemPreview.map(([,title,type,cost,limit])=>[title,type,num(cost),String(limit)]))+
-   p('Each listed weekly quota applies separately to its own item, and has no bearing on the amount of Astralite you can earn or the Crowns you can earn by selling goods. The four evolving gear types would begin at Level 1 and are bound to the buyer. They will progress in the survival world; only supported effects will be announced after verification.')+
-   p('The Vial of Astral Ascension, Sovereign Crown and other Mythic items, jackpots, area or combat abilities and added enchantment scaling are not offered here. Earned key redemption and paid checkout remain closed. Ordinary crate rewards are unchanged.')+
+   tip('Available in the game.','The 16 guaranteed item offers have been enabled and checked on the server. Real-player purchase and visual checks are still pending. These offers use earned Refined Astralite, not Crowns, real money or crate keys. No random roll is involved.')+
+   table('Earned-item catalogue (16 offers)',['Item','Type','Refined Astralite','Per account per UTC week'],earnedItemCatalogue.map(([id,title,type,cost,limit])=>[title+'<br><small>Menu: '+id.split('_').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ')+'</small>',type,num(cost),String(limit)]))+
+   h('Buy an earned item')+
+   steps([['Right-click the Astral Merchant.','Choose Gems and consumables or Evolving gear from the merchant menu.'],['Check the offer.','Confirm its name, Refined Astralite price and weekly purchase quota before continuing. An unavailable offer cannot be purchased.'],['Keep inventory space.','Choose the item, review the confirmation and select Buy only if you want it. Cancel leaves it unpurchased. For evolving gear, the confirmation warns that the item is permanently bound to your account.']])+
+   p('If a purchase appears to fail or a receipt is pending, ask staff rather than retrying repeatedly.')+
+   p('Each listed weekly quota applies separately to its own item and resets at 00:00 UTC on Monday. These quotas have no bearing on the amount of Astralite you can earn or the Crowns you can earn by selling goods. The four evolving gear types begin at Level 1 and are permanently bound to the buyer. They progress in the survival world. Tunnel Surge is the implemented Level 10 pickaxe active ability: Speed III and Haste V for 15 seconds, with a 30-second cooldown. The supported passive progression and visuals have been tested outside production; real-player use is still to be checked.')+
+   p('The Vial of Astral Ascension, Sovereign Crown and other Mythic items, and Mythic jackpots are not offered here. Additional evolving-gear area mining, active combat powers and enchantment scaling are not enabled. Earned key redemption and paid checkout remain closed. Ordinary crate rewards are unchanged.')+
    actions(button('/crates/','Ordinary crate guide'),button('/store/','Paid store status'))],
   ['crates','Open crates',
    p('Five crates stand in the market. Each holds 13 possible rewards, and each key gives you one of them at random.')+crateList+
@@ -272,7 +275,7 @@ const parts=[
    p('Press <strong>/</strong> in the game and type the rest. Replace PlayerName with the name of the player.')+commandGroups.map(commandTable).join('')],
   ['not-open','What is not open yet',
    p('You may hear about these. They are not open yet.')+
-   table('Features that are not open',['Feature','Status'],[['Player bounties','Not open.'],['Earned crate keys','Redemption is not open. See the '+link('/crates/','crate guide')+'.'],['Earned-item merchant','The '+link('#earned-items','16-item catalogue')+' is a preview, not an open offer.'],['Voting rewards','Not open. The '+link('/vote/','Voting guide')+' has the latest status.'],['Trading on the website','Not available. All trades happen in the game.']])+
+   table('Features that are not open',['Feature','Status'],[['Player bounties','Not open.'],['Earned crate keys','Redemption is not open. See the '+link('/crates/','crate guide')+'.'],['Held Mythic abilities and gear extras','Not offered through the '+link('#earned-items','earned-item merchant')+'. The 16 guaranteed offers are separate.'],['Voting rewards','Not open. The '+link('/vote/','Voting guide')+' has the latest status.'],['Trading on the website','Not available. All trades happen in the game.']])+
    p('We announce changes on Discord and on the '+link('/updates/','Updates page')+'.')],
   ['help','Fix common problems',
    '<div class="guide-faq">'+[

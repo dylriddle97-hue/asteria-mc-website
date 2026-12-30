@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {guidePage,guideSteps,commandGroups,earnedItemPreview} from './guide-page.mjs';
+import {guidePage,guideSteps,commandGroups,earnedItemCatalogue} from './guide-page.mjs';
 import {discordUrl} from './community-pages.mjs';
 const html=guidePage('<div data-test-status></div>');
 const at=id=>{const i=html.indexOf('<section class="guide-step" id="'+id+'"');assert.ok(i>0,id);return i;};
@@ -27,7 +27,7 @@ test('only commands that ordinary players have are taught',()=>{
 });
 test('features that are closed are not presented as open',()=>{
  const closed=html.slice(at('not-open'),at('help'));
- for(const x of ['Player bounties','Voting rewards','Trading on the website','Earned crate keys','Earned-item merchant'])assert.ok(closed.includes(x),x);
+ for(const x of ['Player bounties','Voting rewards','Trading on the website','Earned crate keys','Held Mythic abilities and gear extras'])assert.ok(closed.includes(x),x);
  assert.match(html,/There are no land claims/);
  assert.doesNotMatch(html,/30 Crowns|Still in testing/);
 });
@@ -63,24 +63,30 @@ test('legacy virtual home deletion is exact-name confirmation only; physical hom
  assert.deepEqual(commands,[['/delhome legacy-name','For an older named home with no physical Home Bed only. Type its exact name, then confirm. Cancel keeps the home. For a Home Bed, break it yourself and confirm instead.']]);
  assert.ok([...html.matchAll(/<code>(\/delhome[^<]*)<\/code>/g)].every(([,command])=>command==='/delhome legacy-name'));
 });
-test('earned item offer preview has all exact 16 terms and no active acquisition or held item',()=>{
+test('earned item catalogue has all exact 16 terms and distinguishes server-side availability from unverified player use',()=>{
  const expected={
   socketable_chestplate:[750,2],gem_aegis_core:[1500,1],gem_zephyr_stride:[1250,1],gem_solar_flare:[1500,1],
   gem_void_siphon:[2000,1],gem_frostbite_ward:[1750,1],gem_arcane_magnet:[2000,1],elixir_titan_blood:[500,3],
   hourglass_chronos:[500,3],scroll_phoenix_rebirth:[600,2],tonic_shadow_veil:[350,3],crystal_stormcaller:[400,3],
   evolving_blade:[1250,1],evolving_pickaxe:[1250,1],evolving_axe:[1250,1],evolving_bow:[1250,1]
  };
- assert.equal(earnedItemPreview.length,16);
- assert.deepEqual(Object.fromEntries(earnedItemPreview.map(([id,,,price,limit])=>[id,[price,limit]])),expected);
+ assert.equal(earnedItemCatalogue.length,16);
+ assert.deepEqual(Object.fromEntries(earnedItemCatalogue.map(([id,,,price,limit])=>[id,[price,limit]])),expected);
  const preview=html.slice(at('earned-items'),at('crates'));
- assert.match(preview,/Preview only.*16 guaranteed item offers are planned, not currently available/);
+ assert.match(preview,/Available in the game.*16 guaranteed item offers have been enabled and checked on the server. Real-player purchase and visual checks are still pending/);
+ assert.match(preview,/Gems and consumables or Evolving gear/);
+ assert.match(preview,/00:00 UTC on Monday/);
+ assert.match(preview,/Tunnel Surge.*Speed III and Haste V for 15 seconds, with a 30-second cooldown/);
  assert.match(preview,/not Crowns, real money or crate keys/);
  assert.match(preview,/No random roll is involved/);
  assert.match(preview,/Each listed weekly quota applies separately to its own item/);
  assert.match(preview,/bound to the buyer/);
  assert.match(preview,/Earned key redemption and paid checkout remain closed/);
  assert.equal((preview.match(/<tbody>.*?<\/tbody>/s)[0].match(/<tr>/g)||[]).length,16);
- for(const [,title,type,cost,limit] of earnedItemPreview)assert.ok(preview.includes('<th scope="row">'+title+'</th><td>'+type+'</td><td>'+cost.toLocaleString('en-US')+'</td><td>'+limit+'</td>'),title);
+ for(const [id,title,type,cost,limit] of earnedItemCatalogue){
+  const menu=id.split('_').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+  assert.ok(preview.includes('<th scope="row">'+title+'<br><small>Menu: '+menu+'</small></th><td>'+type+'</td><td>'+cost.toLocaleString('en-US')+'</td><td>'+limit+'</td>'),title);
+ }
  assert.doesNotMatch(preview,/<th scope="row">[^<]*(?:Ascension|Sovereign|Mythic|Worldender|Worldshaper|Cosmos|Reality Shatter|Singularity)/i);
 });
 test('earned key menu previews do not instruct redemption; ordinary crate and paid store states unchanged',()=>{

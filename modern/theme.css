@@ -471,7 +471,7 @@ html:has(.cart-button){scroll-padding-top:4.5rem}
 .scene-card>span{position:absolute;inset:auto 0 0;padding:2.2rem 1rem .75rem;background:linear-gradient(transparent,#0d1712e6);color:var(--gold);font-size:.72rem;letter-spacing:.15em;text-align:center}
 
 /* Economy page: what Crowns are for, in the order a new player needs it. */
-.market-access-note{margin:.8rem 0 0;font-size:.9rem;color:var(--muted)}.merchant-gallery-nav [hidden]{display:none}
+.merchant-gallery-nav [hidden]{display:none}
 .crown-steps-title{margin:1.8rem 0 .8rem}
 .crown-steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .crown-steps li{counter-increment:step;min-width:0;padding:1.1rem;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius)}

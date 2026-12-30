@@ -104,3 +104,9 @@ test('the economy page explains Crowns first, then earning, trading, bounties an
  const nav=html.slice(html.indexOf('class="market-page-nav"'));
  assert.deepEqual([...nav.slice(0,nav.indexOf('</nav>')).matchAll(/href="#([a-z-]+)"/g)].map(m=>m[1]),order);
 });
+test('home, join and marketplace pages agree with the player guide',()=>{
+ const page=p=>fs.readFileSync('dist/'+p+'index.html','utf8');
+ for(const p of ['','play/','marketplace/'])assert.doesNotMatch(page(p),/OP beta|operator testing|ask in #help|Daily limits/i,p||'home');
+ for(const p of ['','play/'])assert.match(page(p),/#beta-application/,p||'home');
+ assert.doesNotMatch(fs.readFileSync('dist/marketplace-browser.mjs','utf8'),/can earn up to|OP beta/);
+});

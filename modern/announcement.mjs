@@ -4,7 +4,7 @@ import {discordUrl} from './community-pages.mjs';
 export const announcement=Object.freeze({
  enabled:true,
  title:'Want to play on Asteria?',
- text:'We’re in closed beta. Join our Discord, react with ✅ in #rules, then ask in #help to be whitelisted.',
- link:Object.freeze({href:discordUrl,label:'Ask on Discord'}),
+ text:'We’re in closed beta. Join our Discord, react with ✅ in #rules, then apply for the whitelist in #beta-application.',
+ link:Object.freeze({href:discordUrl,label:'Apply on Discord'}),
 });
 export const announcementBar=(a=announcement)=>a.enabled?'<aside class="home-announcement" aria-label="Announcement"><p><strong>'+a.title+'</strong> <span>'+a.text+'</span></p><a class="button primary" href="'+a.link.href+'" referrerpolicy="no-referrer" rel="noreferrer">'+a.link.label+'</a></aside>':'';

@@ -4,7 +4,7 @@ import {cosmeticOffers,cosmeticMapping,nonOverlappingCosmetics} from './cosmetic
 import {keyProducts} from './key-policy.mjs';
 import {catalog} from './earned-crates-page.mjs';
 import {storeDispatch} from './paynow-store.mjs';
-import {storePage,crateKeys} from './store-page.mjs';
+import {storePage,crateKeys,cardPacks} from './store-page.mjs';
 const star='411486491630370816',celestial='411486491630370819',aurora='411486491630370820',bundle='411486491630370821',game='411486491630370817',store='411486491630370818',origin='https://asteriamc.com';
 const versionFor=id=>'511'+id.slice(3);
 const config={PAYNOW_STORE_ID:store,PAYNOW_CATALOG_KEY:'fake',PAYNOW_CHECKOUT_ENABLED:'true',PAYNOW_COSMETIC_GAMESERVER_ID:game,PAYNOW_COSMETIC_PRODUCTS:star+':STARLIGHT,'+celestial+':CELESTIAL,'+aurora+':AURORA,'+bundle+':CONSTELLATION',PAYNOW_FULFILLED_PRODUCT_IDS:[star,celestial,aurora,bundle].join(','),PAYNOW_COSMETIC_PRODUCT_VERSIONS:[star,celestial,aurora,bundle].map(id=>id+':'+versionFor(id)).join(',')};
@@ -14,7 +14,11 @@ const rows=[p(star,'Starlight Steps'),p(celestial,'Celestial Orbit',399),p(auror
 const f=(calls=[],products=rows)=>async(url,options)=>{calls.push([url,options]);if(url.endsWith('/products'))return Response.json(products);if(url.endsWith('/auth'))return Response.json({customer_token:'fake-test'});if(url.endsWith('/checkouts'))return Response.json({url:'https://checkout.paynow.gg/probe'});throw Error('unexpected URL')};
 const l=(id,quantity=1)=>({id,quantity});
 test('store page opens with the five crate keys, their dollar prices and closed buy buttons',()=>{
- assert.equal((storePage.match(/class="key-card /g)||[]).length,5);
+ assert.equal((crateKeys.match(/class="key-card /g)||[]).length,5);
+ assert.equal((storePage.match(/class="key-card /g)||[]).length,6);
+ assert.match(cardPacks,/\$4\.99[^]*data-tier="cards" data-count="3"[^]*data-tier="cards" data-count="5"/);
+ assert.equal((cardPacks.match(/<button\b/g)||[]).length,3);assert.equal((cardPacks.match(/<button\b[^>]* disabled>/g)||[]).length,3);
+ assert.ok(storePage.indexOf('id="keys-title"')<storePage.indexOf('id="cards-title"'));
  for(const t of catalog.tiers){
   assert.ok(storePage.includes('/assets/asteria-'+t.id+'-crate-key.png'));
   for(const r of t.rewards)assert.ok(storePage.includes('aria-label="'+r.title.replaceAll("'",'&#39;')+', '+r.weight/2+'% chance"'));

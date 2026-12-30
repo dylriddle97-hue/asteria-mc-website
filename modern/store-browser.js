@@ -14,11 +14,12 @@ const offerEffects=new Map([
 ]);
 const goodId=id=>typeof id==='string'&&/^\d{10,25}$/.test(id);
 const exactEffects=p=>{const expected=offerEffects.get(p.name);return !!expected&&Array.isArray(p.cosmetic_effects)&&p.cosmetic_effects.length===expected.length&&new Set(p.cosmetic_effects).size===expected.length&&expected.every(e=>p.cosmetic_effects.includes(e));};
-const keyTiers=['common','starlight','celestial','astral','seasonal'],keyCounts=[1,5,10];
-const isKey=p=>!!p.key&&keyTiers.includes(p.key.tier)&&keyCounts.includes(p.key.count);
+const crateSizes=[1,5,10],packSizes=new Map([['common',crateSizes],['starlight',crateSizes],['celestial',crateSizes],['astral',crateSizes],['seasonal',crateSizes],['cards',[3,5]]]),keyTiers=[...packSizes.keys()];
+const contents=k=>k.tier==='cards'?k.count+' cards':k.count===1?'1 key':k.count+' keys';
+const isKey=p=>!!p.key&&!!packSizes.get(p.key.tier)?.includes(p.key.count);
 const canAdd=p=>p.available===true&&p.currency==='usd'&&Number.isSafeInteger(p.price_minor)&&p.price_minor>0&&p.maxQuantity===1&&(p.key?isKey(p):exactEffects(p));
 function reviewedCatalog(d){
- if(!d||!['available','review','setup','unavailable'].includes(d.state)||!Array.isArray(d.products)||d.products.length>20)throw Error('Invalid catalogue');
+ if(!d||!['available','review','setup','unavailable'].includes(d.state)||!Array.isArray(d.products)||d.products.length>24)throw Error('Invalid catalogue');
  const result=[],ids=new Set(),names=new Set();
  // Validate all rows before rendering anything: no partly-enabled cart if
  // a later row is malformed or repeats an ID or a guaranteed entitlement.
@@ -41,9 +42,9 @@ function showCart(){
   const p=items.get(id),line=el('div',null,'store-cart-line');
   line.append(el('strong',p.name),el('span',currency(p.price_minor*q,p.currency)));
   const controls=el('div',null,'store-quantity');
-  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);say(p.name+' removed from cart.');showCart();by('cart-close').focus?.();};controls.append(el('span',p.key?(p.key.count===1?'1 key':p.key.count+' keys'):'One permanent entitlement'),remove);
+  const remove=el('button','Remove','button secondary');remove.type='button';remove.disabled=busy;remove.setAttribute('aria-label','Remove '+p.name);remove.onclick=()=>{if(busy)return;selected.delete(id);say(p.name+' removed from cart.');showCart();by('cart-close').focus?.();};controls.append(el('span',p.key?contents(p.key):'One permanent entitlement'),remove);
   line.append(controls);
-  if(p.key){const picture=el('img',null,'store-cart-key');picture.src='/assets/asteria-'+p.key.tier+'-crate-key.png';picture.alt='';picture.width=picture.height=32;line.append(picture);}
+  if(p.key){const picture=el('img',null,'store-cart-key');const cards=p.key.tier==='cards';picture.src=cards?'/assets/asteria-card-pack.webp':'/assets/asteria-'+p.key.tier+'-crate-key.png';picture.alt='';picture.width=cards?19:32;picture.height=32;line.append(picture);}
   cart.append(line);sums.set(p.currency,(sums.get(p.currency)||0)+p.price_minor*q);
  }
  if(!selected.size)cart.append(el('p','Your cart is empty.'));
@@ -62,7 +63,7 @@ function addCard(p){
  const btn=el('button',canAdd(p)?'Add to cart':'Coming soon','button primary');btn.type='button';btn.disabled=!canAdd(p);btn.onclick=()=>add(p);bottom.append(btn);body.append(bottom);card.append(picture,body);grid.append(card);
 }
 // The key cards are already on the page. This fills in live prices and turns on what can be bought.
-const chosen=new Map(keyTiers.map(t=>[t,1]));
+const chosen=new Map(keyTiers.map(t=>[t,packSizes.get(t)[0]]));
 const keyPack=(tier,count)=>[...items.values()].find(p=>p.key?.tier===tier&&p.key.count===count);
 const packButtons=()=>[...document.querySelectorAll('.key-pack')];
 function add(p){
@@ -80,7 +81,7 @@ function showKeys(){
  for(const tier of keyTiers){
   const buy=by('key-buy-'+tier),count=chosen.get(tier),p=keyPack(tier,count),live=!!p&&canAdd(p);
   buy.disabled=!live;buy.textContent=!live?'Not open yet':selected.has(p.id)?'View cart':'Add to cart';
-  if(live){by('key-price-'+tier).textContent=currency(p.price_minor,p.currency);by('key-each-'+tier).textContent=count===1?'for 1 key':'for '+count+' keys';}
+  if(live){by('key-price-'+tier).textContent=currency(p.price_minor,p.currency);by('key-each-'+tier).textContent='for '+contents({tier,count});}
  }
 }
 for(const button of packButtons())button.addEventListener('click',()=>{chosen.set(button.dataset.tier,Number(button.dataset.count));showKeys();});
@@ -109,7 +110,7 @@ function showProducts(products){
  grid.replaceChildren();items.clear();selected.clear();showCart();
  for(const p of products){items.set(p.id,p);if(!p.key)addCard(p);}
  // Start each card on the smallest pack that is for sale.
- for(const tier of keyTiers)chosen.set(tier,keyCounts.find(n=>{const p=keyPack(tier,n);return p&&canAdd(p);})??1);
+ for(const tier of keyTiers)chosen.set(tier,packSizes.get(tier).find(n=>{const p=keyPack(tier,n);return p&&canAdd(p);})??packSizes.get(tier)[0]);
  showKeys();by('store-extras').hidden=!products.some(p=>!p.key);
  const open=products.some(p=>p.key&&canAdd(p));by('store-state').hidden=open;
 }

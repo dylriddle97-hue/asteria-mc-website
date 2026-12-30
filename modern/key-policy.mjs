@@ -13,7 +13,12 @@ const packs={
 export const keyName=(tier,count)=>tier[0].toUpperCase()+tier.slice(1)+' Crate Key'+(count===1?'':' ×'+count);
 export const keyOffers=Object.freeze(Object.entries(packs).flatMap(([tier,sizes])=>Object.entries(sizes).map(([size,[price_minor,product_id]])=>
  Object.freeze({tier,count:Number(size),name:keyName(tier,Number(size)),price_minor,product_id}))));
-export const keyProducts=new Map(keyOffers.filter(o=>o.product_id).map(o=>[o.product_id,o]));
+// Origins card packs, sold the same way (Dylan, 2026-12-30: $4.99 and $8.99). Without product IDs they are shown but cannot be bought.
+export const cardTier='cards';
+const cardPacks={3:[499,null],5:[899,null]};
+export const cardPackOffers=Object.freeze(Object.entries(cardPacks).map(([size,[price_minor,product_id]])=>
+ Object.freeze({tier:cardTier,count:Number(size),name:'Origins Card Pack ('+size+' cards)',price_minor,product_id})));
+export const keyProducts=new Map([...keyOffers,...cardPackOffers].filter(o=>o.product_id).map(o=>[o.product_id,o]));
 // A key product must be a plain one-time purchase under the exact name of its pack.
 export function sellableKey(p,offer){
  return !!offer&&p.name===offer.name&&p.currency==='usd'&&p.pricing.price_final>0&&

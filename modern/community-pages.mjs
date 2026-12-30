@@ -28,7 +28,7 @@ export const rulesPage='<div class="wrap community-shell">'+hero('rules','THE AS
 const ways=[
  ['SURVIVAL','Live · closed beta','Build your own story','Gather resources, settle in the shared survival world and build at your own pace.','/play/','How to join'],
  ['WORLD ATLAS','Live · private','Chart the unknown','Your linked Atlas records the terrain you have discovered; other players’ hidden terrain stays private.',ATLAS_URL,'Open World Atlas'],
- ['CROWN ECONOMY','Operator testing','Make your fortune','Carry or bank Crowns. Eight village merchants buy goods that change every two hours, with a shared daily limit.','/marketplace/#crowns','Explore the economy'],
+ ['CROWN ECONOMY','Operator testing','Make your fortune','Carry or bank Crowns. Eight village merchants buy goods that change every two hours, with daily lot limits per item.','/marketplace/#crowns','Explore the economy'],
  ['PLAYER TRADE','Operator testing','Trade with other players','See what is for sale in the Auction House on the website. Complete trades in Minecraft; web buying is not enabled.'],
  ['COMPETITION','Operator testing','Take on a bounty','Use Crowns to fund bounties and collect eligible payouts in the game. Follow staff rules on PvP.','/marketplace/#bounties','Bounty board'],
  ['COMMUNITY','Live statistics','Track your adventure','See public gameplay rankings and recorded trends. Your private bank balance and location stay private.','/stats/','View statistics']

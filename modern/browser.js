@@ -9,25 +9,24 @@ const copy=[...document.querySelectorAll('[data-copy]')];
 for(const button of copy){
  const scope=button.closest('[data-copy-scope]'),feedback=scope?.querySelector('.copy-feedback');
  if(!scope||!feedback)continue;
- const label=button.dataset.copyLabel||'Copy address',name=button.dataset.copyName||'Server address';
  let current=0,manual=null;
  button.addEventListener('click',async()=>{
   const text=button.dataset.copy,id=++current,origin=document.activeElement;
-  button.textContent=label;
+  button.textContent='Copy address';
   feedback.textContent='';
   try{
    await navigator.clipboard.writeText(text);
    if(id!==current||!button.isConnected)return;
    if(manual){const hadFocus=document.activeElement===manual;manual.remove();manual=null;if(hadFocus)button.focus();}
-   button.textContent='Copied';feedback.textContent=name+' copied.';
+   button.textContent='Copied';feedback.textContent='Server address copied.';
   }catch{
    if(id!==current||!button.isConnected)return;
-   button.textContent=label;
-   feedback.textContent='Copy the text from the field below using your device’s copy command.';
+   button.textContent='Copy address';
+   feedback.textContent='Copy the address from the field below using your device’s copy command.';
    if(!manual){
     manual=document.createElement('input');manual.type='text';manual.readOnly=true;
     manual.className='copy-manual';manual.dataset.copyManual='';
-    manual.setAttribute('aria-label',name+' to copy');
+    manual.setAttribute('aria-label','Server address to copy');
     manual.setAttribute('autocapitalize','none');manual.spellcheck=false;
     feedback.after(manual);
    }

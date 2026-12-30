@@ -1,0 +1,5 @@
+// Holds the permanent address of the new player guide until Dylan approves the full page.
+// The full guide replaces this file at the same address.
+import {discordUrl} from './community-pages.mjs';
+export const guideSoonPage='<div class="wrap community-shell"><header class="intro"><p class="eyebrow">NEW PLAYER GUIDE</p><h1>The guide is coming soon</h1><p class="lede">We are writing a step-by-step guide to everything on Asteria. It will be on this page, so you can save the link.</p></header>'+
+ '<section class="community-panel"><h2>Until then</h2><ul class="crown-rules"><li><strong>Not on the server yet?</strong> Read <a href="/play/">how to join</a>.</li><li><strong>Already playing?</strong> Type <code>/guide</code> in the game for your guide book.</li><li><strong>Questions?</strong> Ask in #help on our Discord.</li><li><strong>Before you play,</strong> read <a href="/rules/">the rules</a>.</li></ul><div class="actions"><a class="button primary" href="/play/">See how to join</a><a class="button secondary" href="'+discordUrl+'" referrerpolicy="no-referrer" rel="noreferrer">Join Discord</a></div></section></div>';
